@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./styles/lab.css" layer(components);
 
 /* Dark mode = atribut data-theme pada <html>, bukan kelas .dark.
    Satu mekanisme dengan lapisan token di bawah dan dengan pembacaan chart. */
@@ -156,27 +157,5 @@
   --ease-instrument: var(--ease);
 }
 
-@layer base {
-  * { box-sizing: border-box; }
-
-  html {
-    scroll-behavior: smooth;
-    -webkit-text-size-adjust: 100%;
-  }
-
-  body {
-    margin: 0;
-    font-family: var(--font-body);
-    font-size: 15.5px;
-    line-height: 1.65;
-    color: var(--ink);
-    background: var(--bg);
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    overflow-x: hidden;
-  }
-
-  ::selection {
-    background: var(--accent-soft);
-  }
-}
+/* Aturan dasar (reset, body, ::selection) sudah ada di lab.css layer
+   components — tidak diduplikasi di sini supaya satu sumber benar. */
