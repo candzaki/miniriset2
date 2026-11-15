@@ -26,7 +26,7 @@ import { parse } from "node-html-parser";
    generator berhenti di sini sampai file dihapus dari daftar. Penjaga paritas
    section beku adalah tests/compare-dom.cjs — ia membandingkan DOM yang
    DIRENDER, jauh lebih kuat daripada membandingkan sumber. */
-const FROZEN = new Set(["lab"]);
+const FROZEN = new Set(["lab", "data", "lkpd"]);
 const FORCE = process.argv.includes("--force");
 
 const SRC = process.argv[2] || "../VirtualLab/index.html";

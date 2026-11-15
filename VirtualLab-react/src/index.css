@@ -1,5 +1,17 @@
-@import "tailwindcss";
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
 @import "./styles/lab.css" layer(components);
+
+/* Preflight SENGAJA tidak diimpor. Ia reset kedua: `*{margin:0}` menimpa
+   margin bawaan browser yang justru diandalkan style.css aslinya, dan karena
+   preflight tak ber-layer ia menang atas aturan di layer components.
+   Terukur di lembar LKPD: <p> mata pelajaran kehilangan margin 15,5px-nya,
+   seluruh lembar bergeser 150px lebih pendek dan cetaknya berbeda dari
+   oracle. lab.css sudah punya reset sendiri (`* { box-sizing: border-box }`,
+   baris 12), jadi satu-satunya reset yang bekerja adalah yang asli.
+   Kalau memang butuh normalisasi, tambahkan di lab.css — bukan lewat
+   preflight, supaya layar dan kertas tetap satu sumber kebenaran. */
 
 /* Dark mode = atribut data-theme pada <html>, bukan kelas .dark.
    Satu mekanisme dengan lapisan token di bawah dan dengan pembacaan chart. */

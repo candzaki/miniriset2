@@ -21,8 +21,10 @@ function Toast({ item }: { item: ToastItem }) {
   }, [item.hiding, item.id, dismiss]);
 
   return (
+    // Kelas mengikuti vanilla persis: "toast" + (kind ? " toast-" + kind : ""),
+    // jadi "success" memberi toast-success (hijau), bukan tanpa kelas.
     <div
-      className={cn("toast", item.kind === "warn" && "toast-warn", shown && !item.hiding && "show")}
+      className={cn("toast", item.kind && "toast-" + item.kind, shown && !item.hiding && "show")}
     >
       <Icon name={item.kind === "warn" ? "alert" : "check"} className="toast-ico" />
       <span>{item.message}</span>

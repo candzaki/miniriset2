@@ -8,7 +8,12 @@
      VL_LANG / VL_THEME  ditulis ke localStorage lalu reload (aplikasi membaca
                          keduanya saat boot, jadi harus sebelum first paint)
      VL_TAB    id tab yang diklik setelah load (mis. "lab")
+     VL_MOTION "reduce" → emulasi prefers-reduced-motion: reduce
+     VL_SEED   path file JSON yang ditulis ke vl-secang-data sebelum reload
+     VL_PRINT  nonzero → emulate media print sebelum menjawab VL_Q (dan PDF)
+     VL_PDF    jika diisi, printToPDF ditulis ke path itu
      VL_Q      ekspresi yang hasilnya dicetak / ditulis
+               (HANYA dari env, bukan argv — lewat argv outputnya kosong)
      VL_Q2     ekspresi pemanasan sebelum VL_Q, + VL_WAIT ms
      VL_OUT    jika diisi, hasil ditulis ke file itu (stdout dibatasi ~64 KB)
      VL_SHOT   jika diisi, screenshot PNG ke path itu
@@ -166,7 +171,31 @@ async function waitForDevTools() {
     await sleep(Number(process.env.VL_WAIT || 800));
   }
 
+  const feats = [];
+  if (process.env.VL_MOTION === "reduce") {
+    /* Geometri hanya bisa dibandingkan kalau reveal/countUp tidak berjalan:
+       keduanya mengubah transform/opasitas selama ratusan ms, jadi tanpa
+       reduksi dua origin berbeda puluhan piksel karena KAPAN dibaca, bukan
+       karena tampilannya beda. */
+    feats.push({ name: "prefers-reduced-motion", value: "reduce" });
+  }
+  /* Media print diset SEBELUM VL_Q dibaca: yang di-render printToPDF adalah
+     DOM di bawah @media print, jadi pertanyaan tes harus dijawab di bawah
+     media yang sama — membaca tanpa emulasi hanya menjawab "apa yang
+     terlihat di layar", bukan "apa yang tercetak". */
+  if (process.env.VL_PRINT || feats.length) {
+    await send("Emulation.setEmulatedMedia", {
+      media: process.env.VL_PRINT ? "print" : "", features: feats,
+    });
+    await sleep(250);
+  }
+
   const out = process.env.VL_Q ? await ev(process.env.VL_Q) : "";
+
+  if (process.env.VL_PDF) {
+    const pdf = await send("Page.printToPDF", { printBackground: true, preferCSSPageSize: true });
+    fs.writeFileSync(process.env.VL_PDF, Buffer.from(pdf.data, "base64"));
+  }
   if (process.env.VL_SHOT) {
     const shot = await send("Page.captureScreenshot", { format: "png" });
     fs.writeFileSync(process.env.VL_SHOT, Buffer.from(shot.data, "base64"));

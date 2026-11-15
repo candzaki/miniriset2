@@ -145,11 +145,26 @@ const b = run(REACT, 9432, STEPS);
 
 const LABELS = ["diam", "slider 70", "berjalan", "selesai", "pelarut baru", "run 2 (delta)",
   "reset", "run ulang 70 (animasi)", "run ulang 70 (selesai)", "simpan", "simpan duplikat"];
+/* Langkah yang diambil di TENGAH animasi countUp. */
+const IN_FLIGHT = 7;
 let beda = 0;
 a.forEach((snap, i) => {
   const other = b[i] || {};
   const keys = [...new Set([...Object.keys(snap), ...Object.keys(other)])];
-  const diffs = keys.filter((k) => String(snap[k]) !== String(other[k]));
+  /* Fase rAF kedua origin berbeda puluhan milidetik, jadi pada langkah ini
+     angka mentah dan jumlah tinta kanvas memang belum sebanding. Yang
+     dibandingkan adalah predikat anim-nya. KELONGGARAN INI AMAN HANYA KARENA
+     di bawah ini "keduanya sudah selesai" dianggap kegagalan: kalau salah
+     satu (atau dua-duanya) diam di langkah animasi, gate jatuh. */
+  const flight = i === IN_FLIGHT && snap.anim === "berjalan" && other.anim === "berjalan";
+  const diffs = keys.filter((k) =>
+    flight && (k === "metrics" || k === "canvas") ? false : String(snap[k]) !== String(other[k]));
+  if (i === IN_FLIGHT && !flight) {
+    beda++;
+    console.log(`BEDA  ${LABELS[i]}: tidak ada yang beranimasi (vanilla=${snap.anim} react=${other.anim}) ` +
+      `— tes countUp jadi vacuous, nilai tidak boleh sudah final di sini`);
+    return;
+  }
   // Sidik jari kanvas dibandingkan dengan toleransi, bukan string sama persis:
   // jumlah piksel bertinta boleh bergeser sedikit, ukuran dan isinya tidak.
   const bersih = diffs.filter((k) => {
@@ -163,7 +178,7 @@ a.forEach((snap, i) => {
   if (!bersih.length) {
     // anim dicetak agar jelas bahwa langkah "saat animasi" memang membaca
     // angka di tengah jalan — predikat yang selalu "diam" artinya tes mati.
-    console.log(`ok    ${LABELS[i] ?? i}  (${snap.metrics === "-" ? "" : snap.metrics})  anim=${snap.anim}`);
+    console.log(`ok    ${LABELS[i] ?? i}  (${snap.metrics === "-" ? "" : snap.metrics})  anim=${snap.anim}${flight ? " · angka antara tidak dibandingkan" : ""}`);
     return;
   }
   beda++;

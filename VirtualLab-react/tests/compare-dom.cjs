@@ -12,6 +12,11 @@ const path = require("node:path");
 
 const PORT_BASE = Number(process.env.DOM_PORT || 9460);
 
+/* Seed default: tanpa baris, tabel Data hanya kerangka (66 node) dan gate
+   ini menyatakan "identik" tanpa membandingkan satu sel pun. Kosong tetap
+   bisa diuji: VL_SEED="". */
+const SEED = process.env.VL_SEED ?? "tests/fixtures/mixed-rows.json";
+
 const SIG_EXPR = `(() => {
   const SKIP_TEXT = new Set(["", " "]);
   function norm(s) { return String(s || "").replace(/\\s+/g, " ").trim(); }
@@ -35,6 +40,9 @@ function capture(url, port) {
   const out = path.join(os.tmpdir(), "vl-dom-" + port + ".json");
   execFileSync("node", [path.join(__dirname, "cdp-eval.cjs")], {
     env: { ...process.env, VL_URL: url, VL_PORT: String(port), VL_W: "1440", VL_H: "900",
+      /* Tanpa seed, tabel Data dan isi LKPD berada di keadaan kosong: gate
+         ini pernah melaporkan "data: identik" untuk kerangka 66 node saja. */
+      VL_SEED: SEED,
       VL_LANG: process.env.VL_LANG || "id", VL_THEME: "light", VL_Q: SIG_EXPR, VL_OUT: out },
     stdio: ["ignore", "inherit", "inherit"],
   });

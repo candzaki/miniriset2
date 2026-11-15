@@ -33,6 +33,11 @@ export function tl(lang: Lang, obj: L10n | string | null | undefined): string {
   return v != null ? v : "";
 }
 
+/** tl() untuk pasangan bernilai array, mis. header tabel LKPD {id:[…], en:[…]}. */
+export function tlArr(lang: Lang, obj: { id: readonly string[]; en?: readonly string[] }): string[] {
+  return (obj[lang] != null ? obj[lang] : obj.id) as string[];
+}
+
 /** Isi placeholder {token} dengan nilai dari map. */
 export function fill(str: string, map: FillMap = {}): string {
   return String(str).replace(/\{(\w+)\}/g, (m, k) => (map[k] != null ? String(map[k]) : m));
@@ -42,6 +47,8 @@ export interface I18n {
   lang: Lang;
   /** Terjemahkan kunci kamus; token {x} diisi dari map kedua. */
   t: (key: string, map?: FillMap) => string;
+  /** Ambil array dari pasangan {id,en} yang isinya array. */
+  tlArr: (obj: { id: readonly string[]; en?: readonly string[] }) => string[];
   /** Ambil nilai array kamus. */
   tList: (key: string) => string[];
   /** Pilih dari pasangan {id, en}. */
@@ -56,6 +63,7 @@ export function useI18n(): I18n {
     t: (key, map) => fill(translate(lang, key), map),
     tList: (key) => translateList(lang, key),
     tl: (obj) => tl(lang, obj),
+    tlArr: (obj) => tlArr(lang, obj),
     fill,
   };
 }

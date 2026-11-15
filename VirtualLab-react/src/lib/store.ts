@@ -215,11 +215,17 @@ function tlab(key: string): string {
 /* ---------- Catatan percobaan ---------- */
 interface DataState {
   rows: LabResult[];
+  /** Baris yang baru saja disimpan dari tab Lab → tabel Data menandai .row-in.
+      Vanilla membawanya lewat detail event datachange; di sini lewat state. */
+  flash: string | null;
   add: (result: LabResult) => boolean;
   remove: (index: number) => void;
   clear: () => void;
   loadDemo: (rows: LabResult[]) => void;
 }
+
+/* Kunci baris sama dengan kunci dedupe vanilla: (temp, solvent, ratio). */
+export const rowKey = (r: LabResult) => `${r.temp}|${r.solvent}|${r.ratio}`;
 
 /* Dedupe dan urutan sama persis dengan LabStore vanilla:
    kunci unik (temp, solvent, ratio), sorter suhu lalu pelarut. */
@@ -227,9 +233,17 @@ function isDuplicate(rows: LabResult[], r: LabResult): boolean {
   return rows.some((d) => d.temp === r.temp && d.solvent === r.solvent && d.ratio === r.ratio);
 }
 
-function sortRows(rows: LabResult[]): LabResult[] {
-  return rows.slice().sort((a, b) => a.temp - b.temp || (a.solvent < b.solvent ? -1 : 1));
+/* Perbandingan (suhu, lalu pelarut) TANPA pembanding rasio: dua baris bersuhu
+   dan berpelaarut sama tetapi berasio berbeda memberi +1 untuk kedua arah,
+   jadi ini bukan tatanan total dan hasil akhirnya bergantung urutan penyisipan.
+   Karena itu di bawah ini push dan sort selalu berpasangan, persis seperti
+   LabStore.add() vanilla — menata ulang sekali di akhir TIDAK setara. */
+function cmpRows(a: LabResult, b: LabResult): number {
+  return a.temp - b.temp || (a.solvent < b.solvent ? -1 : 1);
 }
+
+const FLASH_MS = 1400;
+let flashTimer: ReturnType<typeof setTimeout> | undefined;
 
 /* Bentuk di localStorage tetap array polos, sama seperti LabStore vanilla.
    Sengaja tidak memakai middleware persist zustand: ia selalu membungkus
@@ -239,9 +253,14 @@ const initialRows = normalize(localStorage.getItem(DATA_KEY));
 
 export const useLabData = create<DataState>()((set, get) => ({
   rows: initialRows,
+  flash: null,
   add: (result) => {
     if (isDuplicate(get().rows, result)) return false;
-    set({ rows: sortRows([...get().rows, result]) });
+    const rows = [...get().rows, result];
+    rows.sort(cmpRows);
+    clearTimeout(flashTimer);
+    set({ rows, flash: rowKey(result) });
+    flashTimer = setTimeout(() => set({ flash: null }), FLASH_MS);
     return true;
   },
   remove: (index) => {
@@ -250,7 +269,19 @@ export const useLabData = create<DataState>()((set, get) => ({
     set({ rows });
   },
   clear: () => set({ rows: [] }),
-  loadDemo: (demo) => set({ rows: sortRows(demo) }),
+  /* Data demo DISATUKAN dengan catatan yang sudah ada, bukan menggantikannya:
+     vanilla memanggil LabStore.add() per baris, sehingga baris yang bentrok
+     kuncinya dilewati dan baris milik guru yang tidak ada di demo tetap
+     bertahan. "rows: demo" akan menghapus catatan guru diam-diam. */
+  loadDemo: (demo) => {
+    const rows = get().rows.slice();
+    for (const r of demo) {
+      if (isDuplicate(rows, r)) continue;
+      rows.push(r);
+      rows.sort(cmpRows);
+    }
+    set({ rows });
+  },
 }));
 
 useLabData.subscribe((s) => {
@@ -278,17 +309,21 @@ function safeParse(raw: string): unknown {
 }
 
 /* ---------- Notifikasi ---------- */
+/* Kelas toast vanilla: "toast" + (kind ? " toast-" + kind : ""). "success" dipakai
+   tombol Isi LKPD, "warn" untuk hapus/duplikat/kosongkan. */
+export type ToastKind = "" | "warn" | "success";
+
 export interface ToastItem {
   id: number;
   message: string;
-  kind: "" | "warn";
+  kind: ToastKind;
   /** true = kelas .show dilepas, elemen masih ada selama 280ms animasi keluar. */
   hiding: boolean;
 }
 
 interface ToastState {
   items: ToastItem[];
-  show: (message: string, kind?: "" | "warn") => void;
+  show: (message: string, kind?: ToastKind) => void;
   hide: (id: number) => void;
   dismiss: (id: number) => void;
 }
@@ -311,5 +346,5 @@ export const useToasts = create<ToastState>()((set, get) => ({
   dismiss: (id) => set({ items: get().items.filter((t) => t.id !== id) }),
 }));
 
-export const showToast = (message: string, kind: "" | "warn" = "") =>
+export const showToast = (message: string, kind: ToastKind = "") =>
   useToasts.getState().show(message, kind);
