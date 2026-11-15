@@ -37,7 +37,7 @@ export function HeroSpectrumChart(props: Hole) {
 
 /** Spektrum hasil run terakhir di tab Lab; kosong sebelum ada run. */
 export function LabSpectrumChart(props: Hole) {
-  const { t, tl } = useI18n();
+  const { t, tl, lang } = useI18n();
   const result = useLabRun((s) => s.result);
   const theme = useUi((s) => s.theme);
 
@@ -53,7 +53,10 @@ export function LabSpectrumChart(props: Hole) {
       ];
       Charts.multiSpectrum(canvas, spectra, { xLabel: t("chart.spectrumWl"), yLabel: "A" });
     },
-    [result, t, tl, theme],
+    /* `lang`, BUKAN `t`/`tl`: useI18n() membuat fungsi baru tiap render, jadi
+       kalau identitasnya ikut di deps, kanvas digambar ulang setiap kali induk
+       render — termasuk saat tidak ada yang berubah. */
+    [result, lang, theme],
   );
 
   return <ChartCanvas {...props} draw={draw} label={t("lab.spectrumTitle")} />;
@@ -73,7 +76,7 @@ const METRIC_LABEL: Record<Metric, string> = {
 
 function useMetricSeries(metric: Metric): Series[] {
   const rows = useLabData((s) => s.rows);
-  const { tl } = useI18n();
+  const { tl, lang } = useI18n();
   return useMemo(() => {
     const bySolvent: Record<string, LabResult[]> = {};
     rows.forEach((r) => {
@@ -88,11 +91,12 @@ function useMetricSeries(metric: Metric): Series[] {
         .sort((x, y) => x.temp - y.temp)
         .map((r) => ({ x: r.temp, y: r[metric] })),
     }));
-  }, [rows, tl, metric]);
+  // lang, bukan tl (lihat catatan di LabSpectrumChart)
+  }, [rows, lang, metric]);
 }
 
 export function DataLineChart({ metric, ...props }: Hole & { metric: Metric }) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const series = useMetricSeries(metric);
   const theme = useUi((s) => s.theme);
 
@@ -107,7 +111,7 @@ export function DataLineChart({ metric, ...props }: Hole & { metric: Metric }) {
         aspect: metric === "KS" ? 3 : undefined,
       });
     },
-    [series, yLabel, t, theme, metric],
+    [series, yLabel, lang, theme, metric],
   );
 
   return <ChartCanvas {...props} draw={draw} label={t(METRIC_LABEL[metric])} />;
@@ -115,7 +119,7 @@ export function DataLineChart({ metric, ...props }: Hole & { metric: Metric }) {
 
 /** Spektrum referensi lima suhu (akuades 1:15) — bukan data guru, selalu demoData(). */
 export function DataSpectraChart(props: Hole) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const theme = useUi((s) => s.theme);
   const draw = useCallback(
     (canvas: HTMLCanvasElement) => {
@@ -130,7 +134,7 @@ export function DataSpectraChart(props: Hole) {
         aspect: 2.7,
       });
     },
-    [t, theme],
+    [lang, theme],
   );
   return <ChartCanvas {...props} draw={draw} label={t("chart.spectrum")} />;
 }

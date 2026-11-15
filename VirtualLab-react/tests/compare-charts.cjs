@@ -2,10 +2,17 @@
    gambar yang sama dengan oracle vanilla.
 
    Yang dibandingkan bukan berkas PNG (anti-aliasing + urutan font terlalu
-   mudah berubah), melainkan sidik jari tiap <canvas>: grid 24×12 berisi
-   proporsi piksel bertinta dan luminans rata-ratanya. Dua gambar yang secara
-   matematis identik memberi sidik jari yang sama; kurva yang bergeser, hilang,
-   atau salah warna tidak.
+   mudah berubah), melainkan sidik jari tiap <canvas>, dua macam:
+     · grid 24×12 proporsi piksel bertinta + luminans rata-rata → bentuk:
+       kurva bergeser, hilang, atau salah skala langsung tertangkap;
+     · rata-rata RGB piksel KROMATIK (selisih kanal > 40) → warna. Grid di atas
+       TIDAK bisa menangkap ini — garis 2px di dalam sel ~40×25 px nyaris tidak
+       menggeser rata-rata sel, dan itu terbukti: METRIC_COLORS ditukar
+       #2e7d4f → #e0c23a semula lolos 30/30. Kisi, sumbu, dan teks selalu
+       netral, jadi piksel kromatik murni garis deret + kotak legenda.
+
+   Pada rendering yang cocok, nilai kromatik kedua origin SAMA PERSIS (bukan
+   sekadar dalam toleransi), jadi ambangnya longgar tapi tenaganya penuh.
 
    Persiapan: dua origin harus hidup.
      cd VirtualLab && python3 -m http.server 8080        # oracle
@@ -55,6 +62,7 @@ function signature(ids) {
     if(!W||!H) return {error:"KOSONG"};
     const d=c.getContext("2d").getImageData(0,0,W,H).data;
     const CX=24, CY=12, ink=new Array(CX*CY).fill(0), lum=new Array(CX*CY).fill(0), n=new Array(CX*CY).fill(0);
+    let cr=0,cg=0,cb=0,cn=0;
     for(let y=0;y<H;y+=2){
       for(let x=0;x<W;x+=2){
         const i=(y*W+x)*4, a=d[i+3];
@@ -62,7 +70,13 @@ function signature(ids) {
         n[cell]++;
         if(a>12){
           ink[cell]++;
-          lum[cell]+=0.2126*d[i]+0.7152*d[i+1]+0.0722*d[i+2];
+          const R=d[i],G=d[i+1],B=d[i+2];
+          lum[cell]+=0.2126*R+0.7152*G+0.0722*B;
+          /* piksel "berwarna" = selisih kanal besar. Kisi, sumbu, dan teks
+             selalu netral, jadi yang tertinggal di sini hanya garis deret dan
+             kotak legenda — justru yang tidak terlihat oleh rata-rata. */
+          const mx=Math.max(R,G,B), mn=Math.min(R,G,B);
+          if(mx-mn>40&&mx>50){cr+=R;cg+=G;cb+=B;cn++;}
         }
       }
     }
@@ -70,7 +84,8 @@ function signature(ids) {
       size:[W,H],
       ink:n.map((_,k)=>Math.round(ink[k]/Math.max(1,n[k])*255)),
       lum:n.map((_,k)=>Math.round(ink[k]?lum[k]/ink[k]:0)),
-      total:d.reduce((acc,v,i)=>i%4===3&&v>12?acc+1:acc,0)
+      total:d.reduce((acc,v,i)=>i%4===3&&v>12?acc+1:acc,0),
+      chrom:cn?[Math.round(cr/cn),Math.round(cg/cn),Math.round(cb/cn),cn]:null
     };
   }
   return JSON.stringify(${list}.map(id=>[id,sig(document.getElementById(id))]));
@@ -117,6 +132,8 @@ function probe(url, { size, theme, lang, tab, seedFile, ids }) {
    TERBUKTI bisa gagal: mengubah aspect hero 2.35 → 2.0 dilaporkan sebagai
    "jumlah piksel bertinta berbeda 24%". Ambang longgar khusus untuk teks
    (jumlah tinta bergantung hinting) selama bentuknya tetap sama. */
+const CHROM_CH = Number(process.env.CHROM_CH || 16);
+const CHROM_N = Number(process.env.CHROM_N || 0.25);
 function compare(a, b) {
   if (a.error || b.error) return [`error ${a.error || "?"} vs ${b.error || "?"}`];
   const masalah = [];
@@ -136,6 +153,19 @@ function compare(a, b) {
   if (worstInk > 60) masalah.push(`sel tinta paling beda ${worstInk}/255`);
   if (sumInk / cells > 3.5) masalah.push(`rata-rata selisih tinta ${(sumInk / cells).toFixed(2)}`);
   if (worstLum > 40) masalah.push(`luminans pada sel berisi kurva beda ${worstLum}`);
+  /* Rata-rata luminans per sel TIDAK menangkap salah warna deret: garis 2px di
+     dalam sel ~40x25 px hanya menggeser rata-ratanya beberapa tingkat — terbukti
+     hijau #2e7d4f → kuning #e0c23a lolos semua ambang di atas. Jadi warna
+     diperiksa langsung pada piksel kromatiknya. */
+  const ca = a.chrom, cbs = b.chrom;
+  if (!ca !== !cbs) masalah.push(`piksel berwarna ${ca ? ca[3] : 0} vs ${cbs ? cbs[3] : 0}`);
+  else if (ca) {
+    const dch = Math.max(Math.abs(ca[0] - cbs[0]), Math.abs(ca[1] - cbs[1]), Math.abs(ca[2] - cbs[2]));
+    if (dch > CHROM_CH) masalah.push(`warna garis beda ${dch}/255 (rgb ${ca.slice(0,3)} vs ${cbs.slice(0,3)})`);
+    const dr = Math.abs(ca[3] - cbs[3]) / Math.max(1, ca[3]);
+    if (dr > CHROM_N) masalah.push(`luas berwarna beda ${(dr * 100).toFixed(0)}% (${ca[3]} vs ${cbs[3]})`);
+    if (process.env.CHROM_REPORT) console.log(`   chrom ${ca.slice(0, 3)}x${ca[3]}  ${cbs.slice(0, 3)}x${cbs[3]}`);
+  }
   const ratio = a.total ? Math.abs(a.total - b.total) / a.total : b.total ? 1 : 0;
   if (ratio > 0.03) masalah.push(`jumlah piksel bertinta berbeda ${(ratio * 100).toFixed(1)}%`);
   return masalah;
@@ -146,7 +176,11 @@ const only = (() => {
   return i >= 0 ? process.argv[i + 1] : null;
 })();
 const groups = only ? [only] : ["hero", "data"];
-const seedFile = process.env.VL_SEED_FILE || "";
+/* Seed BAKALI file kosong: tanpa baris, chart-a/yield/ks semuanya berada di
+   keadaan "belum ada data" dan menggambar 471 px yang identik ketiganya —
+   gate-nya hijau tanpa menguji bucketing, urutan suhu, dan warna per pelarut
+   di useMetricSeries sama sekali. Kosong tetap bisa diuji: VL_SEED_FILE="". */
+const seedFile = process.env.VL_SEED_FILE ?? "tests/fixtures/mixed-rows.json";
 
 let gagal = 0,
   diperiksa = 0;

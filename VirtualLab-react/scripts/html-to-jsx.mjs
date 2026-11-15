@@ -21,6 +21,14 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { parse } from "node-html-parser";
 
+/* Section yang sudah dirangkai dengan tangan (state, handler, komponen).
+   Menggerukkannya ulang akan menghapus perakitan itu secara diam-diam, jadi
+   generator berhenti di sini sampai file dihapus dari daftar. Penjaga paritas
+   section beku adalah tests/compare-dom.cjs — ia membandingkan DOM yang
+   DIRENDER, jauh lebih kuat daripada membandingkan sumber. */
+const FROZEN = new Set(["lab"]);
+const FORCE = process.argv.includes("--force");
+
 const SRC = process.argv[2] || "../VirtualLab/index.html";
 const OUT_DIR = process.argv[3] || "src/sections";
 mkdirSync(OUT_DIR, { recursive: true });
@@ -262,6 +270,10 @@ for (const sec of root.querySelectorAll("section.section")) {
   if (flags.holes.size) imports.push(`import { ${[...flags.holes].sort().join(", ")} } from "@/sections/dynamic/charts";`);
 
   report.sections.push({ id, i18nKeys: flags.keys.size, lists: flags.listKeys.length, holes: [...flags.holes] });
+  if (FROZEN.has(id) && !FORCE) {
+    report.sections.push({ id, skipped: "beku (dirangkai dengan tangan)" });
+    continue;
+  }
   const Name = id.charAt(0).toUpperCase() + id.slice(1);
   const body =
     `/* Dihasilkan oleh scripts/html-to-jsx.mjs dari VirtualLab/index.html.\n` +

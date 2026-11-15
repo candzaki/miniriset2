@@ -2,6 +2,8 @@
    store.ts — State aplikasi (menggantikan 4 CustomEvent vanilla)
    ========================================================= */
 import { create } from "zustand";
+import { translate } from "@/lib/i18n";
+import { compute } from "@/lib/model";
 import type { LabResult } from "@/lib/model";
 import type { Lang } from "@/lib/model";
 import type { SectionName } from "@/lib/nav-icons";
@@ -90,21 +92,125 @@ export const useUi = create<UiState>()((set, get) => ({
   },
 }));
 
-/* ---------- Hasil run terakhir di tab Lab ----------
-   null = belum pernah dijalankan; vanilla tidak menggambar apa pun pada
-   #spectrum-canvas sebelum run pertama, jadi "kosong" harus dibedakan dari
-   "sudah ada hasil", bukan diwakili angka nol. Status mesin (idle/running/
-   done) sengaja tidak masuk state: ia hidup dan mati dalam satu timer di
-   lib/simulation.ts, sama seperti var status lokal di js/simulation.js. */
-interface RunState {
-  result: LabResult | null;
-  setResult: (result: LabResult | null) => void;
+/* ---------- Mesin run tab Lab (js/simulation.js) ----------
+   Status disimpan sebagai kunci + kelas, BUKAN teks jadi. Versi vanilla menulis
+   textContent lalu menimpanya lagi lewat kamus setiap ganti bahasa, sehingga
+   setelah satu run berhenti bahasa, baris status kembali berbunyi "Atur
+   parameter, lalu klik…" padahal hasilnya masih tampil di bawahnya. Di sini
+   teksnya selalu turunan dari state, jadi kalimat status tidak pernah
+   membohongi panel di bawahnya — satu-satunya penyimpangan perilaku yang
+   disengaja dari oracle, dan sengaja dicatat. */
+export type LabPhase = "idle" | "running" | "done";
+
+export interface LabStatus {
+  key: string;
+  cls: string;
+  map: Record<string, string | number>;
 }
 
-export const useLabRun = create<RunState>()((set) => ({
+interface RunState {
+  temp: number;
+  solvent: string;
+  ratio: string;
+  phase: LabPhase;
+  /** Hasil run terakhir (vanilla: lastResult). null = belum pernah dijalankan. */
+  result: LabResult | null;
+  /** Hasil sebelum run terakhir, pembanding baris delta (vanilla: prevResult). */
+  prev: LabResult | null;
+  /** Kelas .fresh pada panel hasil + spektrum, 1600ms setelah run selesai. */
+  fresh: boolean;
+  /** Nomor run; memaksa angka berjalan ulang walau nilainya sama persis
+      (vanilla memanggil countUp tiap klik Jalankan, bukan tiap perubahan
+      nilai), dan dinaikkan saat run SELESAI — bukan saat mulai. */
+  runId: number;
+  /** Suhu yang diminta saat tombol ditekan — dipakai label beaker dan baris
+      status selama 900ms berjalan. Slider masih boleh digeser di tengah jalan,
+      tapi angka yang sedang diproses tidak boleh ikut bergeser (di vanilla
+      hal ini terjadi gratis karena T ditangkap oleh closure setTimeout). */
+  runTemp: number;
+  status: LabStatus;
+  canSave: boolean;
+  setTemp: (temp: number) => void;
+  setSolvent: (solvent: string) => void;
+  setRatio: (ratio: string) => void;
+  run: () => void;
+  save: () => void;
+  reset: () => void;
+}
+
+const IDLE_STATUS: LabStatus = { key: "lab.statusIdle", cls: "", map: {} };
+const RUN_MS = 900;
+const FRESH_MS = 1600;
+let runTimer: ReturnType<typeof setTimeout> | undefined;
+let settleTimer: ReturnType<typeof setTimeout> | undefined;
+
+export const useLabRun = create<RunState>()((set, get) => ({
+  temp: 60,
+  solvent: "water",
+  ratio: "1:15",
+  phase: "idle",
   result: null,
-  setResult: (result) => set({ result }),
+  prev: null,
+  fresh: false,
+  runId: 0,
+  runTemp: 60,
+  status: IDLE_STATUS,
+  canSave: false,
+
+  setTemp: (temp) => set({ temp }),
+  setSolvent: (solvent) => set({ solvent }),
+  setRatio: (ratio) => set({ ratio }),
+
+  run: () => {
+    const { temp, solvent, ratio, result } = get();
+    clearTimeout(runTimer);
+    clearTimeout(settleTimer);
+    set({ phase: "running", fresh: false, canSave: false, runTemp: temp,
+      status: { key: "lab.statusRunning", cls: "running", map: { T: temp } } });
+
+    runTimer = setTimeout(() => {
+      const next = compute(temp, solvent, ratio);
+      set({
+        phase: "done",
+        result: next,
+        prev: result,
+        fresh: true,
+        canSave: true,
+        runId: get().runId + 1,
+        status: { key: "lab.statusDone", cls: "done", map: { T: temp } },
+      });
+      clearTimeout(settleTimer);
+      settleTimer = setTimeout(() => set({ fresh: false }), FRESH_MS);
+    }, RUN_MS);
+  },
+
+  /* Dedupe dan toast persis seperti save() di js/simulation.js:231-244 —
+     baris kembar ditolak, dan store catatan yang memberi tahu lewat
+     subscription-nya sendiri (menggantikan CustomEvent datachange). */
+  save: () => {
+    const { result } = get();
+    if (!result) return;
+    if (useLabData.getState().add(result)) {
+      set({ canSave: false, status: { key: "lab.statusSaved", cls: "done", map: { T: result.temp } } });
+      showToast(tlab("toast.saved"));
+    } else {
+      set({ status: { key: "lab.statusDup", cls: "done", map: { T: result.temp } } });
+      showToast(tlab("toast.duplicate"), "warn");
+    }
+  },
+
+  reset: () => {
+    clearTimeout(runTimer);
+    clearTimeout(settleTimer);
+    set({ phase: "idle", result: null, prev: null, fresh: false, canSave: false,
+      status: IDLE_STATUS });
+  },
 }));
+
+/** Toast butuh teks pada saat dipanggil, seperti Toast.show(t(...)) di vanilla. */
+function tlab(key: string): string {
+  return translate(useUi.getState().lang, key);
+}
 
 /* ---------- Catatan percobaan ---------- */
 interface DataState {
