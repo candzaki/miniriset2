@@ -1,0 +1,1167 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{nyt/apasortcite//global/global/global}
+    \entry{bukhari2023}{article}{}{}
+      \name{author}{7}{}{%
+        {{hash=06934347d50e3076f8f61e332c8c4a4c}{%
+           family={Bukhari},
+           familyi={B\bibinitperiod},
+           given={Mohammad\bibnamedelima Nadeem},
+           giveni={M\bibinitperiod\bibinitdelim N\bibinitperiod}}}%
+        {{hash=1372f6cd327199f1379d14c58d946c7c}{%
+           family={Wani},
+           familyi={W\bibinitperiod},
+           given={Mukhtar\bibnamedelima Ahmad},
+           giveni={M\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+        {{hash=820ac19de6f6ed3a9f7f3febb42051b2}{%
+           family={Fatima},
+           familyi={F\bibinitperiod},
+           given={Maryam},
+           giveni={M\bibinitperiod}}}%
+        {{hash=943c66d8cfe05e4bcff42f40e3c6e646}{%
+           family={Bukhari},
+           familyi={B\bibinitperiod},
+           given={Jehangir\bibnamedelimb Shah\bibnamedelima Syed},
+           giveni={J\bibinitperiod\bibinitdelim S\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+        {{hash=68187cb0cb62b1e5c60875ac78a17304}{%
+           family={Shabbir},
+           familyi={S\bibinitperiod},
+           given={Mohammad},
+           giveni={M\bibinitperiod}}}%
+        {{hash=4e9795eaaa7237e21d002734cc583fa8}{%
+           family={Rather},
+           familyi={R\bibinitperiod},
+           given={Luqman\bibnamedelima Jameel},
+           giveni={L\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+        {{hash=8769d4eb17e05484e1414860c60d5ec9}{%
+           family={Mohammad},
+           familyi={M\bibinitperiod},
+           given={Faqeer},
+           giveni={F\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Taylor \& Francis}%
+      }
+      \strng{namehash}{be8421a018df0511992b1224571fbb09}
+      \strng{fullhash}{594fe20ed5303ab4aa706b09913d68b7}
+      \strng{fullhashraw}{594fe20ed5303ab4aa706b09913d68b7}
+      \strng{bibnamehash}{594fe20ed5303ab4aa706b09913d68b7}
+      \strng{authorbibnamehash}{594fe20ed5303ab4aa706b09913d68b7}
+      \strng{authornamehash}{be8421a018df0511992b1224571fbb09}
+      \strng{authorfullhash}{594fe20ed5303ab4aa706b09913d68b7}
+      \strng{authorfullhashraw}{594fe20ed5303ab4aa706b09913d68b7}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Natural Fibers}
+      \field{number}{1}
+      \field{title}{Dyeing of Wool with Sappan Wood Natural Dye Using Metal Salts for Enhancement in Color and Fastness Properties}
+      \field{volume}{20}
+      \field{year}{2023}
+      \field{pages}{2208890}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1080/15440478.2023.2208890
+      \endverb
+    \endentry
+    \entry{datta2022}{article}{}{}
+      \name{author}{5}{}{%
+        {{hash=5c12112c9d62306e415728c56a66a4a9}{%
+           family={Datta},
+           familyi={D\bibinitperiod},
+           given={Manoj\bibnamedelima Kanti},
+           giveni={M\bibinitperiod\bibinitdelim K\bibinitperiod}}}%
+        {{hash=f98a1d05d0de7b66196e911242cd1fde}{%
+           family={Talukder},
+           familyi={T\bibinitperiod},
+           given={Md\bibnamedelima Eman},
+           giveni={M\bibinitperiod\bibinitdelim E\bibinitperiod}}}%
+        {{hash=ed9dd86e640ffb6406ff953e9d5b5594}{%
+           family={Faisal},
+           familyi={F\bibinitperiod},
+           given={Ashik\bibnamedelima Md},
+           giveni={A\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+        {{hash=050255cca60bf6f34aadbe23c3a6a8c9}{%
+           family={Sarker},
+           familyi={S\bibinitperiod},
+           given={Amit},
+           giveni={A\bibinitperiod}}}%
+        {{hash=26039ec0b761e39fb8c58a356671896a}{%
+           family={Jiang},
+           familyi={J\bibinitperiod},
+           given={Huiyu},
+           giveni={H\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Taylor \& Francis}%
+      }
+      \strng{namehash}{3726570ca2e8d2563958650f6f1b6fe0}
+      \strng{fullhash}{18ce4e3921c7d622d558bbfcce2e6a9d}
+      \strng{fullhashraw}{18ce4e3921c7d622d558bbfcce2e6a9d}
+      \strng{bibnamehash}{18ce4e3921c7d622d558bbfcce2e6a9d}
+      \strng{authorbibnamehash}{18ce4e3921c7d622d558bbfcce2e6a9d}
+      \strng{authornamehash}{3726570ca2e8d2563958650f6f1b6fe0}
+      \strng{authorfullhash}{18ce4e3921c7d622d558bbfcce2e6a9d}
+      \strng{authorfullhashraw}{18ce4e3921c7d622d558bbfcce2e6a9d}
+      \field{sortinit}{D}
+      \field{sortinithash}{6f385f66841fb5e82009dc833c761848}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Natural Fibers}
+      \field{number}{14}
+      \field{title}{The Sustainable Coloration of Wool Fabric Using Naturally Extracted Dyes from Sappan Heartwood}
+      \field{volume}{19}
+      \field{year}{2022}
+      \field{pages}{8474\bibrangedash 8487}
+      \range{pages}{14}
+      \verb{doi}
+      \verb 10.1080/15440478.2021.1982825
+      \endverb
+    \endentry
+    \entry{he2024}{article}{}{}
+      \name{author}{8}{}{%
+        {{hash=3547f28219b2022a97bd0898c8099a6a}{%
+           family={He},
+           familyi={H\bibinitperiod},
+           given={Jin},
+           giveni={J\bibinitperiod}}}%
+        {{hash=685d97480ebafb5a158e7c3dfdcb69a8}{%
+           family={Chen},
+           familyi={C\bibinitperiod},
+           given={Li},
+           giveni={L\bibinitperiod}}}%
+        {{hash=b6f73723fa62dc4a71c45ef46ae29fb5}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={Yusen},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=0bf400b7810b7079f2b91281b101168e}{%
+           family={Song},
+           familyi={S\bibinitperiod},
+           given={Danqing},
+           giveni={D\bibinitperiod}}}%
+        {{hash=afa55082e26d44afd4872079560da16a}{%
+           family={Du},
+           familyi={D\bibinitperiod},
+           given={Xun},
+           giveni={X\bibinitperiod}}}%
+        {{hash=88ebf1673f77ce95c5425e56eb6df83c}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Xiaona},
+           giveni={X\bibinitperiod}}}%
+        {{hash=5f3d069e9d2142d5b664b0c49ea6acdb}{%
+           family={Zhao},
+           familyi={Z\bibinitperiod},
+           given={Meiqi},
+           giveni={M\bibinitperiod}}}%
+        {{hash=f515dc213454f2618b4fc1b212e54466}{%
+           family={Qian},
+           familyi={Q\bibinitperiod},
+           given={Xian},
+           giveni={X\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Taylor \& Francis}%
+      }
+      \strng{namehash}{f9f1084e55f9f1ff339c77231af1438f}
+      \strng{fullhash}{9249adfff11f6de600ffea8b96fc150d}
+      \strng{fullhashraw}{9249adfff11f6de600ffea8b96fc150d}
+      \strng{bibnamehash}{9249adfff11f6de600ffea8b96fc150d}
+      \strng{authorbibnamehash}{9249adfff11f6de600ffea8b96fc150d}
+      \strng{authornamehash}{f9f1084e55f9f1ff339c77231af1438f}
+      \strng{authorfullhash}{9249adfff11f6de600ffea8b96fc150d}
+      \strng{authorfullhashraw}{9249adfff11f6de600ffea8b96fc150d}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{The Journal of the Textile Institute}
+      \field{number}{5}
+      \field{title}{Plant Dye-Based Sensors for Monitoring of Wound Status}
+      \field{volume}{115}
+      \field{year}{2024}
+      \field{pages}{785\bibrangedash 791}
+      \range{pages}{7}
+      \verb{doi}
+      \verb 10.1080/00405000.2022.2159660
+      \endverb
+    \endentry
+    \entry{lee2026}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=0a48ff6cd7955ef29d489ac53873e3f4}{%
+           family={Lee},
+           familyi={L\bibinitperiod},
+           given={Sang-Hyun},
+           giveni={S\bibinithyphendelim H\bibinitperiod}}}%
+        {{hash=89480567497bb186b625efe5db3855ac}{%
+           family={Oh},
+           familyi={O\bibinitperiod},
+           given={Jong-Seop},
+           giveni={J\bibinithyphendelim S\bibinitperiod}}}%
+        {{hash=79677b57597e4052ff71d08d964fcc49}{%
+           family={Choi},
+           familyi={C\bibinitperiod},
+           given={Tae-Ho},
+           giveni={T\bibinithyphendelim H\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Taylor \& Francis}%
+      }
+      \strng{namehash}{b488c8fae877975c9c8751fad5f44cfa}
+      \strng{fullhash}{198725cb2e57a9c4d8f87f693356a1de}
+      \strng{fullhashraw}{198725cb2e57a9c4d8f87f693356a1de}
+      \strng{bibnamehash}{198725cb2e57a9c4d8f87f693356a1de}
+      \strng{authorbibnamehash}{198725cb2e57a9c4d8f87f693356a1de}
+      \strng{authornamehash}{b488c8fae877975c9c8751fad5f44cfa}
+      \strng{authorfullhash}{198725cb2e57a9c4d8f87f693356a1de}
+      \strng{authorfullhashraw}{198725cb2e57a9c4d8f87f693356a1de}
+      \field{sortinit}{L}
+      \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Natural Fibers}
+      \field{number}{1}
+      \field{title}{Monitoring Aging Behavior of Traditional Natural Dye Extracts Using Portable {Fourier-Transform} Infrared Spectroscopy: {A} Basis for Future Non-Destructive Analysis of Dyed Cultural Heritage}
+      \field{volume}{23}
+      \field{year}{2026}
+      \field{pages}{2724162}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1080/15440478.2026.2724162
+      \endverb
+    \endentry
+    \entry{liu2025}{article}{}{}
+      \name{author}{7}{}{%
+        {{hash=b9bd44062ff3e092f1298991be24e4a3}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={Jiangtao},
+           giveni={J\bibinitperiod}}}%
+        {{hash=e47c16f090fd2b1fdcc386235bff8c77}{%
+           family={Han},
+           familyi={H\bibinitperiod},
+           given={Xue},
+           giveni={X\bibinitperiod}}}%
+        {{hash=0cea0fdca5d05fac769d78c7e42becef}{%
+           family={Yu},
+           familyi={Y\bibinitperiod},
+           given={Liuping},
+           giveni={L\bibinitperiod}}}%
+        {{hash=82435bd1991cd7cd4eb549a10a2934fa}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Jiandong},
+           giveni={J\bibinitperiod}}}%
+        {{hash=f062c0f8b7844f77c4acb55423c00a2d}{%
+           family={Huang},
+           familyi={H\bibinitperiod},
+           given={Shuangping},
+           giveni={S\bibinitperiod}}}%
+        {{hash=dd9571880705c6e430e1da750bd2baa9}{%
+           family={Yang},
+           familyi={Y\bibinitperiod},
+           given={Xihua},
+           giveni={X\bibinitperiod}}}%
+        {{hash=343996c920b9b1778eda527ca60ffd1b}{%
+           family={Chang},
+           familyi={C\bibinitperiod},
+           given={Honghong},
+           giveni={H\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Taylor \& Francis}%
+      }
+      \strng{namehash}{87c9d4f39e3ca9271554242ad43a7f08}
+      \strng{fullhash}{1fdfcc32f7dc1af1472506aefa4e1ece}
+      \strng{fullhashraw}{1fdfcc32f7dc1af1472506aefa4e1ece}
+      \strng{bibnamehash}{1fdfcc32f7dc1af1472506aefa4e1ece}
+      \strng{authorbibnamehash}{1fdfcc32f7dc1af1472506aefa4e1ece}
+      \strng{authornamehash}{87c9d4f39e3ca9271554242ad43a7f08}
+      \strng{authorfullhash}{1fdfcc32f7dc1af1472506aefa4e1ece}
+      \strng{authorfullhashraw}{1fdfcc32f7dc1af1472506aefa4e1ece}
+      \field{sortinit}{L}
+      \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Natural Product Research}
+      \field{number}{19}
+      \field{title}{Chemoenzymatic Formal Synthesis of {(+)-Brazilin}}
+      \field{volume}{39}
+      \field{year}{2025}
+      \field{pages}{5039\bibrangedash 5045}
+      \range{pages}{7}
+      \verb{doi}
+      \verb 10.1080/14786419.2024.2349255
+      \endverb
+    \endentry
+    \entry{nitayaphat2024}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=abe5df38422ecf021dfdfd7c49b55978}{%
+           family={Nitayaphat},
+           familyi={N\bibinitperiod},
+           given={Walaikorn},
+           giveni={W\bibinitperiod}}}%
+        {{hash=a3b58df5114d2bcb1c8945c3860f605c}{%
+           family={Jintakosol},
+           familyi={J\bibinitperiod},
+           given={Thanut},
+           giveni={T\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Taylor \& Francis}%
+      }
+      \strng{namehash}{cf4ae030e6bc9cf9e2f767515590b132}
+      \strng{fullhash}{cf4ae030e6bc9cf9e2f767515590b132}
+      \strng{fullhashraw}{cf4ae030e6bc9cf9e2f767515590b132}
+      \strng{bibnamehash}{cf4ae030e6bc9cf9e2f767515590b132}
+      \strng{authorbibnamehash}{cf4ae030e6bc9cf9e2f767515590b132}
+      \strng{authornamehash}{cf4ae030e6bc9cf9e2f767515590b132}
+      \strng{authorfullhash}{cf4ae030e6bc9cf9e2f767515590b132}
+      \strng{authorfullhashraw}{cf4ae030e6bc9cf9e2f767515590b132}
+      \field{sortinit}{N}
+      \field{sortinithash}{22369a73d5f88983a108b63f07f37084}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Natural Fibers}
+      \field{number}{1}
+      \field{title}{Dyeing of Pineapple Leaf Fibers Using Various Natural Dye Extracts and Mordants}
+      \field{volume}{21}
+      \field{year}{2024}
+      \field{pages}{2313867}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1080/15440478.2024.2313867
+      \endverb
+    \endentry
+    \entry{sharma2023}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=58f0cab5975ca9a1e2f7d08078e23b3f}{%
+           family={Sharma},
+           familyi={S\bibinitperiod},
+           given={Bharti},
+           giveni={B\bibinitperiod}}}%
+        {{hash=75ae59da94959e8d437c3a451a67751d}{%
+           family={Sharma},
+           familyi={S\bibinitperiod},
+           given={Simple},
+           giveni={S\bibinitperiod}}}%
+        {{hash=55daaf2020e39f99d4d814855f679170}{%
+           family={Harchanda},
+           familyi={H\bibinitperiod},
+           given={Archu},
+           giveni={A\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Taylor \& Francis}%
+      }
+      \strng{namehash}{e180fb415e0448e2bf7fa0a8e98ccb3e}
+      \strng{fullhash}{d5d664465920c2192025c03d804e0ded}
+      \strng{fullhashraw}{d5d664465920c2192025c03d804e0ded}
+      \strng{bibnamehash}{d5d664465920c2192025c03d804e0ded}
+      \strng{authorbibnamehash}{d5d664465920c2192025c03d804e0ded}
+      \strng{authornamehash}{e180fb415e0448e2bf7fa0a8e98ccb3e}
+      \strng{authorfullhash}{d5d664465920c2192025c03d804e0ded}
+      \strng{authorfullhashraw}{d5d664465920c2192025c03d804e0ded}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Wood Chemistry and Technology}
+      \field{number}{5}
+      \field{title}{Bioactive Compounds, Pharmacological Activity and Food Application of {\textit{Biancaea sappan}} ({Indian} Red Wood): {A} Critical Review}
+      \field{volume}{43}
+      \field{year}{2023}
+      \field{pages}{253\bibrangedash 270}
+      \range{pages}{18}
+      \verb{doi}
+      \verb 10.1080/02773813.2023.2237488
+      \endverb
+    \endentry
+    \entry{tiono2025}{article}{}{}
+      \name{author}{5}{}{%
+        {{hash=1740995c9314d82fe508377b55aabf82}{%
+           family={Tiono},
+           familyi={T\bibinitperiod},
+           given={Yovita\bibnamedelima Viona},
+           giveni={Y\bibinitperiod\bibinitdelim V\bibinitperiod}}}%
+        {{hash=86ac69b5a9d8dbb89fe02d236f33e06b}{%
+           family={Prasetyo},
+           familyi={P\bibinitperiod},
+           given={Agustinus\bibnamedelima Hadi},
+           giveni={A\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
+        {{hash=70dfb44a9a6fa31087af910b48a8256b}{%
+           family={Wulanjati},
+           familyi={W\bibinitperiod},
+           given={Martha\bibnamedelima P.},
+           giveni={M\bibinitperiod\bibinitdelim P\bibinitperiod}}}%
+        {{hash=b29a4f6b2d37553a2ecad0608531c875}{%
+           family={Wink},
+           familyi={W\bibinitperiod},
+           given={Michael},
+           giveni={M\bibinitperiod}}}%
+        {{hash=b44c910ac35df15345deabf0a52b4fd6}{%
+           family={Nurcahyanti},
+           familyi={N\bibinitperiod},
+           given={Agustina\bibnamedelimb Dwi\bibnamedelima Retno},
+           giveni={A\bibinitperiod\bibinitdelim D\bibinitperiod\bibinitdelim R\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Taylor \& Francis}%
+      }
+      \strng{namehash}{3d680a61469171163bc5c09a53e8baa1}
+      \strng{fullhash}{0d618eac16e8b08a692432d69ae9f9c2}
+      \strng{fullhashraw}{0d618eac16e8b08a692432d69ae9f9c2}
+      \strng{bibnamehash}{0d618eac16e8b08a692432d69ae9f9c2}
+      \strng{authorbibnamehash}{0d618eac16e8b08a692432d69ae9f9c2}
+      \strng{authornamehash}{3d680a61469171163bc5c09a53e8baa1}
+      \strng{authorfullhash}{0d618eac16e8b08a692432d69ae9f9c2}
+      \strng{authorfullhashraw}{0d618eac16e8b08a692432d69ae9f9c2}
+      \field{sortinit}{T}
+      \field{sortinithash}{9af77f0292593c26bde9a56e688eaee9}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Natural Product Research}
+      \field{number}{17}
+      \field{title}{Inhibition of Oxidative Stress of {\textit{Biancaea sappan}} ({L.}) {Tod.} from {Java}}
+      \field{volume}{39}
+      \field{year}{2025}
+      \field{pages}{4381\bibrangedash 4387}
+      \range{pages}{7}
+      \verb{doi}
+      \verb 10.1080/14786419.2024.2355585
+      \endverb
+    \endentry
+    \entry{xu2022}{article}{}{}
+      \name{author}{5}{}{%
+        {{hash=7888a7ca2334a7238793930f45e1c507}{%
+           family={Xu},
+           familyi={X\bibinitperiod},
+           given={Dongdong},
+           giveni={D\bibinitperiod}}}%
+        {{hash=b9bd44062ff3e092f1298991be24e4a3}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={Jiangtao},
+           giveni={J\bibinitperiod}}}%
+        {{hash=e47c16f090fd2b1fdcc386235bff8c77}{%
+           family={Han},
+           familyi={H\bibinitperiod},
+           given={Xue},
+           giveni={X\bibinitperiod}}}%
+        {{hash=f062c0f8b7844f77c4acb55423c00a2d}{%
+           family={Huang},
+           familyi={H\bibinitperiod},
+           given={Shuangping},
+           giveni={S\bibinitperiod}}}%
+        {{hash=dd9571880705c6e430e1da750bd2baa9}{%
+           family={Yang},
+           familyi={Y\bibinitperiod},
+           given={Xihua},
+           giveni={X\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Taylor \& Francis}%
+      }
+      \strng{namehash}{86720589a26728a40ef615cc86010023}
+      \strng{fullhash}{1e58160eb74defa8f0605aef1e5180bd}
+      \strng{fullhashraw}{1e58160eb74defa8f0605aef1e5180bd}
+      \strng{bibnamehash}{1e58160eb74defa8f0605aef1e5180bd}
+      \strng{authorbibnamehash}{1e58160eb74defa8f0605aef1e5180bd}
+      \strng{authornamehash}{86720589a26728a40ef615cc86010023}
+      \strng{authorfullhash}{1e58160eb74defa8f0605aef1e5180bd}
+      \strng{authorfullhashraw}{1e58160eb74defa8f0605aef1e5180bd}
+      \field{extraname}{1}
+      \field{sortinit}{X}
+      \field{sortinithash}{1965c258adceecf23ce3d67b05113442}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Synthetic Communications}
+      \field{number}{5}
+      \field{title}{A Novel Total Synthesis of {(+)-Brazilin}}
+      \field{volume}{52}
+      \field{year}{2022}
+      \field{pages}{724\bibrangedash 732}
+      \range{pages}{9}
+      \verb{doi}
+      \verb 10.1080/00397911.2022.2047732
+      \endverb
+    \endentry
+    \entry{xu2025}{article}{}{}
+      \name{author}{5}{}{%
+        {{hash=d5ffa18724632f01eea9ec8c2824ff66}{%
+           family={Xu},
+           familyi={X\bibinitperiod},
+           given={Fei},
+           giveni={F\bibinitperiod}}}%
+        {{hash=a44c7889cf91dcd3feb7c1e579b9ce18}{%
+           family={Jia},
+           familyi={J\bibinitperiod},
+           given={Xixian},
+           giveni={X\bibinitperiod}}}%
+        {{hash=d0b32b66a7dbd3aff48fa8cf1519ed72}{%
+           family={Zhao},
+           familyi={Z\bibinitperiod},
+           given={Zhijun},
+           giveni={Z\bibinitperiod}}}%
+        {{hash=6b170f4c37010a14987a849eab01fe7b}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Hong},
+           giveni={H\bibinitperiod}}}%
+        {{hash=eeb2c41db93152a44216f8b8004404ab}{%
+           family={Ji},
+           familyi={J\bibinitperiod},
+           given={Xinyu},
+           giveni={X\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Taylor \& Francis}%
+      }
+      \strng{namehash}{4aee2673392561a473a43e5fe0b84f37}
+      \strng{fullhash}{298c8388780073bf00eceb3231a0aae8}
+      \strng{fullhashraw}{298c8388780073bf00eceb3231a0aae8}
+      \strng{bibnamehash}{298c8388780073bf00eceb3231a0aae8}
+      \strng{authorbibnamehash}{298c8388780073bf00eceb3231a0aae8}
+      \strng{authornamehash}{4aee2673392561a473a43e5fe0b84f37}
+      \strng{authorfullhash}{298c8388780073bf00eceb3231a0aae8}
+      \strng{authorfullhashraw}{298c8388780073bf00eceb3231a0aae8}
+      \field{extraname}{2}
+      \field{sortinit}{X}
+      \field{sortinithash}{1965c258adceecf23ce3d67b05113442}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Natural Fibers}
+      \field{number}{1}
+      \field{title}{Evaluation of Color Characteristics, Color Gamut Range and Color Value of {Tussah} Silk Dyed with Three Natural Dyes and Their Binary Sequential Combination}
+      \field{volume}{22}
+      \field{year}{2025}
+      \field{pages}{2528558}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1080/15440478.2025.2528558
+      \endverb
+    \endentry
+  \enddatalist
+  \datalist[entry]{nyt/global//global/global/global}
+    \entry{bukhari2023}{article}{}{}
+      \name{author}{7}{}{%
+        {{hash=06934347d50e3076f8f61e332c8c4a4c}{%
+           family={Bukhari},
+           familyi={B\bibinitperiod},
+           given={Mohammad\bibnamedelima Nadeem},
+           giveni={M\bibinitperiod\bibinitdelim N\bibinitperiod}}}%
+        {{hash=1372f6cd327199f1379d14c58d946c7c}{%
+           family={Wani},
+           familyi={W\bibinitperiod},
+           given={Mukhtar\bibnamedelima Ahmad},
+           giveni={M\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+        {{hash=820ac19de6f6ed3a9f7f3febb42051b2}{%
+           family={Fatima},
+           familyi={F\bibinitperiod},
+           given={Maryam},
+           giveni={M\bibinitperiod}}}%
+        {{hash=943c66d8cfe05e4bcff42f40e3c6e646}{%
+           family={Bukhari},
+           familyi={B\bibinitperiod},
+           given={Jehangir\bibnamedelimb Shah\bibnamedelima Syed},
+           giveni={J\bibinitperiod\bibinitdelim S\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+        {{hash=68187cb0cb62b1e5c60875ac78a17304}{%
+           family={Shabbir},
+           familyi={S\bibinitperiod},
+           given={Mohammad},
+           giveni={M\bibinitperiod}}}%
+        {{hash=4e9795eaaa7237e21d002734cc583fa8}{%
+           family={Rather},
+           familyi={R\bibinitperiod},
+           given={Luqman\bibnamedelima Jameel},
+           giveni={L\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+        {{hash=8769d4eb17e05484e1414860c60d5ec9}{%
+           family={Mohammad},
+           familyi={M\bibinitperiod},
+           given={Faqeer},
+           giveni={F\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Taylor \& Francis}%
+      }
+      \strng{namehash}{be8421a018df0511992b1224571fbb09}
+      \strng{fullhash}{594fe20ed5303ab4aa706b09913d68b7}
+      \strng{fullhashraw}{594fe20ed5303ab4aa706b09913d68b7}
+      \strng{bibnamehash}{594fe20ed5303ab4aa706b09913d68b7}
+      \strng{authorbibnamehash}{594fe20ed5303ab4aa706b09913d68b7}
+      \strng{authornamehash}{be8421a018df0511992b1224571fbb09}
+      \strng{authorfullhash}{594fe20ed5303ab4aa706b09913d68b7}
+      \strng{authorfullhashraw}{594fe20ed5303ab4aa706b09913d68b7}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Natural Fibers}
+      \field{number}{1}
+      \field{title}{Dyeing of Wool with Sappan Wood Natural Dye Using Metal Salts for Enhancement in Color and Fastness Properties}
+      \field{volume}{20}
+      \field{year}{2023}
+      \field{pages}{2208890}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1080/15440478.2023.2208890
+      \endverb
+    \endentry
+    \entry{datta2022}{article}{}{}
+      \name{author}{5}{}{%
+        {{hash=5c12112c9d62306e415728c56a66a4a9}{%
+           family={Datta},
+           familyi={D\bibinitperiod},
+           given={Manoj\bibnamedelima Kanti},
+           giveni={M\bibinitperiod\bibinitdelim K\bibinitperiod}}}%
+        {{hash=f98a1d05d0de7b66196e911242cd1fde}{%
+           family={Talukder},
+           familyi={T\bibinitperiod},
+           given={Md\bibnamedelima Eman},
+           giveni={M\bibinitperiod\bibinitdelim E\bibinitperiod}}}%
+        {{hash=ed9dd86e640ffb6406ff953e9d5b5594}{%
+           family={Faisal},
+           familyi={F\bibinitperiod},
+           given={Ashik\bibnamedelima Md},
+           giveni={A\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+        {{hash=050255cca60bf6f34aadbe23c3a6a8c9}{%
+           family={Sarker},
+           familyi={S\bibinitperiod},
+           given={Amit},
+           giveni={A\bibinitperiod}}}%
+        {{hash=26039ec0b761e39fb8c58a356671896a}{%
+           family={Jiang},
+           familyi={J\bibinitperiod},
+           given={Huiyu},
+           giveni={H\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Taylor \& Francis}%
+      }
+      \strng{namehash}{3726570ca2e8d2563958650f6f1b6fe0}
+      \strng{fullhash}{18ce4e3921c7d622d558bbfcce2e6a9d}
+      \strng{fullhashraw}{18ce4e3921c7d622d558bbfcce2e6a9d}
+      \strng{bibnamehash}{18ce4e3921c7d622d558bbfcce2e6a9d}
+      \strng{authorbibnamehash}{18ce4e3921c7d622d558bbfcce2e6a9d}
+      \strng{authornamehash}{3726570ca2e8d2563958650f6f1b6fe0}
+      \strng{authorfullhash}{18ce4e3921c7d622d558bbfcce2e6a9d}
+      \strng{authorfullhashraw}{18ce4e3921c7d622d558bbfcce2e6a9d}
+      \field{sortinit}{D}
+      \field{sortinithash}{6f385f66841fb5e82009dc833c761848}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Natural Fibers}
+      \field{number}{14}
+      \field{title}{The Sustainable Coloration of Wool Fabric Using Naturally Extracted Dyes from Sappan Heartwood}
+      \field{volume}{19}
+      \field{year}{2022}
+      \field{pages}{8474\bibrangedash 8487}
+      \range{pages}{14}
+      \verb{doi}
+      \verb 10.1080/15440478.2021.1982825
+      \endverb
+    \endentry
+    \entry{he2024}{article}{}{}
+      \name{author}{8}{}{%
+        {{hash=3547f28219b2022a97bd0898c8099a6a}{%
+           family={He},
+           familyi={H\bibinitperiod},
+           given={Jin},
+           giveni={J\bibinitperiod}}}%
+        {{hash=685d97480ebafb5a158e7c3dfdcb69a8}{%
+           family={Chen},
+           familyi={C\bibinitperiod},
+           given={Li},
+           giveni={L\bibinitperiod}}}%
+        {{hash=b6f73723fa62dc4a71c45ef46ae29fb5}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={Yusen},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=0bf400b7810b7079f2b91281b101168e}{%
+           family={Song},
+           familyi={S\bibinitperiod},
+           given={Danqing},
+           giveni={D\bibinitperiod}}}%
+        {{hash=afa55082e26d44afd4872079560da16a}{%
+           family={Du},
+           familyi={D\bibinitperiod},
+           given={Xun},
+           giveni={X\bibinitperiod}}}%
+        {{hash=88ebf1673f77ce95c5425e56eb6df83c}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Xiaona},
+           giveni={X\bibinitperiod}}}%
+        {{hash=5f3d069e9d2142d5b664b0c49ea6acdb}{%
+           family={Zhao},
+           familyi={Z\bibinitperiod},
+           given={Meiqi},
+           giveni={M\bibinitperiod}}}%
+        {{hash=f515dc213454f2618b4fc1b212e54466}{%
+           family={Qian},
+           familyi={Q\bibinitperiod},
+           given={Xian},
+           giveni={X\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Taylor \& Francis}%
+      }
+      \strng{namehash}{f9f1084e55f9f1ff339c77231af1438f}
+      \strng{fullhash}{9249adfff11f6de600ffea8b96fc150d}
+      \strng{fullhashraw}{9249adfff11f6de600ffea8b96fc150d}
+      \strng{bibnamehash}{9249adfff11f6de600ffea8b96fc150d}
+      \strng{authorbibnamehash}{9249adfff11f6de600ffea8b96fc150d}
+      \strng{authornamehash}{f9f1084e55f9f1ff339c77231af1438f}
+      \strng{authorfullhash}{9249adfff11f6de600ffea8b96fc150d}
+      \strng{authorfullhashraw}{9249adfff11f6de600ffea8b96fc150d}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{The Journal of the Textile Institute}
+      \field{number}{5}
+      \field{title}{Plant Dye-Based Sensors for Monitoring of Wound Status}
+      \field{volume}{115}
+      \field{year}{2024}
+      \field{pages}{785\bibrangedash 791}
+      \range{pages}{7}
+      \verb{doi}
+      \verb 10.1080/00405000.2022.2159660
+      \endverb
+    \endentry
+    \entry{lee2026}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=0a48ff6cd7955ef29d489ac53873e3f4}{%
+           family={Lee},
+           familyi={L\bibinitperiod},
+           given={Sang-Hyun},
+           giveni={S\bibinithyphendelim H\bibinitperiod}}}%
+        {{hash=89480567497bb186b625efe5db3855ac}{%
+           family={Oh},
+           familyi={O\bibinitperiod},
+           given={Jong-Seop},
+           giveni={J\bibinithyphendelim S\bibinitperiod}}}%
+        {{hash=79677b57597e4052ff71d08d964fcc49}{%
+           family={Choi},
+           familyi={C\bibinitperiod},
+           given={Tae-Ho},
+           giveni={T\bibinithyphendelim H\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Taylor \& Francis}%
+      }
+      \strng{namehash}{b488c8fae877975c9c8751fad5f44cfa}
+      \strng{fullhash}{198725cb2e57a9c4d8f87f693356a1de}
+      \strng{fullhashraw}{198725cb2e57a9c4d8f87f693356a1de}
+      \strng{bibnamehash}{198725cb2e57a9c4d8f87f693356a1de}
+      \strng{authorbibnamehash}{198725cb2e57a9c4d8f87f693356a1de}
+      \strng{authornamehash}{b488c8fae877975c9c8751fad5f44cfa}
+      \strng{authorfullhash}{198725cb2e57a9c4d8f87f693356a1de}
+      \strng{authorfullhashraw}{198725cb2e57a9c4d8f87f693356a1de}
+      \field{sortinit}{L}
+      \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Natural Fibers}
+      \field{number}{1}
+      \field{title}{Monitoring Aging Behavior of Traditional Natural Dye Extracts Using Portable {Fourier-Transform} Infrared Spectroscopy: {A} Basis for Future Non-Destructive Analysis of Dyed Cultural Heritage}
+      \field{volume}{23}
+      \field{year}{2026}
+      \field{pages}{2724162}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1080/15440478.2026.2724162
+      \endverb
+    \endentry
+    \entry{liu2025}{article}{}{}
+      \name{author}{7}{}{%
+        {{hash=b9bd44062ff3e092f1298991be24e4a3}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={Jiangtao},
+           giveni={J\bibinitperiod}}}%
+        {{hash=e47c16f090fd2b1fdcc386235bff8c77}{%
+           family={Han},
+           familyi={H\bibinitperiod},
+           given={Xue},
+           giveni={X\bibinitperiod}}}%
+        {{hash=0cea0fdca5d05fac769d78c7e42becef}{%
+           family={Yu},
+           familyi={Y\bibinitperiod},
+           given={Liuping},
+           giveni={L\bibinitperiod}}}%
+        {{hash=82435bd1991cd7cd4eb549a10a2934fa}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Jiandong},
+           giveni={J\bibinitperiod}}}%
+        {{hash=f062c0f8b7844f77c4acb55423c00a2d}{%
+           family={Huang},
+           familyi={H\bibinitperiod},
+           given={Shuangping},
+           giveni={S\bibinitperiod}}}%
+        {{hash=dd9571880705c6e430e1da750bd2baa9}{%
+           family={Yang},
+           familyi={Y\bibinitperiod},
+           given={Xihua},
+           giveni={X\bibinitperiod}}}%
+        {{hash=343996c920b9b1778eda527ca60ffd1b}{%
+           family={Chang},
+           familyi={C\bibinitperiod},
+           given={Honghong},
+           giveni={H\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Taylor \& Francis}%
+      }
+      \strng{namehash}{87c9d4f39e3ca9271554242ad43a7f08}
+      \strng{fullhash}{1fdfcc32f7dc1af1472506aefa4e1ece}
+      \strng{fullhashraw}{1fdfcc32f7dc1af1472506aefa4e1ece}
+      \strng{bibnamehash}{1fdfcc32f7dc1af1472506aefa4e1ece}
+      \strng{authorbibnamehash}{1fdfcc32f7dc1af1472506aefa4e1ece}
+      \strng{authornamehash}{87c9d4f39e3ca9271554242ad43a7f08}
+      \strng{authorfullhash}{1fdfcc32f7dc1af1472506aefa4e1ece}
+      \strng{authorfullhashraw}{1fdfcc32f7dc1af1472506aefa4e1ece}
+      \field{sortinit}{L}
+      \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Natural Product Research}
+      \field{number}{19}
+      \field{title}{Chemoenzymatic Formal Synthesis of {(+)-Brazilin}}
+      \field{volume}{39}
+      \field{year}{2025}
+      \field{pages}{5039\bibrangedash 5045}
+      \range{pages}{7}
+      \verb{doi}
+      \verb 10.1080/14786419.2024.2349255
+      \endverb
+    \endentry
+    \entry{nitayaphat2024}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=abe5df38422ecf021dfdfd7c49b55978}{%
+           family={Nitayaphat},
+           familyi={N\bibinitperiod},
+           given={Walaikorn},
+           giveni={W\bibinitperiod}}}%
+        {{hash=a3b58df5114d2bcb1c8945c3860f605c}{%
+           family={Jintakosol},
+           familyi={J\bibinitperiod},
+           given={Thanut},
+           giveni={T\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Taylor \& Francis}%
+      }
+      \strng{namehash}{cf4ae030e6bc9cf9e2f767515590b132}
+      \strng{fullhash}{cf4ae030e6bc9cf9e2f767515590b132}
+      \strng{fullhashraw}{cf4ae030e6bc9cf9e2f767515590b132}
+      \strng{bibnamehash}{cf4ae030e6bc9cf9e2f767515590b132}
+      \strng{authorbibnamehash}{cf4ae030e6bc9cf9e2f767515590b132}
+      \strng{authornamehash}{cf4ae030e6bc9cf9e2f767515590b132}
+      \strng{authorfullhash}{cf4ae030e6bc9cf9e2f767515590b132}
+      \strng{authorfullhashraw}{cf4ae030e6bc9cf9e2f767515590b132}
+      \field{sortinit}{N}
+      \field{sortinithash}{22369a73d5f88983a108b63f07f37084}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Natural Fibers}
+      \field{number}{1}
+      \field{title}{Dyeing of Pineapple Leaf Fibers Using Various Natural Dye Extracts and Mordants}
+      \field{volume}{21}
+      \field{year}{2024}
+      \field{pages}{2313867}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1080/15440478.2024.2313867
+      \endverb
+    \endentry
+    \entry{sharma2023}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=58f0cab5975ca9a1e2f7d08078e23b3f}{%
+           family={Sharma},
+           familyi={S\bibinitperiod},
+           given={Bharti},
+           giveni={B\bibinitperiod}}}%
+        {{hash=75ae59da94959e8d437c3a451a67751d}{%
+           family={Sharma},
+           familyi={S\bibinitperiod},
+           given={Simple},
+           giveni={S\bibinitperiod}}}%
+        {{hash=55daaf2020e39f99d4d814855f679170}{%
+           family={Harchanda},
+           familyi={H\bibinitperiod},
+           given={Archu},
+           giveni={A\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Taylor \& Francis}%
+      }
+      \strng{namehash}{e180fb415e0448e2bf7fa0a8e98ccb3e}
+      \strng{fullhash}{d5d664465920c2192025c03d804e0ded}
+      \strng{fullhashraw}{d5d664465920c2192025c03d804e0ded}
+      \strng{bibnamehash}{d5d664465920c2192025c03d804e0ded}
+      \strng{authorbibnamehash}{d5d664465920c2192025c03d804e0ded}
+      \strng{authornamehash}{e180fb415e0448e2bf7fa0a8e98ccb3e}
+      \strng{authorfullhash}{d5d664465920c2192025c03d804e0ded}
+      \strng{authorfullhashraw}{d5d664465920c2192025c03d804e0ded}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Wood Chemistry and Technology}
+      \field{number}{5}
+      \field{title}{Bioactive Compounds, Pharmacological Activity and Food Application of {\textit{Biancaea sappan}} ({Indian} Red Wood): {A} Critical Review}
+      \field{volume}{43}
+      \field{year}{2023}
+      \field{pages}{253\bibrangedash 270}
+      \range{pages}{18}
+      \verb{doi}
+      \verb 10.1080/02773813.2023.2237488
+      \endverb
+    \endentry
+    \entry{tiono2025}{article}{}{}
+      \name{author}{5}{}{%
+        {{hash=1740995c9314d82fe508377b55aabf82}{%
+           family={Tiono},
+           familyi={T\bibinitperiod},
+           given={Yovita\bibnamedelima Viona},
+           giveni={Y\bibinitperiod\bibinitdelim V\bibinitperiod}}}%
+        {{hash=86ac69b5a9d8dbb89fe02d236f33e06b}{%
+           family={Prasetyo},
+           familyi={P\bibinitperiod},
+           given={Agustinus\bibnamedelima Hadi},
+           giveni={A\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
+        {{hash=70dfb44a9a6fa31087af910b48a8256b}{%
+           family={Wulanjati},
+           familyi={W\bibinitperiod},
+           given={Martha\bibnamedelima P.},
+           giveni={M\bibinitperiod\bibinitdelim P\bibinitperiod}}}%
+        {{hash=b29a4f6b2d37553a2ecad0608531c875}{%
+           family={Wink},
+           familyi={W\bibinitperiod},
+           given={Michael},
+           giveni={M\bibinitperiod}}}%
+        {{hash=b44c910ac35df15345deabf0a52b4fd6}{%
+           family={Nurcahyanti},
+           familyi={N\bibinitperiod},
+           given={Agustina\bibnamedelimb Dwi\bibnamedelima Retno},
+           giveni={A\bibinitperiod\bibinitdelim D\bibinitperiod\bibinitdelim R\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Taylor \& Francis}%
+      }
+      \strng{namehash}{3d680a61469171163bc5c09a53e8baa1}
+      \strng{fullhash}{0d618eac16e8b08a692432d69ae9f9c2}
+      \strng{fullhashraw}{0d618eac16e8b08a692432d69ae9f9c2}
+      \strng{bibnamehash}{0d618eac16e8b08a692432d69ae9f9c2}
+      \strng{authorbibnamehash}{0d618eac16e8b08a692432d69ae9f9c2}
+      \strng{authornamehash}{3d680a61469171163bc5c09a53e8baa1}
+      \strng{authorfullhash}{0d618eac16e8b08a692432d69ae9f9c2}
+      \strng{authorfullhashraw}{0d618eac16e8b08a692432d69ae9f9c2}
+      \field{sortinit}{T}
+      \field{sortinithash}{9af77f0292593c26bde9a56e688eaee9}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Natural Product Research}
+      \field{number}{17}
+      \field{title}{Inhibition of Oxidative Stress of {\textit{Biancaea sappan}} ({L.}) {Tod.} from {Java}}
+      \field{volume}{39}
+      \field{year}{2025}
+      \field{pages}{4381\bibrangedash 4387}
+      \range{pages}{7}
+      \verb{doi}
+      \verb 10.1080/14786419.2024.2355585
+      \endverb
+    \endentry
+    \entry{xu2022}{article}{}{}
+      \name{author}{5}{}{%
+        {{hash=7888a7ca2334a7238793930f45e1c507}{%
+           family={Xu},
+           familyi={X\bibinitperiod},
+           given={Dongdong},
+           giveni={D\bibinitperiod}}}%
+        {{hash=b9bd44062ff3e092f1298991be24e4a3}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={Jiangtao},
+           giveni={J\bibinitperiod}}}%
+        {{hash=e47c16f090fd2b1fdcc386235bff8c77}{%
+           family={Han},
+           familyi={H\bibinitperiod},
+           given={Xue},
+           giveni={X\bibinitperiod}}}%
+        {{hash=f062c0f8b7844f77c4acb55423c00a2d}{%
+           family={Huang},
+           familyi={H\bibinitperiod},
+           given={Shuangping},
+           giveni={S\bibinitperiod}}}%
+        {{hash=dd9571880705c6e430e1da750bd2baa9}{%
+           family={Yang},
+           familyi={Y\bibinitperiod},
+           given={Xihua},
+           giveni={X\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Taylor \& Francis}%
+      }
+      \strng{namehash}{86720589a26728a40ef615cc86010023}
+      \strng{fullhash}{1e58160eb74defa8f0605aef1e5180bd}
+      \strng{fullhashraw}{1e58160eb74defa8f0605aef1e5180bd}
+      \strng{bibnamehash}{1e58160eb74defa8f0605aef1e5180bd}
+      \strng{authorbibnamehash}{1e58160eb74defa8f0605aef1e5180bd}
+      \strng{authornamehash}{86720589a26728a40ef615cc86010023}
+      \strng{authorfullhash}{1e58160eb74defa8f0605aef1e5180bd}
+      \strng{authorfullhashraw}{1e58160eb74defa8f0605aef1e5180bd}
+      \field{extraname}{1}
+      \field{sortinit}{X}
+      \field{sortinithash}{1965c258adceecf23ce3d67b05113442}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Synthetic Communications}
+      \field{number}{5}
+      \field{title}{A Novel Total Synthesis of {(+)-Brazilin}}
+      \field{volume}{52}
+      \field{year}{2022}
+      \field{pages}{724\bibrangedash 732}
+      \range{pages}{9}
+      \verb{doi}
+      \verb 10.1080/00397911.2022.2047732
+      \endverb
+    \endentry
+    \entry{xu2025}{article}{}{}
+      \name{author}{5}{}{%
+        {{hash=d5ffa18724632f01eea9ec8c2824ff66}{%
+           family={Xu},
+           familyi={X\bibinitperiod},
+           given={Fei},
+           giveni={F\bibinitperiod}}}%
+        {{hash=a44c7889cf91dcd3feb7c1e579b9ce18}{%
+           family={Jia},
+           familyi={J\bibinitperiod},
+           given={Xixian},
+           giveni={X\bibinitperiod}}}%
+        {{hash=d0b32b66a7dbd3aff48fa8cf1519ed72}{%
+           family={Zhao},
+           familyi={Z\bibinitperiod},
+           given={Zhijun},
+           giveni={Z\bibinitperiod}}}%
+        {{hash=6b170f4c37010a14987a849eab01fe7b}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Hong},
+           giveni={H\bibinitperiod}}}%
+        {{hash=eeb2c41db93152a44216f8b8004404ab}{%
+           family={Ji},
+           familyi={J\bibinitperiod},
+           given={Xinyu},
+           giveni={X\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Taylor \& Francis}%
+      }
+      \strng{namehash}{4aee2673392561a473a43e5fe0b84f37}
+      \strng{fullhash}{298c8388780073bf00eceb3231a0aae8}
+      \strng{fullhashraw}{298c8388780073bf00eceb3231a0aae8}
+      \strng{bibnamehash}{298c8388780073bf00eceb3231a0aae8}
+      \strng{authorbibnamehash}{298c8388780073bf00eceb3231a0aae8}
+      \strng{authornamehash}{4aee2673392561a473a43e5fe0b84f37}
+      \strng{authorfullhash}{298c8388780073bf00eceb3231a0aae8}
+      \strng{authorfullhashraw}{298c8388780073bf00eceb3231a0aae8}
+      \field{extraname}{2}
+      \field{sortinit}{X}
+      \field{sortinithash}{1965c258adceecf23ce3d67b05113442}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Natural Fibers}
+      \field{number}{1}
+      \field{title}{Evaluation of Color Characteristics, Color Gamut Range and Color Value of {Tussah} Silk Dyed with Three Natural Dyes and Their Binary Sequential Combination}
+      \field{volume}{22}
+      \field{year}{2025}
+      \field{pages}{2528558}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1080/15440478.2025.2528558
+      \endverb
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

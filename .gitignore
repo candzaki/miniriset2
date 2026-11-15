@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.qoder/
+.agents/
+out/
+.taste-skill/
+*.log
+main.aux
+main.bcf
+main.run.xml
+main.blg
+main.toc
+main.out
+.DS_Store

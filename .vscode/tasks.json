@@ -1,0 +1,55 @@
+{
+    // Task untuk VirtualLab: server statis tanpa build step.
+    // "serve: VirtualLab" dipakai sebagai preLaunchTask di launch.json.
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "serve: VirtualLab",
+            "detail": "Sajikan VirtualLab/ di port 8080 pada semua interface (localhost + alamat LAN)",
+            "type": "shell",
+            "command": "lsof -nP -iTCP:8080 -sTCP:LISTEN > /dev/null 2>&1 && echo 'Serving HTTP on :8080 — memakai server yang sudah berjalan' || python3 -u -m http.server 8080 --bind 0.0.0.0 --directory VirtualLab",
+            "options": { "cwd": "${workspaceFolder}" },
+            "isBackground": true,
+            "problemMatcher": {
+                "pattern": { "regexp": "^$" },
+                "background": {
+                    "activeOnStart": true,
+                    "beginsPattern": "Serving HTTP on",
+                    "endsPattern": "Serving HTTP on"
+                }
+            },
+            "presentation": { "reveal": "silent", "panel": "dedicated", "group": "dev" }
+        },
+        {
+            "label": "buka: browser default",
+            "detail": "Buka http://localhost:8080/ di browser default",
+            "type": "shell",
+            "command": "open http://localhost:8080/",
+            "dependsOn": "serve: VirtualLab",
+            "presentation": { "reveal": "silent", "panel": "shared", "group": "dev" }
+        },
+        {
+            "label": "buka: Chrome",
+            "detail": "Buka http://localhost:8080/ di Google Chrome",
+            "type": "shell",
+            "command": "open -a 'Google Chrome' http://localhost:8080/",
+            "dependsOn": "serve: VirtualLab",
+            "presentation": { "reveal": "silent", "panel": "shared", "group": "dev" }
+        },
+        {
+            "label": "buka: Safari",
+            "detail": "Buka http://localhost:8080/ di Safari",
+            "type": "shell",
+            "command": "open -a Safari http://localhost:8080/",
+            "dependsOn": "serve: VirtualLab",
+            "presentation": { "reveal": "silent", "panel": "shared", "group": "dev" }
+        },
+        {
+            "label": "alamat: URL untuk HP/tablet",
+            "detail": "Cetak alamat LAN yang bisa dibuka dari perangkat lain di jaringan yang sama",
+            "type": "shell",
+            "command": "echo \"HP/tablet: http://$(ipconfig getifaddr en0 || ipconfig getifaddr en1):8080/  (data tersimpan per-origin, jadi belum tentu sama dengan yang di localhost)\"",
+            "presentation": { "reveal": "always", "panel": "shared", "group": "dev" }
+        }
+    ]
+}

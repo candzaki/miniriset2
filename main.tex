@@ -1,0 +1,92 @@
+\documentclass[12pt,a4paper]{report}
+
+% =========================================================
+% STYLE PROPOSAL (PANDUAN TUGAS AKHIR UNNES 2024)
+% =========================================================
+
+\usepackage{proposal}
+\renewcommand{\contentsname}{DAFTAR ISI}
+\renewcommand{\listtablename}{DAFTAR TABEL}
+\renewcommand{\listfigurename}{DAFTAR GAMBAR}
+\renewcommand{\chaptername}{BAB}
+\renewcommand{\tablename}{Tabel}
+\renewcommand{\figurename}{Gambar}
+
+% =========================================================
+% DOKUMEN
+% =========================================================
+
+\begin{document}
+
+% =========================================================
+% BAGIAN AWAL (BAGIAN DEPAN SESUAI PANDUAN UNNES 2024)
+% =========================================================
+
+\input{pembuka/cover.tex}
+
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+\input{pembuka/persetujuan.tex}
+\input{pembuka/pengesahan.tex}
+\input{pembuka/pernyataan.tex}
+\input{pembuka/moto_persembahan.tex}
+\input{pembuka/abstrak.tex}
+\input{pembuka/abstract.tex}
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{\contentsname}
+\tableofcontents
+
+% 5) Daftar Tabel (disimpan sementara, diaktifkan kembali jika ada tabel)
+% \clearpage
+% \phantomsection
+% \addcontentsline{toc}{chapter}{\listtablename}
+% \listoftables
+
+% 6) Daftar Gambar (disimpan sementara, diaktifkan kembali jika dibutuhkan)
+% \clearpage
+% \phantomsection
+% \addcontentsline{toc}{chapter}{\listfigurename}
+% \listoffigures
+
+% =========================================================
+% BAGIAN UTAMA (COVER SAMPAI BAB 1 AKTIF)
+% =========================================================
+
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% BAB 1 PENDAHULUAN
+\input{bab/bab1.tex}
+
+% BAB 2 KAJIAN PUSTAKA (Disimpan sementara karena belum penelitian)
+% \input{bab/bab2.tex}
+
+% BAB 3 METODE PENELITIAN (Disimpan sementara karena belum penelitian)
+% \input{bab/bab3.tex}
+
+% =========================================================
+% BAGIAN AKHIR (DAFTAR PUSTAKA AKTIF, LAMPIRAN DISIMPAN)
+% =========================================================
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{DAFTAR PUSTAKA}
+\chapter*{DAFTAR PUSTAKA}
+
+\nocite{*}
+\printbibliography[heading=none]
+
+% Lampiran-Lampiran (Disimpan sementara karena belum penelitian)
+% \clearpage
+% \input{lampiran/biodata.tex}
+% \input{lampiran/skpembimbing.tex}
+% \input{lampiran/instrumen.tex}
+% \input{lampiran/validasi.tex}
+% \input{lampiran/analisis.tex}
+% \input{lampiran/data.tex}
+
+\end{document}

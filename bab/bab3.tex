@@ -1,0 +1,250 @@
+% !TeX root = ../main.tex
+% =========================================================
+% BAB III: METODE PENELITIAN
+% =========================================================
+
+\chapter{METODE PENELITIAN}
+
+\section{Pendekatan, Jenis, dan Prosedur Penelitian}
+
+\subsection{Pendekatan dan Jenis Penelitian}
+
+Penelitian ini menggunakan pendekatan eksperimen laboratorium murni (\textit{true laboratory experiment}) yang dipadukan secara integratif dengan pendekatan kualitatif etnografi etnosains serta kerangka pengembangan desain instruksional model 4D (\textit{Define, Design, Develop, Disseminate}) \parencite{datta2022,nitayaphat2024}. 
+
+Pendekatan eksperimen laboratorium murni diterapkan untuk mengkaji secara objektif dan terukur pengaruh suhu ekstraksi terhadap parameter fisikokimia ekstrak kayu secang (\textit{Caesalpinia sappan L.}), meliputi intensitas warna melalui koordinat kromatisitas CIE $L^*, a^*, b^*$, nilai kekuatan warna (\textit{color strength}, $K/S$), profil spektrum absorbansi UV-Vis pada panjang gelombang maksimum ($\lambda_{\text{maks}}$), perolehan persentase rendemen gravimetri, serta stabilitas termal pigmen brazilein terhadap kinetika degradasi panas. Seluruh unit percobaan dikontrol secara ketat di laboratorium kimia guna meminimalkan galat acak dan menjamin replikabilitas data.
+
+Pendekatan kualitatif etnografi etnosains digunakan untuk menggali, mendokumentasikan, dan merekonstruksi pengetahuan asli masyarakat (\textit{indigenous science}) perajin batik tradisional Jawa Tengah dalam mengolah dan merebus serutan kayu secang. Pengetahuan empiris turun-temurun yang bersifat tacit ini ditransformasikan ke dalam konsep sains ilmiah kimia (\textit{scientific science}) pada tiga level representasi kimia (makroskopik, submikroskopik, dan simbolik). Selanjutnya, temuan eksperimen suhu optimum dan matriks rekonstruksi etnosains tersebut diformulasikan ke dalam rancangan prosedur praktikum kimia skala mikro (\textit{microscale chemistry}) yang aman, hemat energi, murah, dan aplikatif untuk mendukung pembelajaran kimia kontekstual di tingkat sekolah menengah.
+
+\subsection{Desain Eksperimen Laboratorium RAL Faktorial}
+
+Eksperimen laboratorium dirancang menggunakan \textbf{Rancangan Acak Lengkap (RAL) Faktorial $2 \times 5 \times 3$} dengan 3 kali pengulangan (\textit{triplo}) untuk setiap kombinasi perlakuan. Penetapan taraf faktor operasional didasarkan pada temuan empiris optimasi ekstraksi secang pada literatur internasional mutakhir \parencite{bukhari2023,datta2022,he2024,lee2026,nitayaphat2024,sharma2023,xu2025}. Tiga faktor perlakuan yang diuji adalah:
+\begin{enumerate}
+    \item \textbf{Faktor A (Jenis Pelarut Ramah Lingkungan, 2 taraf):}
+    \begin{itemize}[noitemsep]
+        \item $A_1$ = Akuades murni terdemineralisasi ($\text{H}_2\text{O}$)
+        \item $A_2$ = Bio-etanol encer 50\% ($\text{C}_2\text{H}_5\text{OH}$ : $\text{H}_2\text{O}$ = 1:1 v/v)
+    \end{itemize}
+    \item \textbf{Faktor B (Suhu Ekstraksi Termostatik, 5 taraf):}
+    \begin{itemize}[noitemsep]
+        \item $B_1 = 40\ ^\circ\text{C}$
+        \item $B_2 = 50\ ^\circ\text{C}$
+        \item $B_3 = 60\ ^\circ\text{C}$
+        \item $B_4 = 70\ ^\circ\text{C}$
+        \item $B_5 = 80\ ^\circ\text{C}$
+    \end{itemize}
+    \item \textbf{Faktor C (Rasio Massa Bahan terhadap Volume Pelarut, 3 taraf):}
+    \begin{itemize}[noitemsep]
+        \item $C_1 = 1:10\ \text{g/mL}$ (10,0 g simplisia dalam 100 mL pelarut)
+        \item $C_2 = 1:15\ \text{g/mL}$ (10,0 g simplisia dalam 150 mL pelarut)
+        \item $C_3 = 1:20\ \text{g/mL}$ (10,0 g simplisia dalam 200 mL pelarut)
+    \end{itemize}
+\end{enumerate}
+Dengan demikian, terdapat $2 \times 5 \times 3 = 30$ satuan kombinasi perlakuan. Dengan pengulangan secara \textit{triplo}, total unit percobaan laboratorium berjumlah 90 unit sampel yang dialokasikan secara acak penuh (\textit{completely randomized}).
+
+Model matematis linier untuk rancangan percobaan faktorial tiga faktor ini dinyatakan sebagai:
+\begin{equation}
+Y_{ijkl} = \mu + \alpha_i + \beta_j + \gamma_k + (\alpha\beta)_{ij} + (\alpha\gamma)_{ik} + (\beta\gamma)_{jk} + (\alpha\beta\gamma)_{ijk} + \varepsilon_{ijkl}
+\end{equation}
+di mana:
+\begin{itemize}[noitemsep]
+    \item $Y_{ijkl}$ adalah nilai pengamatan variabel respon (persentase rendemen ekstrak (\%) atau nilai absorbansi $A$ pada $\lambda_{\text{maks}}$) pada satuan percobaan perlakuan ke-$ijk$ ulangan ke-$l$ ($l = 1, 2, 3$).
+    \item $\mu$ adalah nilai rata-rata umum percobaan (\textit{grand mean}).
+    \item $\alpha_i$ adalah pengaruh utama faktor jenis pelarut taraf ke-$i$ ($i = 1, 2$).
+    \item $\beta_j$ adalah pengaruh utama faktor suhu ekstraksi taraf ke-$j$ ($j = 1, 2, 3, 4, 5$).
+    \item $\gamma_k$ adalah pengaruh utama faktor rasio massa bahan:pelarut taraf ke-$k$ ($k = 1, 2, 3$).
+    \item $(\alpha\beta)_{ij}, (\alpha\gamma)_{ik}, (\beta\gamma)_{jk}, (\alpha\beta\gamma)_{ijk}$ adalah komponen pengaruh interaksi antarfaktor.
+    \item $\varepsilon_{ijkl}$ adalah galat acak percobaan ($\varepsilon_{ijkl} \sim \text{NIID}(0, \sigma^2)$).
+\end{itemize}
+
+\subsection{Alat dan Bahan Penelitian}
+\begin{enumerate}
+    \item \textbf{Bahan Penelitian:} Serutan teras kayu secang (\textit{Caesalpinia sappan L.}) kering diperoleh dari sentra perajin batik di Jawa Tengah, akuades murni terdemineralisasi, bio-etanol teknis terpurifikasi dan p.a. Merck, kertas saring Whatman No. 42, serta larutan buffer standar pH 4,00 dan pH 7,00.
+    \item \textbf{Alat Penelitian:} Neraca analitik digital ketelitian $0{,}0001\ \text{g}$ (Ohaus), \textit{water bath shaker} termostatik berosilasi, spektrofotometer UV-Vis (Shimadzu UV-1800), spektrofotometer kolorimeter reflektansi, kuvet kuarsa $1\ \text{cm}$, \textit{rotary vacuum evaporator} (Heidolph), ayakan 40 mesh, oven pengering, dan instrumen gelas kimia.
+\end{enumerate}
+
+\subsection{Prosedur Kerja Eksperimen Laboratorium}
+
+Prosedur eksperimen laboratorium dilaksanakan melalui tahapan sistematis yang disajikan pada Gambar~\ref{fig:ekstraksi_lab}:
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\textwidth]{gambar/bab3/ekstraksi_lab.jpg}
+    \caption[Rangkaian Peralatan Laboratorium untuk Preparasi dan \mbox{Optimasi} Ekstraksi Zat Warna Secang]{Rangkaian Peralatan Laboratorium untuk Preparasi dan Optimasi Ekstraksi Zat Warna Secang}\label{fig:ekstraksi_lab}
+\end{figure}
+
+\begin{enumerate}
+    \item \textbf{Tahap 1 (Preparasi Simplisia):} Serutan kayu secang disortasi kering, dikeringkan dalam oven pada suhu $45\ ^\circ\text{C}$ hingga bobot konstan, digiling mekanik dan diayak dengan ayakan 40 mesh (kadar air $<10\%$).
+    \item \textbf{Tahap 2 (Proses Ekstraksi Ramah Lingkungan):} Serutan simplisia secang ditimbang $10{,}0000\ \text{g}$, dimasukkan ke dalam erlenmeyer $250\ \text{mL}$, ditambahkan pelarut sesuai rasio (1:10, 1:15, 1:20 g/mL), ditutup rapat, lalu diekstraksi dalam \textit{water bath shaker} pada variasi suhu ($40, 50, 60, 70, 80\ ^\circ\text{C}$) pada 150 rpm selama 30 menit. Setelah perlakuan selesai, campuran segera didinginkan dan disaring dengan kertas saring Whatman No. 42.
+    \item \textbf{Tahap 3 (Penentuan Rendemen Gravimetri):} Filtrat dipekatkan dengan \textit{rotary vacuum evaporator} pada suhu $45\ ^\circ\text{C}$ hingga diperoleh ekstrak kental, dikeringkan dalam desikator hingga bobot konstan, lalu dihitung persentase rendemennya.
+    \item \textbf{Tahap 4 (Karakterisasi Spektrofotometri UV-Vis dan Kolorimetri):} Ekstrak diukur profil serapannya pada rentang $380\text{--}700\ \text{nm}$ untuk menentukan $\lambda_{\text{maks}}$ dan absorbansi ($A$). Intensitas dan koordinat warna dievaluasi melalui kolorimetri sistem CIE $L^*, a^*, b^*$ serta nilai kekuatan warna (\textit{color strength}, $K/S$).
+    \item \textbf{Tahap 5 (Uji Stabilitas Termal Pigmen):} Filtrat ekstrak diuji kestabilannya pada pemanasan $60\ ^\circ\text{C}$ dan $100\ ^\circ\text{C}$ selama $15, 30, 45,$ dan $60\ \text{menit}$ untuk mengevaluasi kinetika laju degradasi termal ($k_{\text{deg}}$) dan waktu paruh ($t_{1/2}$).
+    \item \textbf{Tahap 6 (Formulasi Prosedur Praktikum Skala Mikro Sekolah):} Merumuskan prosedur praktikum ekstraksi skala mikro (rasio $1{,}0\ \text{g}$ bahan dalam $15\ \text{mL}$ akuades pada suhu terkontrol $60\ ^\circ\text{C}$ dengan penangas air sederhana) yang aman dan murah untuk disintesiskan ke dalam LKPD kimia SMA.
+\end{enumerate}
+
+\section{Lokasi dan Waktu Penelitian}
+
+\subsection{Lokasi Penelitian}
+Penelitian ini dilaksanakan di dua lokasi:
+\begin{enumerate}
+    \item \textbf{Sentra Industri Kerajinan Batik Semarang:} Tempat pelaksanaan studi etnosains, wawancara mendalam, dan observasi langsung mengenai proses ekstraksi kayu secang oleh perajin tradisional.
+    \item \textbf{Laboratorium Kimia FMIPA Universitas Negeri Semarang:} Tempat pelaksanaan preparasi simplisia, eksperimen optimasi ekstraksi, evaporasi pelarut, uji gravimetri rendemen, serta karakterisasi spektrofotometri UV-Vis.
+\end{enumerate}
+
+\subsection{Waktu Penelitian}
+Penelitian dilaksanakan selama 4 bulan pada semester genap Tahun Akademik 2025/2026, terhitung mulai Februari 2026 hingga Mei 2026.
+
+\section{Subjek Penelitian/Sampel dan Populasi}
+
+\begin{enumerate}
+    \item \textbf{Populasi Penelitian:} Populasi bahan kimia dalam penelitian ini adalah seluruh tanaman kayu secang (\textit{Caesalpinia sappan L.}) yang tumbuh dan diperdagangkan di wilayah Jawa Tengah, serta seluruh populasi perajin batik pewarna alami tradisional di sentra batik Jawa Tengah.
+    \item \textbf{Sampel Penelitian:} Sampel bahan laboratorium berupa simplisia teras kayu secang kering terstandar yang diambil secara purposif (\textit{purposive sampling}) dari sentra perajin batik di Jawa Tengah dengan kriteria inklusi: bagian teras kayu berwarna merah jingga tua alami, bersih dari kulit kayu luar, dan memiliki kadar air $<10\%$.
+    \item \textbf{Subjek Penelitian Etnosains:} Subjek penelitian kualitatif etnosains terdiri atas 3 orang perajin batik tradisional senior (pengalaman membatik $>10$ tahun) dan 2 orang tokoh masyarakat/budayawan lokal yang memahami filosofi pewarnaan alami nusantara.
+\end{enumerate}
+
+\section{Variabel Penelitian dan Definisi Operasional}
+
+\subsection{Variabel Penelitian}
+\begin{enumerate}
+    \item \textbf{Variabel Bebas (\textit{Independent Variables}):}
+    \begin{itemize}[noitemsep]
+        \item Suhu ekstraksi termostatik ($40, 50, 60, 70,$ dan $80\ ^\circ\text{C}$).
+        \item Jenis pelarut ekstraksi (akuades murni dan bio-etanol 50\%).
+        \item Rasio massa bahan terhadap volume pelarut ($1:10, 1:15,$ dan $1:20\ \text{g/mL}$).
+    \end{itemize}
+    \item \textbf{Variabel Terikat (\textit{Dependent Variables}):}
+    \begin{itemize}[noitemsep]
+        \item Intensitas warna ekstrak kayu secang (nilai kromatisitas CIE $L^*, a^*, b^*$ dan nilai kekuatan warna $K/S$).
+        \item Rendemen ekstrak kasar kayu secang (\%).
+        \item Karakteristik optik: panjang gelombang serapan maksimum ($\lambda_{\text{maks}}$) dan nilai absorbansi ($A$) pada spektrofotometri UV-Vis.
+        \item Stabilitas termal warna pigmen brazilein ($k_{\text{deg}}$ dan $t_{1/2}$).
+    \end{itemize}
+    \item \textbf{Variabel Kontrol (\textit{Controlled Variables}):}
+    \begin{itemize}[noitemsep]
+        \item Ukuran partikel simplisia kayu secang (lolos ayakan 40 mesh).
+        \item Waktu ekstraksi terstandar (30 menit).
+        \item Kecepatan pengadukan shaker (150 rpm).
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Definisi Operasional}
+\begin{enumerate}
+    \item \textbf{Pengaruh Suhu Ekstraksi:} Pengaruh termal terkontrol ($40\text{--}80\ ^\circ\text{C}$) terhadap peningkatan energi kinetik molekul, koefisien difusi massa, dan kelarutan pigmen, serta batasan suhu yang mencegah degradasi kromofor brazilein.
+    \item \textbf{Intensitas Warna Ekstrak:} Derajat ketajaman dan kromatisitas warna merah ekstrak yang diukur secara objektif melalui absorbansi spektral UV-Vis pada $\lambda_{\text{maks}}$ serta parameter kolorimetri CIE $L^*, a^*, b^*$.
+    \item \textbf{Ekstraksi Ramah Lingkungan (\textit{Green Extraction}):} Proses penarikan metabolit sekunder homoisoflavonoid dari kayu secang menggunakan pelarut non-toksik (air dan etanol) dengan konsumsi energi termal terendah yang efektif.
+    \item \textbf{Rendemen Ekstrak:} Persentase perbandingan antara massa ekstrak kering yang diperoleh terhadap massa simplisia awal serutan kayu secang kering.
+    \item \textbf{Rekonstruksi Etnosains:} Transformasi pengetahuan asli (\textit{indigenous science}) perajin batik dalam merebus secang menjadi konsep ilmiah kimia makroskopik, submikroskopik, dan simbolik.
+\end{enumerate}
+
+\section{Hipotesis Statistik}
+
+Hipotesis statistik inferensial diuji menggunakan Analisis Ragam Tiga Arah (\textit{Three-Way Factorial ANOVA}) pada taraf signifikansi $\alpha = 0{,}05$:
+\begin{enumerate}
+    \item \textbf{Pengaruh Utama Suhu Ekstraksi (Faktor B):}
+    \begin{itemize}[noitemsep]
+        \item $H_0: \beta_1 = \beta_2 = \beta_3 = \beta_4 = \beta_5 = 0$ (suhu ekstraksi tidak berpengaruh signifikan terhadap intensitas warna dan rendemen ekstrak kayu secang).
+        \item $H_1: \exists \beta_j \neq 0$ (suhu ekstraksi berpengaruh signifikan terhadap intensitas warna dan rendemen ekstrak kayu secang).
+    \end{itemize}
+    \item \textbf{Pengaruh Utama Jenis Pelarut (Faktor A):}
+    \begin{itemize}[noitemsep]
+        \item $H_0: \alpha_1 = \alpha_2 = 0$ (jenis pelarut tidak berpengaruh signifikan terhadap intensitas warna dan rendemen ekstrak secang).
+        \item $H_1: \exists \alpha_i \neq 0$ (jenis pelarut berpengaruh signifikan terhadap intensitas warna dan rendemen ekstrak secang).
+    \end{itemize}
+    \item \textbf{Pengaruh Utama Rasio Bahan terhadap Pelarut (Faktor C):}
+    \begin{itemize}[noitemsep]
+        \item $H_0: \gamma_1 = \gamma_2 = \gamma_3 = 0$ (rasio massa bahan:pelarut tidak berpengaruh signifikan terhadap intensitas warna dan rendemen).
+        \item $H_1: \exists \gamma_k \neq 0$ (rasio massa bahan:pelarut berpengaruh signifikan terhadap intensitas warna dan rendemen).
+    \end{itemize}
+    \item \textbf{Pengaruh Interaksi Antarfaktor ($A \times B$, $A \times C$, $B \times C$, $A \times B \times C$):}
+    \begin{itemize}[noitemsep]
+        \item $H_0$: seluruh parameter interaksi sama dengan nol (tidak terdapat interaksi signifikan antarfaktor operasional ekstraksi).
+        \item $H_1$: setidaknya terdapat satu interaksi antarfaktor yang berpengaruh signifikan.
+    \end{itemize}
+\end{enumerate}
+Kriteria keputusan: tolak $H_0$ dan terima $H_1$ apabila $F_{\text{hitung}} > F_{\text{tabel}(0{,}05)}$ atau nilai probabilitas $p\text{-value} < 0{,}05$.
+
+\section{Data dan Sumber Data}
+
+\begin{enumerate}
+    \item \textbf{Data Primer:}
+    \begin{itemize}[noitemsep]
+        \item Data kuantitatif massa simplisia dan rendemen ekstrak hasil penimbangan neraca analitik laboratorium.
+        \item Data spektrofotometri berupa nilai absorbansi ($A$) dan panjang gelombang maksimum ($\lambda_{\text{maks}}$) dari instrumen UV-Vis.
+        \item Data kolorimetri berupa nilai $L^*, a^*, b^*$ dan kekuatan warna $K/S$.
+        \item Data kualitatif transkrip rekaman wawancara mendalam dan catatan observasi lapangan di sentra batik.
+    \end{itemize}
+    \item \textbf{Data Sekunder:}
+    \begin{itemize}[noitemsep]
+        \item Artikel ilmiah bereputasi internasional dari pangkalan data Taylor \& Francis (2016--2026) mengenai fitokimia, kinetika termal, dan kolorimetri secang.
+        \item Buku teks kimia bahan alam, kimia organik fisik, dan jurnal pendidikan sains terkait etnosains dan kimia hijau.
+    \end{itemize}
+\end{enumerate}
+
+\section{Teknik Pengumpulan Data}
+
+\begin{enumerate}
+    \item \textbf{Data Etnosains:} Diperoleh melalui wawancara mendalam terstruktur dan observasi partisipatif langsung kepada perajin batik secang menggunakan pedoman wawancara.
+    \item \textbf{Data Kuantitatif Laboratorium:}
+    \begin{itemize}[noitemsep]
+        \item Data massa bahan dan massa ekstrak diperoleh dari penimbangan neraca analitik.
+        \item Data panjang gelombang serapan maksimum ($\lambda_{\text{maks}}$) dan nilai absorbansi diperoleh dari pembacaan instrumen spektrofotometer UV-Vis.
+    \end{itemize}
+    \item \textbf{Data Kelayakan Prosedur Praktikum:} Diperoleh melalui lembar validasi angket yang diisi oleh dosen ahli materi kimia dan guru kimia SMA.
+\end{enumerate}
+
+\section{Teknik Keabsahan Data}
+
+Keterandalan data eksperimen laboratorium dijamin melalui:
+\begin{enumerate}
+    \item Pengukuran secara berulang (\textit{triplo}) untuk setiap variasi perlakuan sehingga menghasilkan nilai simpangan baku (\textit{standard deviation}) yang terukur.
+    \item Kalibrasi instrumen neraca analitik, termometer, dan spektrofotometer UV-Vis sebelum pengujian.
+    \item Penggunaan larutan blangko pelarut murni untuk mengeliminasi gangguan serapan matriks pelarut.
+    \item Pengujian homogenitas dan perlakuan acak (\textit{randomization}) pada penempatan sampel di \textit{water bath}.
+\end{enumerate}
+
+\enlargethispage{2\baselineskip}
+\section{Teknik Analisis Data}
+
+\subsection{Analisis Perhitungan Rendemen Ekstrak}
+Persentase rendemen ekstrak kayu secang dihitung menggunakan persamaan:
+\begin{equation}
+\text{Rendemen (\%)} = \frac{W_{\text{ekstrak}}}{W_{\text{simplisia}}} \times 100\%
+\end{equation}
+di mana $W_{\text{ekstrak}}$ adalah massa ekstrak kering (g) dan $W_{\text{simplisia}}$ adalah massa serutan simplisia kayu secang awal (g).
+
+\subsection{Analisis Data Spektrofotometri UV-Vis}
+Data absorbansi dianalisis secara deskriptif kuantitatif dengan membuat kurva spektrum serapan ($A$ versus $\lambda$) pada rentang panjang gelombang $380\text{--}700\ \text{nm}$. Nilai absorbansi pada puncak $\lambda_{\text{maks}}$ dikorelasikan dengan konsentrasi pigmen terlarut menggunakan Hukum Lambert-Beer \parencite{he2024}:
+\begin{equation}
+A = \varepsilon \cdot b \cdot c
+\end{equation}
+di mana $A$ adalah absorbansi optik, $\varepsilon$ adalah absorptivitas molar ($\text{L}\cdot\text{mol}^{-1}\cdot\text{cm}^{-1}$), $b$ adalah panjang kuvet (1 cm), dan $c$ adalah konsentrasi pigmen brazilin/brazilein.
+
+\subsection{Analisis Kolorimetri CIELAB dan Kekuatan Warna \texorpdfstring{($K/S$)}{(K/S)}}
+Intensitas warna dianalisis berdasarkan koordinat warna CIE $L^*, a^*, b^*$ menggunakan spektrofotometer reflektansi sesuai literatur internasional mutakhir \parencite{datta2022,bukhari2023,xu2025}. Nilai $L^*$ merepresentasikan kecerahan (0 = hitam, 100 = putih), $a^*$ merepresentasikan koordinat merah-hijau ($+a^*$ = merah, $-a^*$ = hijau), dan $b^*$ merepresentasikan koordinat kuning-biru ($+b^*$ = kuning, $-b^*$ = biru). Derajat saturasi warna (\textit{chroma}, $C^*$) dan sudut corak warna (\textit{hue angle}, $h^\circ$) dihitung dengan:
+\begin{equation}
+C^* = \sqrt{(a^*)^2 + (b^*)^2} \quad \text{dan} \quad h^\circ = \arctan\left(\frac{b^*}{a^*}\right)
+\end{equation}
+Kekuatan warna (\textit{color strength}, $K/S$) ditentukan menggunakan persamaan Kubelka-Munk pada panjang gelombang serapan maksimum \parencite{datta2022,bukhari2023}:
+\begin{equation}
+\frac{K}{S} = \frac{(1 - R)^2}{2R}
+\end{equation}
+di mana $K$ adalah koefisien absorpsi, $S$ adalah koefisien hamburan, dan $R$ adalah nilai fraksi reflektansi terukur ($0 \le R \le 1$). Peningkatan nilai $a^*$ dan $K/S$ mengindikasikan tingginya konsentrasi dan stabilitas kromofor brazilein aktif dalam ekstrak pewarna alami.
+
+\subsection{Analisis Kinetika Degradasi Termal Pigmen Brazilein}
+Pengaruh suhu terhadap laju dekomposisi termal kromofor dievaluasi mengikuti kinetika reaksi orde pertama semu (\textit{pseudo-first order}) \parencite{lee2026,sharma2023}:
+\begin{equation}
+\ln\left(\frac{A_t}{A_0}\right) = -k_{\text{deg}} \cdot t
+\end{equation}
+dengan $A_0$ adalah absorbansi awal, $A_t$ adalah absorbansi setelah pemanasan waktu $t$ (menit), dan $k_{\text{deg}}$ adalah konstanta laju degradasi termal ($\text{menit}^{-1}$). Waktu paruh degradasi pigmen ($t_{1/2}$) dihitung melalui hubungan:
+\begin{equation}
+t_{1/2} = \frac{\ln 2}{k_{\text{deg}}} = \frac{0{,}693}{k_{\text{deg}}}
+\end{equation}
+
+\subsection{Uji Statistik Inferensial (Three-Way ANOVA Faktorial)}
+Untuk menguji signifikansi pengaruh utama jenis pelarut (Faktor A), suhu ekstraksi (Faktor B), rasio massa bahan terhadap volume pelarut (Faktor C), serta seluruh interaksi antarfaktor ($A \times B$, $A \times C$, $B \times C$, dan $A \times B \times C$) terhadap respon rendemen ekstrak dan nilai absorbansi, dilakukan Analisis Ragam Tiga Arah (\textit{Three-Way ANOVA Faktorial}) pada taraf signifikansi $\alpha = 0{,}05$. Sebelum uji ANOVA dilakukan, data terlebih dahulu diuji asumsi parametriknya melalui uji normalitas (\textit{Shapiro-Wilk Test}) dan uji homogenitas ragam (\textit{Levene's Test}). Jika hasil ANOVA menunjukkan pengaruh yang signifikan ($p < 0{,}05$), analisis dilanjutkan dengan uji beda nyata berganda \textit{Duncan's Multiple Range Test} (DMRT) atau \textit{Tukey's Honestly Significant Difference} (HSD) untuk memetakan kombinasi perlakuan ekstraksi yang paling optimum. Format rancangan tabel ANOVA faktorial selengkapnya disajikan pada Lampiran~\ref{tab:anova_rancangan}.
+
+\subsection{Analisis Rekonstruksi Etnosains}
+Data hasil wawancara etnosains dianalisis menggunakan metode analisis isi kualitatif deskriptif: reduksi data, penyajian data dalam bentuk matriks komparasi sains asli versus sains ilmiah, serta penarikan kesimpulan konsep representasi kimia.
+
+\section{Etika Penelitian}
+
+Penelitian ini menjunjung tinggi etika kejujuran akademik, tidak melakukan fabrikasi atau falsifikasi data laboratorium, mematuhi standar keselamatan kerja laboratorium (\textit{Good Laboratory Practice}), mengelola limbah sisa ekstraksi bahan alam secara ramah lingkungan, serta menghormati hak kepemilikan pengetahuan budaya lokal perajin batik nusantara.

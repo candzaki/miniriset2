@@ -1,0 +1,31 @@
+{
+    // Debug VirtualLab. Server statis dihidupkan lewat task "serve: VirtualLab"
+    // (lihat tasks.json) supaya F5 tidak lagi bergantung pada terminal yang
+    // kebetulan masih terbuka. webRoot harus menunjuk folder yang jadi akar
+    // server, yaitu VirtualLab/ — bukan folder workspace.
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "VirtualLab — Chrome (localhost:8080)",
+            "type": "chrome",
+            "request": "launch",
+            "url": "http://localhost:8080/",
+            "webRoot": "${workspaceFolder}/VirtualLab",
+            "preLaunchTask": "serve: VirtualLab"
+        },
+        {
+            "name": "VirtualLab — Chrome (file://, tanpa server)",
+            "type": "chrome",
+            "request": "launch",
+            "url": "file://${workspaceFolder}/VirtualLab/index.html",
+            "webRoot": "${workspaceFolder}/VirtualLab"
+        },
+        {
+            "name": "VirtualLab — Attach ke Chrome (port 9222)",
+            "type": "chrome",
+            "request": "attach",
+            "port": 9222,
+            "webRoot": "${workspaceFolder}/VirtualLab"
+        }
+    ]
+}

@@ -1,0 +1,73 @@
+{
+    // =========================================================
+    // OTOMATISASI SIMPAN & KOMPILASI (LIVE PREVIEW CEPAT)
+    // =========================================================
+    // Otomatis menyimpan file setelah 500ms berhenti mengetik
+    "files.autoSave": "afterDelay",
+    "files.autoSaveDelay": 500,
+
+    // Otomatis build ulang PDF segera saat file tersimpan/berubah
+    "latex-workshop.latex.autoBuild.run": "onFileChange",
+    "latex-workshop.latex.autoBuild.interval": 500,
+    "latex-workshop.latex.recipe.default": "first",
+
+    // Selalu targetkan main.tex sebagai dokumen utama
+    "latex-workshop.latex.rootFile.useSubFile": false,
+    "latex-workshop.latex.rootFile.doNotPrompt": true,
+    "latex-workshop.latex.search.rootFiles.include": [
+        "main.tex"
+    ],
+    "latex-workshop.latex.watch.files.search.include": [
+        "**/*.tex",
+        "**/*.bib",
+        "**/*.sty"
+    ],
+
+    // Tampilan PDF live di tab samping VS Code
+    "latex-workshop.view.pdf.viewer": "tab",
+    "latex-workshop.view.pdf.refreshes": "onBuild",
+    "latex-workshop.synctex.afterBuild.enabled": true,
+    "latex-workshop.view.pdf.internal.synctex.keybinding": "double-click",
+
+    // =========================================================
+    // LATEX TOOLS & RECIPES
+    // =========================================================
+    "latex-workshop.latex.tools": [
+        {
+            "name": "xelatex",
+            "command": "/Library/TeX/texbin/xelatex",
+            "args": [
+                "-synctex=1",
+                "-interaction=nonstopmode",
+                "-file-line-error",
+                "%DOC%"
+            ],
+            "env": {}
+        },
+        {
+            "name": "biber",
+            "command": "/Library/TeX/texbin/biber",
+            "args": [
+                "%DOCFILE%"
+            ],
+            "env": {}
+        }
+    ],
+    "latex-workshop.latex.recipes": [
+        {
+            "name": "xelatex murni 📄 (Cepat - Auto-build)",
+            "tools": [
+                "xelatex"
+            ]
+        },
+        {
+            "name": "xelatex ➞ biber ➞ xelatex×2 📚 (Daftar Pustaka Lengkap)",
+            "tools": [
+                "xelatex",
+                "biber",
+                "xelatex",
+                "xelatex"
+            ]
+        }
+    ]
+}

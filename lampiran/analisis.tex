@@ -1,0 +1,76 @@
+% !TeX root = ../main.tex
+\clearpage
+\addcontentsline{toc}{chapter}{LAMPIRAN 4: RANCANGAN ANALISIS DATA}
+\chapter*{LAMPIRAN 4: RANCANGAN ANALISIS DATA}
+
+\vspace{-0.3cm}
+\section*{A. Model Matematika RAL Faktorial $2 \times 5 \times 3$}
+
+\noindent
+Eksperimen optimasi ekstraksi kayu secang dianalisis dengan model linier RAL Faktorial tiga faktor:
+\begin{equation}
+Y_{ijkl} = \mu + \alpha_i + \beta_j + \gamma_k + (\alpha\beta)_{ij} + (\alpha\gamma)_{ik} + (\beta\gamma)_{jk} + (\alpha\beta\gamma)_{ijk} + \varepsilon_{ijkl}
+\end{equation}
+
+\noindent\small
+$Y_{ijkl}$ = nilai respon ke-$ijk$ ulangan ke-$l$;\quad
+$\mu$ = rataan umum;\quad
+$\alpha_i$ = faktor pelarut ($i=1,2$);\quad
+$\beta_j$ = faktor suhu ($j=1{\ldots}5$);\\
+$\gamma_k$ = faktor rasio ($k=1,2,3$);\quad
+$(\alpha\beta)_{ij},(\alpha\gamma)_{ik},(\beta\gamma)_{jk},(\alpha\beta\gamma)_{ijk}$ = interaksi antarfaktor;\quad
+$\varepsilon_{ijkl} \sim \text{NIID}(0,\sigma^2)$.
+\normalsize
+
+\vspace{0.2cm}
+\section*{B. Tabel Analisis Ragam (ANOVA) Tiga Arah Faktorial}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Rancangan Tabel ANOVA Tiga Arah Faktorial $2 \times 5 \times 3$}\label{tab:anova_rancangan}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.3cm}|>{\centering\arraybackslash}p{0.7cm}|c|c|c|>{\centering\arraybackslash}X|}
+\hline
+\textbf{Sumber Keragaman} & \textbf{DB} & \textbf{JK} & \textbf{KT} & $\boldsymbol{F_{\text{hit}}}$ & $\boldsymbol{F_{\text{tab(0,05)}}}$ \\
+\hline
+Pelarut ($A$)              & $1$  & $\text{JK}_A$   & $\text{KT}_A = \text{JK}_A/1$   & $\text{KT}_A/\text{KT}_G$   & $4{,}00$ \\
+\hline
+Suhu ($B$)                 & $4$  & $\text{JK}_B$   & $\text{KT}_B = \text{JK}_B/4$   & $\text{KT}_B/\text{KT}_G$   & $2{,}53$ \\
+\hline
+Rasio ($C$)                & $2$  & $\text{JK}_C$   & $\text{KT}_C = \text{JK}_C/2$   & $\text{KT}_C/\text{KT}_G$   & $3{,}15$ \\
+\hline
+Interaksi $A \times B$     & $4$  & $\text{JK}_{AB}$  & $\text{KT}_{AB}/4$  & $\text{KT}_{AB}/\text{KT}_G$ & $2{,}53$ \\
+\hline
+Interaksi $A \times C$     & $2$  & $\text{JK}_{AC}$  & $\text{KT}_{AC}/2$  & $\text{KT}_{AC}/\text{KT}_G$ & $3{,}15$ \\
+\hline
+Interaksi $B \times C$     & $8$  & $\text{JK}_{BC}$  & $\text{KT}_{BC}/8$  & $\text{KT}_{BC}/\text{KT}_G$ & $2{,}10$ \\
+\hline
+Interaksi $A \times B \times C$ & $8$ & $\text{JK}_{ABC}$ & $\text{KT}_{ABC}/8$ & $\text{KT}_{ABC}/\text{KT}_G$ & $2{,}10$ \\
+\hline
+Galat (\textit{Error})     & $60$ & $\text{JK}_G$   & $\text{KT}_G = \text{JK}_G/60$  & --  & -- \\
+\hline
+\textbf{Total}             & $89$ & $\text{JK}_{\text{Total}}$ & -- & -- & -- \\
+\hline
+\end{tabularx}
+\end{table}
+
+\noindent\small\textbf{Kriteria:} Tolak $H_0$ jika $F_{\text{hitung}} > F_{\text{tabel}}$ atau $p < 0{,}05$. Dilanjutkan uji DMRT/Tukey HSD ($\alpha=0{,}05$).
+
+\vspace{0.2cm}
+\section*{C. Analisis Spektroskopi dan Kinetika Ekstraksi}
+
+\noindent
+Laju difusi ekstraksi mengikuti model transien semu dengan konstanta laju $k_{\text{ext}}$:
+\begin{equation}
+\ln \left(\frac{C_e - C_t}{C_e}\right) = -k_{\text{ext}} \cdot t \qquad\Longrightarrow\qquad \ln k_{\text{ext}} = \ln A_0 - \frac{E_a}{RT}
+\end{equation}
+Persamaan Arrhenius digunakan untuk menentukan energi aktivasi ($E_a$) ekstraksi pigmen brazilin.
+
+\vspace{0.2cm}
+\section*{D. Analisis Kelayakan Prosedur Praktikum (Validitas Ahli)}
+
+\noindent
+Persentase kevalidan LKPD dihitung dengan:
+$V = \dfrac{\sum x}{\sum N} \times 100\%$.\quad
+Kriteria: ${\geq}81\%$ = Sangat Valid; $61\text{--}80\%$ = Valid (revisi kecil); ${<}60\%$ = Tidak Layak.

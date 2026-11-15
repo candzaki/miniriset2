@@ -1,0 +1,439 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{proposal}[2026/09/07 Format Proposal Skripsi UNNES]
+
+% =========================================================
+% PACKAGE YANG DIBUTUHKAN
+% =========================================================
+
+\RequirePackage[
+    a4paper,
+    left=4cm,
+    right=3cm,
+    top=3cm,
+    bottom=3cm
+]{geometry}
+
+\RequirePackage{setspace}
+\RequirePackage{ragged2e}
+\RequirePackage{graphicx}
+\RequirePackage{booktabs}
+\RequirePackage{longtable}
+\RequirePackage{array}
+\RequirePackage{enumitem}
+\RequirePackage{indentfirst}
+\RequirePackage{titlesec}
+\RequirePackage{tocloft}
+\RequirePackage{amsmath}
+\RequirePackage{amssymb}
+\RequirePackage{caption}
+\RequirePackage{etoolbox}
+\RequirePackage{hyperref}
+
+% =========================================================
+% FONT
+% =========================================================
+
+% Kompilasi menggunakan XeLaTeX atau LuaLaTeX
+% ...existing code...
+\RequirePackage{iftex}
+
+\ifPDFTeX
+    \RequirePackage[T1]{fontenc}
+    \RequirePackage{mathptmx}
+\else
+    \RequirePackage{fontspec}
+    \setmainfont{Times New Roman}
+\fi
+% ...existing code...
+
+% =========================================================
+% UKURAN HALAMAN
+% =========================================================
+
+\geometry{
+    a4paper,
+    left=4cm,
+    right=3cm,
+    top=3cm,
+    bottom=3cm
+}
+
+% =========================================================
+% PARAGRAF
+% =========================================================
+
+% Panduan: spasi 1,15
+\setstretch{1.15}
+
+% Indentasi paragraf
+\setlength{\parindent}{1.27cm}
+
+% Tidak ada jarak tambahan antarparagraf
+\setlength{\parskip}{0pt}
+
+% Rata kiri-kanan
+\justifying
+\setlength{\emergencystretch}{1.5em}
+
+% =========================================================
+% FORMAT JUDUL BAB
+% =========================================================
+
+\titleformat{\chapter}[display]
+    {\normalfont\bfseries\centering}
+    {\MakeUppercase{\chaptertitlename}\ \Roman{chapter}}
+    {0.5ex}
+    {\MakeUppercase}
+
+\titlespacing*{\chapter}
+    {0pt}
+    {0pt}
+    {24pt}
+
+\titleformat{name=\chapter,numberless}[block]
+    {\normalfont\bfseries\centering}
+    {}
+    {0pt}
+    {\MakeUppercase}
+
+\titlespacing*{name=\chapter,numberless}
+    {0pt}
+    {0pt}
+    {24pt}
+
+% =========================================================
+% FORMAT SECTION
+% =========================================================
+
+\titleformat{\section}
+    {\normalfont\bfseries}
+    {\thesection}
+    {1em}
+    {}
+
+\titlespacing*{\section}
+    {0pt}
+    {12pt}
+    {6pt}
+
+% =========================================================
+% FORMAT SUBSECTION
+% =========================================================
+
+\titleformat{\subsection}
+    {\normalfont\bfseries}
+    {\thesubsection}
+    {1em}
+    {}
+
+\titlespacing*{\subsection}
+    {0pt}
+    {10pt}
+    {5pt}
+
+% =========================================================
+% DAFTAR / ENUMERATE
+% =========================================================
+
+\setlist{
+    topsep=0pt,
+    partopsep=0pt,
+    itemsep=0pt,
+    parsep=0pt
+}
+
+% =========================================================
+% TABEL
+% =========================================================
+
+\captionsetup[table]{
+    justification=centering,
+    singlelinecheck=false,
+    position=above
+}
+
+% =========================================================
+% GAMBAR
+% =========================================================
+
+\captionsetup[figure]{
+    justification=centering,
+    singlelinecheck=false,
+    position=below
+}
+
+% =========================================================
+% HYPERLINK
+% =========================================================
+
+\hypersetup{
+    hidelinks,
+    pdfborder={0 0 0}
+}
+
+% =========================================================
+% DAFTAR ISI, DAFTAR TABEL, DAN DAFTAR GAMBAR
+% =========================================================
+
+% Format Judul Daftar Isi, Daftar Tabel, dan Daftar Gambar di Tengah serta Kepala Kolom
+\renewcommand{\cfttoctitlefont}{\hfill\normalfont\bfseries}
+\renewcommand{\cftaftertoctitle}{\hfill\null\\[18pt]\hfill{\normalfont\bfseries Halaman}}
+\setlength{\cftbeforetoctitleskip}{0pt}
+\setlength{\cftaftertoctitleskip}{8pt}
+
+\renewcommand{\cftlottitlefont}{\hfill\normalfont\bfseries}
+\renewcommand{\cftafterlottitle}{\hfill\null\\[18pt]\noindent{\normalfont\bfseries Tabel}\hfill{\normalfont\bfseries Halaman}}
+\setlength{\cftbeforelottitleskip}{0pt}
+\setlength{\cftafterlottitleskip}{8pt}
+
+\renewcommand{\cftloftitlefont}{\hfill\normalfont\bfseries}
+\renewcommand{\cftafterloftitle}{\hfill\null\\[18pt]\noindent{\normalfont\bfseries Gambar}\hfill{\normalfont\bfseries Halaman}}
+\setlength{\cftbeforeloftitleskip}{0pt}
+\setlength{\cftafterloftitleskip}{8pt}
+
+\cftsetrmarg{3.5em}
+\renewcommand{\cftdotsep}{2.0}
+
+% Format Daftar Isi
+\renewcommand{\cftchapfont}{\bfseries}
+\renewcommand{\cftchappagefont}{\bfseries}
+\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftchappresnum}{BAB }
+\renewcommand{\cftchapaftersnum}{\ }
+\setlength{\cftchapnumwidth}{1.8cm}
+\setlength{\cftbeforechapskip}{6pt}
+
+\setlength{\cftsecindent}{0cm}
+\setlength{\cftsecnumwidth}{1.2cm}
+\setlength{\cftbeforesecskip}{2pt}
+
+\setlength{\cftsubsecindent}{1.0cm}
+\setlength{\cftsubsecnumwidth}{1.4cm}
+\setlength{\cftbeforesubsecskip}{1pt}
+
+\setlength{\cftsubsubsecindent}{2.2cm}
+\setlength{\cftsubsubsecnumwidth}{1.6cm}
+\setlength{\cftbeforesubsubsecskip}{0pt}
+
+% Format Daftar Tabel
+\setlength{\cfttabindent}{0pt}
+\renewcommand{\cfttableader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cfttabpresnum}{Tabel }
+\renewcommand{\cfttabaftersnum}{\ }
+\setlength{\cfttabnumwidth}{2.3cm}
+\setlength{\cftbeforetabskip}{6pt}
+\renewcommand{\cfttabpagefont}{\normalfont}
+
+% Format Daftar Gambar
+\setlength{\cftfigindent}{0pt}
+\renewcommand{\cftfigleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftfigpresnum}{Gambar }
+\renewcommand{\cftfigaftersnum}{\ }
+\setlength{\cftfignumwidth}{2.5cm}
+\setlength{\cftbeforefigskip}{6pt}
+\renewcommand{\cftfigpagefont}{\normalfont}
+
+% Format Daftar Lampiran
+\newcommand{\listappendixname}{DAFTAR LAMPIRAN}
+\newlistof{lampiran}{lop}{\listappendixname}
+\renewcommand{\cftloptitlefont}{\hfill\normalfont\bfseries}
+\renewcommand{\cftafterloptitle}{\hfill\null\\[18pt]\noindent{\normalfont\bfseries Lampiran}\hfill{\normalfont\bfseries Halaman}}
+\setlength{\cftbeforeloptitleskip}{0pt}
+\setlength{\cftafterloptitleskip}{8pt}
+\setlength{\cftlampiranindent}{0pt}
+\renewcommand{\cftlampiranpresnum}{Lampiran\ }
+\settowidth{\cftlampirannumwidth}{Lampiran 3\quad}
+\renewcommand{\cftlampiranleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforelampiranskip}{6pt}
+
+% Hilangkan pemisah kosong ekstra 10pt antar-bab di Daftar Tabel dan Gambar agar jarak antar-entri seragam dan rapi
+\newcommand{\chaptertolists}{}
+\def\ttl@tocsep{}
+\AtBeginDocument{%
+  \let\origlistoftables\listoftables
+  \renewcommand{\listoftables}{%
+    \begingroup
+    \renewcommand*{\addvspace}[1]{}%
+    \origlistoftables
+    \endgroup
+  }%
+  \let\origlistoffigures\listoffigures
+  \renewcommand{\listoffigures}{%
+    \begingroup
+    \renewcommand*{\addvspace}[1]{}%
+    \origlistoffigures
+    \endgroup
+  }%
+}
+
+% =========================================================
+% PENOMORAN BAB DAN SUBBAB
+% =========================================================
+
+\renewcommand{\thechapter}{\Roman{chapter}}
+\renewcommand{\thesection}{\arabic{chapter}.\arabic{section}}
+\renewcommand{\thesubsection}{\arabic{chapter}.\arabic{section}.\arabic{subsection}}
+\renewcommand{\thetable}{\arabic{chapter}.\arabic{table}}
+\renewcommand{\thefigure}{\arabic{chapter}.\arabic{figure}}
+\renewcommand{\theequation}{\arabic{chapter}.\arabic{equation}}
+
+% =========================================================
+% INFORMASI DOKUMEN
+% =========================================================
+
+\newcommand{\JudulPenelitian}{JUDUL PENELITIAN MINIRISET}
+% Alias agar kompatibel dengan cover.tex gaya miniRiset
+\newcommand{\JudulProposal}{\JudulPenelitian}
+\newcommand{\JudulPayung}{}
+\newcommand{\Kelompok}{}
+\newcommand{\NamaMahasiswa}{Calvin Andzaki Sya'bana}
+\newcommand{\NIMMahasiswa}{2404060096}
+\newcommand{\Gelar}{Sarjana Pendidikan}
+\newcommand{\ProgramStudi}{Pendidikan Kimia}
+\newcommand{\Jurusan}{Kimia}
+\newcommand{\Fakultas}{Matematika dan Ilmu Pengetahuan Alam}
+\newcommand{\Universitas}{UNIVERSITAS NEGERI SEMARANG}
+\newcommand{\Kota}{SEMARANG}
+\newcommand{\Tahun}{2026}
+\newcommand{\DosenPembimbing}{................................................................}
+\newcommand{\NIPDosenPembimbing}{............................................................}
+\newcommand{\TanggalPersetujuan}{16 September 2026}
+
+% Setter commands
+\newcommand{\judul}[1]{\renewcommand{\JudulPenelitian}{#1}\renewcommand{\JudulProposal}{#1}}
+\newcommand{\judulpayung}[1]{\renewcommand{\JudulPayung}{#1}}
+\newcommand{\kelompok}[1]{\renewcommand{\Kelompok}{#1}}
+\newcommand{\nim}[1]{\renewcommand{\NIMMahasiswa}{#1}}
+\newcommand{\prodi}[1]{\renewcommand{\ProgramStudi}{#1}}
+\newcommand{\jurusan}[1]{\renewcommand{\Jurusan}{#1}}
+\newcommand{\fakultas}[1]{\renewcommand{\Fakultas}{#1}}
+\newcommand{\tahun}[1]{\renewcommand{\Tahun}{#1}}
+
+% Map \title and \author if used
+\let\origtitle\title
+\renewcommand{\title}[1]{\origtitle{#1}\renewcommand{\JudulPenelitian}{#1}}
+\let\origauthor\author
+\renewcommand{\author}[1]{\origauthor{#1}\renewcommand{\NamaMahasiswa}{#1}}
+
+% =========================================================
+% HALAMAN JUDUL
+% =========================================================
+
+\newcommand{\HalamanJudul}{
+    \begin{titlepage}
+        \thispagestyle{empty}
+        \centering
+
+        % 1. Logo UNNES (tanpa teks) di bagian atas
+        \vspace*{0.2cm}
+        \includegraphics[width=3.5cm,height=3.5cm,keepaspectratio]{gambar/logo_unnes_symbol.png}
+
+        \vspace{0.9cm}
+
+        % 2. Judul (14 pt, kapital, tebal)
+        {\fontsize{14}{18}\selectfont\bfseries\JudulPenelitian\par}
+
+        \vspace{0.8cm}
+
+        % 3. Jenis naskah (14 pt, tebal, Title Case)
+        {\fontsize{14}{18}\selectfont\bfseries Proposal Penelitian Miniriset\par}
+
+        \vspace{0.6cm}
+
+        % 4. Kalimat pengajuan gelar (12 pt)
+        {\fontsize{12}{17}\selectfont
+        diajukan sebagai salah satu syarat untuk memperoleh gelar\\[0.15cm]
+        \Gelar\par}
+
+        \vfill
+
+        % 5. Penulis
+        {\fontsize{12}{16}\selectfont Disusun Oleh:\par}
+        \vspace{0.35cm}
+        {\fontsize{12}{16}\selectfont
+        \textbf{\NamaMahasiswa}\par
+        \vspace{0.15cm}
+        NIM: \NIMMahasiswa\par}
+
+        \vfill
+
+        % 6. Identitas institusi (12 pt, kapital, tebal)
+        {\fontsize{12}{17}\selectfont\bfseries
+        PROGRAM STUDI \MakeUppercase{\ProgramStudi}\\[0.15cm]
+        FAKULTAS \MakeUppercase{\Fakultas}\\[0.15cm]
+        \MakeUppercase{\Universitas}\\[0.15cm]
+        \Kota, \Tahun\par}
+
+        \vspace*{0.3cm}
+    \end{titlepage}
+}
+
+\newcommand{\placeholder}[1]{
+    \textit{[#1]}
+}
+
+% Menampilkan kata research gap
+\newcommand{\researchgap}{
+    \textit{research gap}
+}
+
+% Menampilkan state of the art
+\newcommand{\stateoftheart}{
+    \textit{state of the art}
+}
+
+% =========================================================
+% BIBLIOGRAFI - APA 7 (SESUAI PANDUAN UNNES 2024)
+% =========================================================
+
+\RequirePackage{xurl}
+
+\RequirePackage[
+    backend=biber,
+    style=apa,
+    sorting=nyt,
+    sortcites=true,
+    maxcitenames=2,
+    mincitenames=1,
+    maxbibnames=99,
+    uniquelist=false,
+    uniquename=false
+]{biblatex}
+
+\DeclareLanguageMapping{english}{english-apa}
+
+\addbibresource{references.bib}
+
+% Pemecahan URL dan DOI fleksibel agar tidak terjadi peregangan spasi antarkarakter
+\setcounter{biburllcpenalty}{100}
+\setcounter{biburlucpenalty}{100}
+\setcounter{biburlnumpenalty}{100}
+
+% Format Standar Daftar Pustaka UNNES & APA 7:
+% - Indensasi gantung (hanging indent) tepat 1 cm
+% - Jarak antar-entri pustaka 8pt
+\setlength{\bibhang}{1cm}
+\setlength{\bibitemsep}{5.5pt}
+
+\AtBeginBibliography{%
+    \singlespacing%
+    \setlength{\bibhang}{1cm}%
+    \setlength{\bibitemsep}{5.5pt}%
+    \interlinepenalty=10000%
+    \sloppy%
+}
+
+% =========================================================
+% ET AL. ITALIC
+% =========================================================
+% =========================================================
+
+\DefineBibliographyStrings{english}{
+    andothers = {\mkbibemph{et al\adddot}}
+}
+
+\RequirePackage{tabularx}
+\RequirePackage{xltabular}
+\RequirePackage{multirow}
+\RequirePackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc, backgrounds}
