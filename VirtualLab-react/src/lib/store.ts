@@ -90,6 +90,22 @@ export const useUi = create<UiState>()((set, get) => ({
   },
 }));
 
+/* ---------- Hasil run terakhir di tab Lab ----------
+   null = belum pernah dijalankan; vanilla tidak menggambar apa pun pada
+   #spectrum-canvas sebelum run pertama, jadi "kosong" harus dibedakan dari
+   "sudah ada hasil", bukan diwakili angka nol. Status mesin (idle/running/
+   done) sengaja tidak masuk state: ia hidup dan mati dalam satu timer di
+   lib/simulation.ts, sama seperti var status lokal di js/simulation.js. */
+interface RunState {
+  result: LabResult | null;
+  setResult: (result: LabResult | null) => void;
+}
+
+export const useLabRun = create<RunState>()((set) => ({
+  result: null,
+  setResult: (result) => set({ result }),
+}));
+
 /* ---------- Catatan percobaan ---------- */
 interface DataState {
   rows: LabResult[];
