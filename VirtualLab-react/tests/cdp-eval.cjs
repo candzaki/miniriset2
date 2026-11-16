@@ -40,6 +40,12 @@ const URL_ = process.env.VL_URL || "http://localhost:5173/";
 const W = Number(process.env.VL_W || 1440);
 const H = Number(process.env.VL_H || 900);
 const PROFILE = process.env.VL_PROFILE || path.join(os.tmpdir(), "vl-cdp-" + PORT);
+/* Env → nama fitur media. Dipasang sebelum navigasi DAN sekali lagi bersama
+   feats, karena setEmulatedMedia mengganti seluruh daftar, bukan menambah. */
+const EMULASI = [
+  ["VL_CONTRAST", "prefers-contrast"],
+  ["VL_TRANSPARENCY", "prefers-reduced-transparency"],
+];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const chrome = spawn(
@@ -119,13 +125,14 @@ async function waitForDevTools() {
     width: W, height: H, deviceScaleFactor: 1, mobile: W < 700,
   });
 
-  /* pakaiGL dihitung sekali saat mount, jadi prefers-contrast harus sudah
-     aktif SEBELUM navigasi pertama; feats di bawah hanya menjaganya tidak
-     dihapus oleh pemanggilan setEmulatedMedia berikutnya. */
-  if (process.env.VL_CONTRAST) {
-    await send("Emulation.setEmulatedMedia", {
-      features: [{ name: "prefers-contrast", value: process.env.VL_CONTRAST }],
-    });
+  /* Dua media query hanya bisa dibuktikan kalau dipasang SEBELUM navigasi
+     pertama: pakaiGL dibaca sekali saat mount, dan guard kaca
+     prefers-reduced-transparency dievaluasi saat style dihitung. feats di
+     bawah hanya menjaganya tidak dihapus oleh setEmulatedMedia berikutnya. */
+  const sebelum = EMULASI.filter(([env]) => process.env[env])
+    .map(([env, name]) => ({ name, value: process.env[env] }));
+  if (sebelum.length) {
+    await send("Emulation.setEmulatedMedia", { features: sebelum });
   }
 
   if (process.env.VL_LANG || process.env.VL_THEME || process.env.VL_SEED) {

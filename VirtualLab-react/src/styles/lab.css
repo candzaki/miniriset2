@@ -2086,6 +2086,48 @@ input[type="range"]:active::-webkit-slider-thumb { cursor: grabbing; transform: 
   html { scroll-behavior: auto; }
 }
 
+/* ---------- M7: lapisan aditif (glass + glow) ----------
+   Sengaja satu blok di ujung, bukan diselipkan ke aturan aslinya: semua
+   di atas blok ini masih adalah gaya vanilla apa adanya, jadi "apa yang
+   menambah, apa yang meniru" tetap bisa dibaca dan dibatalkan sekaligus.
+   Aturan-aturan di sini hanya mengubah properties yang tidak ikut
+   dibandingkan (background, backdrop-filter, box-shadow) — tidak pernah
+   menambah kelas atau elemen, karena compare-dom membandingkan kelas per
+   elemen di dalam section.section. */
+
+/* Kaca. Hanya saat browser benar-benar bisa mengaburkan: tanpa dukungan,
+   aturan ini tidak pernah menang dan permukaan tetap solid — fallbacknya
+   "tidak ada blur", bukan "transparan kusam". prefers-reduced-transparency:
+   reduce juga tetap solid; di sana tembus pandang adalah gangguan. */
+@supports (backdrop-filter: blur(1px)) {
+  @media (prefers-reduced-transparency: no-preference) {
+    .app-nav {
+      background: color-mix(in srgb, var(--surface) 72%, transparent);
+      backdrop-filter: blur(12px) saturate(1.35);
+    }
+    .metric {
+      background-color: color-mix(in srgb, var(--surface-2) 76%, transparent);
+      backdrop-filter: blur(6px);
+    }
+    .toast {
+      background-color: color-mix(in srgb, var(--surface-solid) 80%, transparent);
+      backdrop-filter: blur(14px) saturate(1.25);
+    }
+  }
+}
+
+/* Cahaya. Hanya dua tempat: cairan tabung (yang memang sumber warnanya) dan
+   garis indikator tab aktif. --glow tidak pernah menyentuh teks data —
+   lift kontras 3:1 yang dijaga legible() di charts.ts dihitung dari warna
+   teks di atas latarnya, dan halo di belakang angka merusaknya tanpa ada
+   yang bisa menangkapnya di tes. */
+.beaker-liquid {
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.18), 0 0 18px var(--glow);
+}
+.nav-indicator {
+  box-shadow: 0 0 14px var(--glow);
+}
+
 /* ---------- Print (LKPD) ---------- */
 @page { margin: 14mm; }
 
