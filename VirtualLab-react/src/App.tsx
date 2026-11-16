@@ -1,6 +1,7 @@
 import { AppHeader } from "@/components/AppHeader";
 import { AppNav } from "@/components/AppNav";
 import { AppFooter } from "@/components/AppFooter";
+import { BackgroundFX } from "@/components/BackgroundFX";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { Section } from "@/components/Section";
 import { ToastRegion } from "@/components/ToastRegion";
@@ -23,6 +24,7 @@ export default function App() {
         Lewati ke konten · Skip to content
       </a>
       <ScrollProgress />
+      <BackgroundFX />
       <AppHeader />
       <AppNav />
 

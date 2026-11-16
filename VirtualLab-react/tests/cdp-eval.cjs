@@ -9,6 +9,8 @@
                          keduanya saat boot, jadi harus sebelum first paint)
      VL_TAB    id tab yang diklik setelah load (mis. "lab")
      VL_MOTION "reduce" → emulasi prefers-reduced-motion: reduce
+     VL_CONTRAST nilai  → emulasi prefers-contrast: <nilai>, dipasang sebelum
+                         navigasi pertama (lihat catatan di badan file)
      VL_SEED   path file JSON yang ditulis ke vl-secang-data sebelum reload
      VL_PRINT  nonzero → emulate media print sebelum menjawab VL_Q (dan PDF)
      VL_PDF    jika diisi, printToPDF ditulis ke path itu
@@ -117,6 +119,15 @@ async function waitForDevTools() {
     width: W, height: H, deviceScaleFactor: 1, mobile: W < 700,
   });
 
+  /* pakaiGL dihitung sekali saat mount, jadi prefers-contrast harus sudah
+     aktif SEBELUM navigasi pertama; feats di bawah hanya menjaganya tidak
+     dihapus oleh pemanggilan setEmulatedMedia berikutnya. */
+  if (process.env.VL_CONTRAST) {
+    await send("Emulation.setEmulatedMedia", {
+      features: [{ name: "prefers-contrast", value: process.env.VL_CONTRAST }],
+    });
+  }
+
   if (process.env.VL_LANG || process.env.VL_THEME || process.env.VL_SEED) {
     await send("Page.navigate", { url: URL_ });
     await sleep(700);
@@ -179,6 +190,13 @@ async function waitForDevTools() {
        karena tampilannya beda. */
     feats.push({ name: "prefers-reduced-motion", value: "reduce" });
   }
+  /* Dipakai untuk menjatuhkan <BackgroundFX/> ke fallback CSS-nya; tanpa ini
+     jalur itu tidak teruji sama sekali (mesin tes selalu punya WebGL2 dan
+     prefers-contrast: none). */
+  if (process.env.VL_CONTRAST) {
+    feats.push({ name: "prefers-contrast", value: process.env.VL_CONTRAST });
+  }
+
   /* Media print diset SEBELUM VL_Q dibaca: yang di-render printToPDF adalah
      DOM di bawah @media print, jadi pertanyaan tes harus dijawab di bawah
      media yang sama — membaca tanpa emulasi hanya menjawab "apa yang
