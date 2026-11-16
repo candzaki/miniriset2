@@ -3,6 +3,7 @@
    (js/main.js:676-714) dan renderYouTube() (js/main.js:27-54). */
 import { useRef } from "react";
 import { Icon } from "@/components/Icon";
+import { Molecule3D } from "@/components/Molecule3D";
 import { CONTENT } from "@/lib/content";
 import { useI18n } from "@/lib/i18n";
 
@@ -65,8 +66,10 @@ export function VideoSection() {
           <h4>
             {t("vid.molTitle")}
           </h4>
-          <canvas id="molecule3d" width="420" height="300">
-          </canvas>
+          {/* Tanpa kelas tambahan: compare-dom membandingkan kelas per elemen,
+              dan di cetak seluruh section ini memang display:none
+              (styles/lab.css:2105) sehingga print:hidden tidak ada gunanya. */}
+          <Molecule3D id="molecule3d" width="420" height="300" />
           <p className="molecule-hint">
             {t("vid.molHint")}
           </p>

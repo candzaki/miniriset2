@@ -77,18 +77,68 @@ let bad = 0;
    milestone bisa diiterasi tanpa menenggelamkan output section lain yang
    masih bolong. Penangkapannya tetap seluruh halaman — dua keberangkatan
    Chrome adalah bagian termahalnya, bukan laporannya. */
+/* Deviasi teks yang DISETUJUI, bukan yang ditoleransi diam-diam.
+   Molekul React adalah geometri brazilein asli dari PubChem (lihat
+   components/Molecule3D.tsx), bukan 11 titik stylized oracle — jadi judul
+   kartu dan petunjuk interaksinya MEMANG harus berbeda: vanilla menulis
+   "gerakkan kursor" padahal modelnya hanya berputar sendiri, React-nya
+   diseret. Keduanya dicatat di sini, dan tiap entri wajib terpakai: kalau
+   string di salah satu sisi berubah, gate di bawah menjerit (KADUAWERSA),
+   jadi daftar ini tidak bisa menua menjadi selimut untuk perbedaan lain.
+   Pencocokan case-insensitive karena innerText memakai text-transform CSS
+   (h4 kartu dicetak KAPITAL) sedangkan pohon membaca textContent. */
+const DEVIASI = [
+  { section: "video", van: "model 3d molekul (ilustrasi)", rea: "model 3d molekul brazilein" },
+  { section: "video", van: "gerakkan kursor di atasnya", rea: "pubchem cid 6453902" },
+].map((d, i) => ({ ...d, i, van: d.van.toLowerCase(), rea: d.rea.toLowerCase() }));
+
+/* Diff per baris (bukan per blok) supaya deviasi bisa dibatalkan satu-satu;
+   sisanya tetap utuh seperti laporan sebelumnya. */
+function bedaBaris(x, y, id) {
+  const kena = [];
+  const baris = [];
+  for (const p of diffLines(x, y)) {
+    for (const value of p.value.split("\n")) {
+      if (!value.trim()) continue;
+      const d = DEVIASI.find((k) => k.section === id && (
+        (p.added && value.toLowerCase().includes(k.rea)) ||
+        (p.removed && value.toLowerCase().includes(k.van))
+      ));
+      if (d) {
+        const t = (kena[d.i] = kena[d.i] || { van: 0, rea: 0 });
+        p.added ? t.rea++ : t.van++;
+        continue;
+      }
+      baris.push({ added: !!p.added, removed: !!p.removed, value });
+    }
+  }
+  return { baris, kena };
+}
+
 const HANYA = process.argv.slice(2).filter((a) => !a.includes("="));
 const dijit = HANYA.length ? HANYA : null;
+const deviasi = new Map();
+const dilewati = new Set();
 for (const id of Object.keys(van.tree)) {
   if (dijit && !dijit.includes(id)) continue;
   const a = van.tree[id], b = rea.tree?.[id] || "";
   const at = van.text?.[id] || "", bt = rea.text?.[id] || "";
-  const parts = diffLines(a, b);
-  const tparts = diffLines(at, bt);
+  const T = bedaBaris(a, b, id);
+  const X = bedaBaris(at, bt, id);
+  const parts = T.baris;
+  const tparts = X.baris;
   const removed = parts.filter((p) => p.removed).length;
   const added = parts.filter((p) => p.added).length;
   const selisihTeks = tparts.filter((p) => (p.added || p.removed) && p.value.trim()).length;
-  console.log(`${id}: ${a.split("\n").length} node, ${at.split("\n").length} baris teks → ${removed || added || selisihTeks ? removed + " blok hilang / " + added + " blok tambahan" + (selisihTeks ? " / " + selisihTeks + " blok teks beda" : "") : "identik"}`);
+  for (const k of [T.kena, X.kena]) {
+    for (const i of Object.keys(k)) {
+      const t = deviasi.get(Number(i)) || { van: 0, rea: 0 };
+      t.van += k[i].van; t.rea += k[i].rea;
+      deviasi.set(Number(i), t);
+    }
+  }
+  dilewati.add(id);
+  console.log(`${id}: ${a.split("\n").length} node, ${at.split("\n").length} baris teks → ${removed || added || selisihTeks ? removed + " baris hilang / " + added + " baris tambahan" + (selisihTeks ? " / " + selisihTeks + " baris teks beda" : "") : "identik"}`);
   let kena = false;
   if (removed || added) {
     kena = true;
@@ -110,6 +160,19 @@ for (const id of Object.keys(van.tree)) {
     console.log(`  GAGAL  oracle hanya menghasilkan ${at.length} karakter teks untuk ${id} — perbandingan teks section ini vacuous`);
   }
   if (kena) bad++;
+}
+/* Deviasi tercatat harus benar-benar terjadi, dua arah: kalau salah satu
+   stringnya tidak muncul, entri ini sudah menua (atau dipakai untuk menutupi
+   perubahan lain) dan tidak boleh lagi membebaskan apa pun. */
+for (const d of DEVIASI) {
+  if (!dilewati.has(d.section)) continue;
+  const t = deviasi.get(d.i);
+  if (!t || !t.van || !t.rea) {
+    console.log(`GAGAL  deviasi "${d.van}" → "${d.rea}" di ${d.section} tidak terpakai dua arah (${t ? `vanilla ${t.van}, react ${t.rea}` : "tidak muncul sama sekali"}) — perbarui entri atau perbaiki sumbernya`);
+    bad++;
+  } else {
+    console.log(`deviasi tercatat  ${d.section}: "${d.van}" → "${d.rea}" (${t.van + t.rea} baris)`);
+  }
 }
 console.log(bad ? `\n${bad} section berbeda.` : "\nSemua section identik secara struktural dan teksnya sama saat digambar.");
 process.exit(bad ? 1 : 0);

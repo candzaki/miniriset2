@@ -29,6 +29,7 @@
     "@tailwindcss/vite": "^4.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "@types/three": "^0.172.0",
     "@vitejs/plugin-react": "^4.3.4",
     "diff": "^9.0.0",
     "node-html-parser": "^9.0.7",
