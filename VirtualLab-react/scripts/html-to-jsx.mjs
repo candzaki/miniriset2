@@ -182,6 +182,12 @@ function walk(node, depth, ctx, flags) {
   }
   if (node.nodeType === 3) {
     const text = decodeEntities(node.text);
+    /* BAHAYA: teks yang hanya berisi whitespace dibuang, padahal di HTML ia
+       adalah spasi antar-kata. Untuk dua bersaudara INLINE hasilnya hilang dari
+       layar — "Catatan:</strong>\n<span>Data" menjadi "Catatan:Data". Spasi itu
+       ditulis tangan sebagai {" "} di src/sections/beranda.tsx; regenerasi akan
+       membuangnya lagi, dan pass teks tergambar tests/compare-dom.cjs yang akan
+       menjerit (bukan compare-geometry saja, seperti pertama kali kejadiannya). */
     if (!text.trim()) return "";
     return `${pad}${jsxText(text.trim())}\n`;
   }

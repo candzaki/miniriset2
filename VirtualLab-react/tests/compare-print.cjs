@@ -92,7 +92,7 @@ function printProbe(url, port, tab, seed) {
     if (typeof dom === "string") throw new Error("probe mengembalikan string: " + dom.slice(0, 200));
     return { dom, pdf: pdfStructure(fs.readFileSync(pdf)) };
   } finally {
-    fs.rmSync(dir, { recursive: true, force: true });
+    fs.rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
   }
 }
 

@@ -10,7 +10,9 @@
     "preview": "vite preview",
     "serve": "serve -s dist -l 8080",
     "parity": "node tests/run-parity.cjs",
-    "gate": "node tests/run-parity.cjs && node tests/compare-dom.cjs && node tests/compare-lab.cjs && node tests/compare-data.cjs && node tests/compare-charts.cjs && node tests/compare-geometry.cjs && node tests/compare-print.cjs"
+    "behavior": "node tests/compare-dom.cjs && node tests/compare-lab.cjs && node tests/compare-data.cjs && node tests/compare-indikator.cjs && node tests/compare-kuis.cjs && node tests/compare-teori.cjs && node tests/compare-video.cjs && node tests/compare-beranda.cjs && node tests/compare-nav.cjs",
+    "visual": "node tests/compare-charts.cjs && node tests/compare-geometry.cjs && node tests/compare-print.cjs",
+    "gate": "npm run parity && npm run behavior && npm run visual"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",

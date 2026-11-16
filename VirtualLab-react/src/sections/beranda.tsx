@@ -1,15 +1,21 @@
-/* Dihasilkan oleh scripts/html-to-jsx.mjs dari VirtualLab/index.html.
-   JANGAN menyunting hal kosmetik di sini: ubah markup sumber lalu regenerasi,
-   kalau tidak React dan oracle vanilla diam-diam berbeda rupa. Perilaku dinamis
-   (input, chart, tabel, tombol) memang ditambahkan di sini dengan tangan. */
+/* Kerangka dari index.html vanilla (scripts/html-to-jsx.mjs). Dua wadah
+   kosong diisi di sini, memetakan renderHeroSwatches() (js/main.js:715-738)
+   dan renderKeywords() (js/main.js:18). */
+import { CONTENT } from "@/lib/content";
+import { TEMPS, compute } from "@/lib/model";
 import { useI18n } from "@/lib/i18n";
 import { Icon } from "@/components/Icon";
-import { useUi } from "@/lib/store";
+import { useLabRun, useUi } from "@/lib/store";
 import { HeroSpectrumChart } from "@/sections/dynamic/charts";
 
+/* Warna swatch = hasil model pada air 1:15, angka yang sama dengan preset di
+   tab Lab — satu sumber, tidak ada palet yang ditulis dengan tangan. */
+const SWATCHES = TEMPS.map((T) => ({ T, color: compute(T, "water", "1:15").color }));
+
 export function BerandaSection() {
-  const { t, tList } = useI18n();
+  const { t, tl, tList, fill } = useI18n();
   const goTo = useUi((s) => s.goTo);
+  const setTemp = useLabRun((s) => s.setTemp);
   return (
     <>
       <div className="hero">
@@ -60,6 +66,24 @@ export function BerandaSection() {
             </div>
             <HeroSpectrumChart id="hero-spectrum" className="hero-spec-canvas" width="360" height="150" aria-hidden="true" />
             <div id="hero-swatches" className="hero-swatches" role="group" aria-label={t("lab.presets")}>
+              {SWATCHES.map(({ T, color }) => (
+                <button
+                  key={T}
+                  type="button"
+                  className="hero-swatch"
+                  data-temp={T}
+                  style={{ background: color }}
+                  title={fill(t("home.presetTip"), { T })}
+                  aria-label={fill(t("home.presetTip"), { T })}
+                  onClick={() => {
+                    /* Urutan sama seperti vanilla: pindah ke tab Lab dulu,
+                       baru slider diisi — perpindahan section punya animasi
+                       sendiri dan suhu harus sudah terpasang saat tiba. */
+                    goTo("lab");
+                    setTemp(T);
+                  }}
+                />
+              ))}
             </div>
             <p className="hero-spec-hint">
               {t("home.specHint")}
@@ -223,6 +247,7 @@ export function BerandaSection() {
             {t("home.keyTitle")}
           </h3>
           <p id="home-keywords" className="keywords">
+            {tl(CONTENT.keywords)}
           </p>
         </div>
       </div>
@@ -232,6 +257,13 @@ export function BerandaSection() {
         </span>
         <p>
           <strong>{t("home.noteTitle")}</strong>
+          {/* Spasi ini ada di index.html sebagai teks di antara </strong> dan
+              <span> (perataan indentasi HTML), dan JSX membuang teks antar-elemen
+              yang hanya berisi baris baru — tanpa ini halaman membaca
+              "Catatan:Data pada simulasi…". Bugnya pertama kali muncul sebagai
+              lebar baris berbeda di compare-geometry (yang digambar, bukan
+              tulisannya); pass teks tergambar di compare-dom sekarang menangkap
+              kelas ini di semua section sekaligus. */}{" "}
           <span>{t("home.note")}</span>
         </p>
       </div>

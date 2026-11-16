@@ -7,7 +7,7 @@ import { compute } from "@/lib/model";
 import type { LabResult } from "@/lib/model";
 import type { Lang } from "@/lib/model";
 import type { SectionName } from "@/lib/nav-icons";
-import { prefersReducedMotion } from "@/lib/scroll";
+import { prefersReducedMotion, scrollToTop } from "@/lib/scroll";
 import { NAV_ORDER } from "@/lib/nav-icons";
 
 export const DATA_KEY = "vl-secang-data";
@@ -71,12 +71,28 @@ export const useUi = create<UiState>()((set, get) => ({
 
   goTo: (next) => {
     const current = get().section;
-    if (next === current) return;
-
     const fromIndex = NAV_ORDER.indexOf(current);
     const toIndex = NAV_ORDER.indexOf(next);
     const shift = (toIndex < fromIndex ? -1 : 1) * 22;
+
+    /* Setiap panggilan membatalkan animasi yang sedang berjalan, SEBELUM
+       bercabang — sama seperti urutan di js/main.js:760-761. Tanpa ini, klik
+       kedua dalam 180 ms meninggalkan section ber-kelas .leaving (animasinya
+       tidak pernah dirampungkan) dan timer lama tetap membawa pembaca ke
+       section yang baru saja ia tinggalkan. */
     clearTimeout(navTimer);
+    if (get().leaving) set({ leaving: null });
+
+    /* Section yang sama: vanilla tidak punya jalur cepat. Tautan peta situs
+       hidup di footer, di luar .section, jadi tetap bisa diklik saat pembaca
+       sudah berada di section tujuan — goToSection lalu hanya menggulung ke
+       atas (js/main.js:783). Memendekkannya jadi "kalau sama, diam" membuat
+       React tidak melakukan apa-apa di tempat vanilla bergerak. */
+    if (next === current) {
+      set({ tabShift: shift });
+      scrollToTop();
+      return;
+    }
 
     if (prefersReducedMotion()) {
       set({ section: next, leaving: null, tabShift: shift });

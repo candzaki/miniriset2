@@ -123,7 +123,7 @@ function probe(url, { size, theme, lang, tab, seedFile, ids }) {
     );
     return JSON.parse(fs.readFileSync(out, "utf8"));
   } finally {
-    fs.rmSync(dir, { recursive: true, force: true });
+    fs.rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
   }
 }
 

@@ -7,10 +7,12 @@
    beberapa milestone. Gate ini membandingkan KOORDINAT setiap elemen yang
    benar-benar digambar di dalam section aktif.
 
-   Hanya section yang sudah klaim identik secara DOM yang dibandingkan (default
-   lab data lkpd); di section yang strukturnya masih bolong (M6) selisih
-   koordinat hanya menjadi noise. Indeks array dipakai sebagai pasangan, jadi
-   bila jumlah box berbeda tes gagal sebelum membandingkan angka.
+   Semua section dibandingkan (default di bawah, urutan sama dengan nav): sejak M6
+   kedelapan section klaim identik secara DOM, jadi tidak ada lagi alasan
+   menyisakan yang "masih bolong" — justru section yang baru diisi (teori,
+   indikator, video, kuis, beranda) yang paling mungkin membawa regression
+   turunan CSS seperti bug preflight itu. Indeks array dipakai sebagai pasangan,
+   jadi bila jumlah box berbeda tes gagal sebelum membandingkan angka.
 
    prefers-reduced-motion direduksi lewat VL_MOTION: reveal dan countUp mengubah
    transform/opasitas selama ratusan ms, jadi tanpa reduksi dua origin bisa beda
@@ -26,7 +28,9 @@ const REACT = process.env.REACT_URL || "http://localhost:5173/";
 const PROBE = path.join(__dirname, "cdp-eval.cjs");
 
 const SECTIONS = process.argv.slice(2).filter((a) => !a.includes("="));
-const sections = SECTIONS.length ? SECTIONS : ["lab", "data", "lkpd"];
+const sections = SECTIONS.length
+  ? SECTIONS
+  : ["beranda", "teori", "lab", "indikator", "video", "data", "kuis", "lkpd"];
 const THEMES = (process.env.GEOM_THEMES || "light,dark").split(",");
 const WIDTHS = (process.env.GEOM_WIDTHS || "1440x900,390x844").split(",");
 const SEED = process.env.GEOM_SEED || "tests/fixtures/mixed-rows.json";
@@ -76,7 +80,7 @@ function run(url, port, section, w, h, theme) {
     if (raw.startsWith("THROW")) throw new Error(raw.slice(0, 400));
     return JSON.parse(raw);
   } finally {
-    fs.rmSync(dir, { recursive: true, force: true });
+    fs.rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
   }
 }
 

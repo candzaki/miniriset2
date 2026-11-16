@@ -95,7 +95,7 @@ function run(url, port, seedFile, steps, label) {
     console.log(`   ${label} GAGAL: ${String(e.message).slice(0, 300)}`);
     throw e;
   } finally {
-    fs.rmSync(dir, { recursive: true, force: true });
+    fs.rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
   }
 }
 

@@ -117,7 +117,7 @@ function run(url, port, steps) {
     if (raw.startsWith("THROW")) throw new Error(raw.slice(0, 400));
     return JSON.parse(raw);
   } finally {
-    fs.rmSync(dir, { recursive: true, force: true });
+    fs.rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
   }
 }
 
