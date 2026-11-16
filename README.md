@@ -81,3 +81,8 @@ perilaku (9 gerbang DOM/interaksi), dan visual (30 kanvas chart, 32 kasus
 geometri, cetak 8 tab). Tag `vanilla-oracle-v3` dan arsip
 `~/backups-miniriset2/VirtualLab-vanilla-*.tar.gz` menyimpan versi vanilla apa
 adanya kalau-kalau folder cadangan itu tersentuh.
+
+**Pekerjaan yang masih terbuka** dicatat di `VirtualLab/README.md` bagian
+"Sisa M8(3/3)" — sampai commit `ffd3554` tahap cetak gate belum pernah
+dijalankan dari susunan folder baru, dan cek cetak pada hasil build
+(`:4173`) belum diotomasi.

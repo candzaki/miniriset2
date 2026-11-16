@@ -60,6 +60,42 @@ di kepala `tests/compare-dom.cjs` (label model 3D), dan gerbang gagal kalau
 sebuah deviasi tidak terpakai dua arah — supaya daftar itu tidak bisa
 menjadi tempat sembunyi.
 
+### Sisa M8(3/3) — titik lanjut untuk yang mengerjakan berikutnya
+
+M8(1/3) `f66e438` (pertukaran folder) dan M8(2/3) `ffd3554` (dokumen + `.vscode`
++ jalur oracle di skrip migrasi) sudah ter-commit dan tree bersih sejak itu,
+jadi tidak ada yang perlu di-rekonstruksi sebelum lanjut. Yang tersisa tiga
+langkah, berurutan:
+
+1. **Jalankan gate dari path baru sampai selesai.** Percobaan terakhir berhenti
+   di etape geometri (126 langkah hijau: parity 103/0, sembilan gerbang perilaku,
+   30 kanvas chart, geometri beranda + teori) karena servernya dimatikan —
+   **tahap cetak belum pernah dijalankan sekali pun dari susunan folder sekarang**.
+   Nyalakan dua origin lebih dulu, lalu `npm run gate`; tunggu sampai baris
+   `Teks cetak identik dari semua tab … F-A terjaga`.
+2. **Cek cetak pada mode produksi.** Selama ini `compare-print` hanya memotret
+   dev server; hasil build-lah yang dipakai guru. Setelah `npm run build`:
+
+   ```bash
+   npm run preview                                   # :4173
+   REACT_URL=http://localhost:4173/ node tests/compare-print.cjs
+   ```
+
+   Perhatian: `compare-print` memakai port debug Chrome 9451/9452, jadi dua
+   instance-nya (atau gate + run manual) tidak boleh jalan paralel — yang
+   kedua diam-diam bertanya ke browser yang salah.
+3. **Commit M8(3/3)** — isinya membuat langkah 2 bisa diulang, bukan commit
+   kosong: skrip `"print:prod": "REACT_URL=http://localhost:4173/ node tests/compare-print.cjs"`
+   di `package.json`, task VS Code dengan nama yang sama di
+   `.vscode/tasks.json` folder induk, dan satu baris di bagian ini yang
+   mencatat hasilnya.
+
+Fakta yang sudah terverifikasi dan tidak perlu diulang: `main.pdf` masih build
+(15 halaman, 0 referensi tak terdefinisi; satu-satunya selisih dengan
+`main.pdf` yang di-commit adalah tag subset font acak), dan tidak ada
+`.tex`/`.sty`/`.bib` yang menyebut `VirtualLab`, jadi pertukaran folder tidak
+punya jalan merusak dokumen.
+
 ## Struktur
 
 ```text
