@@ -2,7 +2,8 @@
 
 Dua hasil dalam satu folder: **proposal skripsi** (LaTeX) dan **VirtualLab** (media
 pembelajaran berbasis web). Keduanya berdiri sendiri — tidak ada dependensi di antara
-keduanya, tidak ada `node_modules`, dan VirtualLab berjalan tanpa server maupun build step.
+keduanya — tetapi VirtualLab kini proyek Node: ia perlu `npm install` dan satu proses
+build sebelum bisa dibuka.
 
 ## Struktur
 
@@ -19,7 +20,9 @@ miniriset2/
 │                             analisis, data (semua masih disimpan)
 ├── gambar/                   logo UNNES + gambar per bab
 ├── pustaka/                  bahan daftar pustaka (di luar alur build)
-└── VirtualLab/               media pembelajaran — lihat VirtualLab/README.md
+├── VirtualLab/               media pembelajaran React — lihat VirtualLab/README.md
+└── VirtualLab.vanilla-backup/  versi vanilla yang dibekukan; hanya oracle untuk
+                                gerbang paritas, bukan untuk dipakai
 ```
 
 File yang di-comment di `main.tex` (Bab 2, Bab 3, lampiran, daftar tabel/gambar) sengaja
@@ -40,18 +43,41 @@ xelatex main.tex && biber main && xelatex main.tex && xelatex main.tex
 
 ## Menjalankan VirtualLab
 
-Tiga cara, semuanya tanpa build step:
-
-1. **VS Code: tekan F5** — konfigurasi di `.vscode/launch.json` menjalankan task
-   `serve: VirtualLab` lebih dulu, jadi tidak perlu terminal terpisah.
-2. **Tanpa server** — langsung buka `VirtualLab/index.html` (`file://`).
-3. **Manual:**
+Butuh Node 22+. Sejak konversi ke React ada build step, jadi membuka
+`VirtualLab/index.html` dari disk (`file://`) tidak lagi menghasilkan apa pun —
+yang dibuka adalah hasil dev server atau hasil build.
 
 ```sh
-python3 -m http.server 8080 --bind 0.0.0.0 --directory VirtualLab
+cd VirtualLab
+npm install            # sekali
+npm run dev            # http://localhost:5173
 ```
 
-Buka <http://localhost:8080/> di browser mana pun. Karena `--bind 0.0.0.0`, alamat LAN
-(cetak lewat task `alamat: URL untuk HP/tablet`) ikut jalan, sehingga HP/tablet di jaringan
-yang sama bisa membukanya. Catatan eksperimen tersimpan di `localStorage` per origin, jadi
-`localhost`, alamat IP, dan `file://` masing-masing punya datanya sendiri.
+Atau tekan **F5** di VS Code: task `dev: VirtualLab (vite)` menjalankan dev
+server lebih dulu, jadi tidak perlu terminal terpisah. Untuk kelas dengan
+HP/tablet, dev dan preview sudah berjalan dengan `--host`; task
+`alamat: URL untuk HP/tablet` mencetak alamatnya. Catatan eksperimen tersimpan
+di `localStorage` per origin, jadi `localhost`, alamat IP, dan port preview
+masing-masing punya datanya sendiri.
+
+Hasil produksi (inilah yang dipakai menguji cetak/PDF):
+
+```sh
+cd VirtualLab && npm run build && npm run preview   # http://localhost:4173
+```
+
+Versi vanilla tidak lagi berada di jalur pemakaian. Ia dibiarkan utuh sebagai
+**oracle** — angka, kurva, LKPD, dan perilaku hasil konversi dibandingkan
+kepadanya:
+
+```sh
+cd VirtualLab.vanilla-backup && python3 -m http.server 8080   # terminal 1
+cd VirtualLab && npm run dev                                  # terminal 2
+cd VirtualLab && npm run gate                                 # terminal 3, ±25 menit
+```
+
+`npm run gate` menjalankan tiga gerbang berantai: numerik (103 nilai model),
+perilaku (9 gerbang DOM/interaksi), dan visual (30 kanvas chart, 32 kasus
+geometri, cetak 8 tab). Tag `vanilla-oracle-v3` dan arsip
+`~/backups-miniriset2/VirtualLab-vanilla-*.tar.gz` menyimpan versi vanilla apa
+adanya kalau-kalau folder cadangan itu tersentuh.

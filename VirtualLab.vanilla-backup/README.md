@@ -1,5 +1,14 @@
 # Pengaruh Suhu Ekstraksi terhadap Intensitas Warna Ekstrak Kayu Secang sebagai Pewarna Alami
 
+> **Folder ini adalah oracle beku, bukan aplikasi yang dipakai.** Sejak M8
+> deliverable-nya adalah React di `../VirtualLab/`; isi folder ini tidak boleh
+> disunting (dibekukan sejak tag `vanilla-oracle-v3`) dan hanya disajikan di
+> :8080 saat `npm run gate` dijalankan. Aturan "tanpa server, tanpa build,
+> buka dari file://" di bawah menggambarkan versi vanilla ini — tidak berlaku
+> lagi untuk deliverable, dan komentar "tanpa glassmorphism/aurora/glow" di
+> `css/style.css` juga tidak: lapisan efek itu memang ditambahkan di sisi
+> React, dan tidak mengubah satu pun angka yang dibandingkan.
+
 **Virtual Lab interaktif** — media pembelajaran berbasis web statis untuk
 praktikum kimia SMA berbasis etnosains batik.
 

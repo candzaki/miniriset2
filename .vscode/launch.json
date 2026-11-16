@@ -1,24 +1,31 @@
 {
-    // Debug VirtualLab. Server statis dihidupkan lewat task "serve: VirtualLab"
-    // (lihat tasks.json) supaya F5 tidak lagi bergantung pada terminal yang
-    // kebetulan masih terbuka. webRoot harus menunjuk folder yang jadi akar
-    // server, yaitu VirtualLab/ — bukan folder workspace.
+    // Debug VirtualLab — sejak M8 ini adalah aplikasi React-nya, bukan lagi
+    // halaman statis. Server dev Vite (5173) dijalankan lewat task
+    // "dev: VirtualLab (vite)" supaya F5 tidak bergantung pada terminal yang
+    // kebetulan masih terbuka. webRoot menunjuk folder sumber React agar
+    // breakpoint ikut memetakan source map dengan benar.
+    //
+    // Oracle vanilla (VirtualLab.vanilla-backup/) tidak lagi ada di jalur ini;
+    // ia hanya dibutuhkan gerbang paritas, lewat task "serve: oracle (8080)".
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "VirtualLab — Chrome (localhost:8080)",
+            "name": "VirtualLab — Chrome (dev :5173)",
             "type": "chrome",
             "request": "launch",
-            "url": "http://localhost:8080/",
+            "url": "http://localhost:5173/",
             "webRoot": "${workspaceFolder}/VirtualLab",
-            "preLaunchTask": "serve: VirtualLab"
+            "sourceMaps": true,
+            "preLaunchTask": "dev: VirtualLab (vite)"
         },
         {
-            "name": "VirtualLab — Chrome (file://, tanpa server)",
+            "name": "VirtualLab — Chrome (build + preview :4173)",
             "type": "chrome",
             "request": "launch",
-            "url": "file://${workspaceFolder}/VirtualLab/index.html",
-            "webRoot": "${workspaceFolder}/VirtualLab"
+            "url": "http://localhost:4173/",
+            "webRoot": "${workspaceFolder}/VirtualLab",
+            "sourceMaps": true,
+            "preLaunchTask": "preview: VirtualLab (build dulu)"
         },
         {
             "name": "VirtualLab — Attach ke Chrome (port 9222)",

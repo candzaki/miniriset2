@@ -4,8 +4,11 @@
 const fs = require("fs");
 const path = require("path");
 
-const SRC = "/Users/calvindzki/miniriset2/VirtualLab/js";
-const OUT = "/Users/calvindzki/miniriset2/VirtualLab-react/src/lib";
+/* Sumber oracle sejak M8 ada di folder saudara bernama
+   VirtualLab.vanilla-backup; jalur diturunkan dari __dirname supaya skrip ini
+   tetap jalan kalau repo dipindah ke mesin lain. */
+const SRC = path.join(__dirname, "..", "..", "VirtualLab.vanilla-backup", "js");
+const OUT = path.join(__dirname, "..", "src", "lib");
 
 function read(f) {
   return fs.readFileSync(path.join(SRC, f), "utf8");

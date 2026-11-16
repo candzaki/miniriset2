@@ -1,5 +1,8 @@
 {
-  "name": "virtual-lab-react",
+  "name": "virtual-lab",
+  "engines": {
+    "node": ">=22"
+  },
   "private": true,
   "version": "3.0.0",
   "type": "module",

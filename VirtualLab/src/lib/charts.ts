@@ -1,4 +1,4 @@
-/* charts.ts — port verbatim dari VirtualLab/js/charts.js.
+/* charts.ts — port verbatim dari ../VirtualLab.vanilla-backup/js/charts.js.
    Badan menggambar jangan "dirapikan": posisi legenda, papan legenda, kandidat
    letak λmaks, dan lift kontras legible() adalah perilaku yang harus sama dengan
    oracle vanilla. Yang berubah hanya: IIFE → ESM, dan t() global → baca lang

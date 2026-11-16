@@ -1,13 +1,61 @@
 {
-    // Task untuk VirtualLab: server statis tanpa build step.
-    // "serve: VirtualLab" dipakai sebagai preLaunchTask di launch.json.
+    // Task untuk VirtualLab — sejak M8 aplikasinya React + Vite, jadi tidak
+    // ada lagi "tanpa build step". "dev: VirtualLab (vite)" dipakai sebagai
+    // preLaunchTask di launch.json.
+    //
+    // Oracle vanilla masih dibutuhkan gerbang paritas, tetapi ia bukan lagi
+    // deliverable: ia disajikan dari VirtualLab.vanilla-backup/ lewat task
+    // "serve: oracle vanilla (8080)" hanya saat gate dijalankan.
     "version": "2.0.0",
     "tasks": [
         {
-            "label": "serve: VirtualLab",
-            "detail": "Sajikan VirtualLab/ di port 8080 pada semua interface (localhost + alamat LAN)",
+            "label": "dev: VirtualLab (vite)",
+            "detail": "Server dev React di :5173 (--host supaya HP/tablet di jaringan yang sama ikut bisa membuka)",
             "type": "shell",
-            "command": "lsof -nP -iTCP:8080 -sTCP:LISTEN > /dev/null 2>&1 && echo 'Serving HTTP on :8080 — memakai server yang sudah berjalan' || python3 -u -m http.server 8080 --bind 0.0.0.0 --directory VirtualLab",
+            "command": "lsof -nP -iTCP:5173 -sTCP:LISTEN > /dev/null 2>&1 && echo 'VITE memakai server yang sudah berjalan' || npm --prefix VirtualLab run dev -- --host --port 5173",
+            "options": { "cwd": "${workspaceFolder}" },
+            "isBackground": true,
+            "problemMatcher": {
+                "pattern": { "regexp": "^$" },
+                "background": {
+                    "activeOnStart": true,
+                    "beginsPattern": "^.*(memakai server yang sudah berjalan|VITE .*)$",
+                    "endsPattern": "^.*(Local:|memakai server yang sudah berjalan).*$"
+                }
+            },
+            "presentation": { "reveal": "silent", "panel": "dedicated", "group": "dev" }
+        },
+        {
+            "label": "build: VirtualLab",
+            "detail": "tsc --noEmit lalu vite build ke VirtualLab/dist (base './', jadi bisa dibuka dari subfolder)",
+            "type": "shell",
+            "command": "npm --prefix VirtualLab run build",
+            "options": { "cwd": "${workspaceFolder}" },
+            "group": { "kind": "build", "isDefault": true },
+            "presentation": { "reveal": "always", "panel": "shared", "group": "dev" }
+        },
+        {
+            "label": "preview: VirtualLab (build dulu)",
+            "detail": "Bangkitkan dist lalu sajikan hasil produksi di :4173 — inilah yang dipakai menguji cetak/PDF",
+            "type": "shell",
+            "command": "npm --prefix VirtualLab run build && npm --prefix VirtualLab run preview -- --host --port 4173",
+            "options": { "cwd": "${workspaceFolder}" },
+            "isBackground": true,
+            "problemMatcher": {
+                "pattern": { "regexp": "^$" },
+                "background": {
+                    "activeOnStart": true,
+                    "beginsPattern": "^(vite v.*building|.*building for production.*)$",
+                    "endsPattern": "^.*Local:.*http://localhost:4173/.*$"
+                }
+            },
+            "presentation": { "reveal": "silent", "panel": "dedicated", "group": "dev" }
+        },
+        {
+            "label": "serve: oracle vanilla (8080)",
+            "detail": "Sajikan VirtualLab.vanilla-backup/ di :8080 — hanya untuk gerbang paritas, bukan untuk dipakai",
+            "type": "shell",
+            "command": "lsof -nP -iTCP:8080 -sTCP:LISTEN > /dev/null 2>&1 && echo 'Serving HTTP on :8080 — memakai server yang sudah berjalan' || python3 -u -m http.server 8080 --bind 0.0.0.0 --directory VirtualLab.vanilla-backup",
             "options": { "cwd": "${workspaceFolder}" },
             "isBackground": true,
             "problemMatcher": {
@@ -21,34 +69,42 @@
             "presentation": { "reveal": "silent", "panel": "dedicated", "group": "dev" }
         },
         {
-            "label": "buka: browser default",
-            "detail": "Buka http://localhost:8080/ di browser default",
+            "label": "gate: paritas penuh",
+            "detail": "Numerik + perilaku + visual terhadap oracle. Butuh DUA origin hidup: jalankan task ini setelah 'serve: oracle vanilla (8080)', dan biarkan 'dev: VirtualLab (vite)' berjalan di :5173. Cetak sekitar 25 menit.",
             "type": "shell",
-            "command": "open http://localhost:8080/",
-            "dependsOn": "serve: VirtualLab",
+            "command": "npm --prefix VirtualLab run gate",
+            "options": { "cwd": "${workspaceFolder}" },
+            "presentation": { "reveal": "always", "panel": "dedicated", "group": "test" }
+        },
+        {
+            "label": "buka: browser default",
+            "detail": "Buka http://localhost:5173/ di browser default",
+            "type": "shell",
+            "command": "open http://localhost:5173/",
+            "dependsOn": "dev: VirtualLab (vite)",
             "presentation": { "reveal": "silent", "panel": "shared", "group": "dev" }
         },
         {
             "label": "buka: Chrome",
-            "detail": "Buka http://localhost:8080/ di Google Chrome",
+            "detail": "Buka http://localhost:5173/ di Google Chrome",
             "type": "shell",
-            "command": "open -a 'Google Chrome' http://localhost:8080/",
-            "dependsOn": "serve: VirtualLab",
+            "command": "open -a 'Google Chrome' http://localhost:5173/",
+            "dependsOn": "dev: VirtualLab (vite)",
             "presentation": { "reveal": "silent", "panel": "shared", "group": "dev" }
         },
         {
             "label": "buka: Safari",
-            "detail": "Buka http://localhost:8080/ di Safari",
+            "detail": "Buka http://localhost:5173/ di Safari",
             "type": "shell",
-            "command": "open -a Safari http://localhost:8080/",
-            "dependsOn": "serve: VirtualLab",
+            "command": "open -a Safari http://localhost:5173/",
+            "dependsOn": "dev: VirtualLab (vite)",
             "presentation": { "reveal": "silent", "panel": "shared", "group": "dev" }
         },
         {
             "label": "alamat: URL untuk HP/tablet",
-            "detail": "Cetak alamat LAN yang bisa dibuka dari perangkat lain di jaringan yang sama",
+            "detail": "Cetak alamat LAN yang bisa dibuka dari perangkat lain di jaringan yang sama (butuh dev/preview dengan --host)",
             "type": "shell",
-            "command": "echo \"HP/tablet: http://$(ipconfig getifaddr en0 || ipconfig getifaddr en1):8080/  (data tersimpan per-origin, jadi belum tentu sama dengan yang di localhost)\"",
+            "command": "echo \"HP/tablet: http://$(ipconfig getifaddr en0 || ipconfig getifaddr en1):5173/  (data tersimpan per-origin, jadi belum tentu sama dengan yang di localhost)\"",
             "presentation": { "reveal": "always", "panel": "shared", "group": "dev" }
         }
     ]

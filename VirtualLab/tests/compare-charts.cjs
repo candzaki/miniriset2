@@ -15,8 +15,8 @@
    sekadar dalam toleransi), jadi ambangnya longgar tapi tenaganya penuh.
 
    Persiapan: dua origin harus hidup.
-     cd VirtualLab && python3 -m http.server 8080        # oracle
-     cd VirtualLab-react && npx vite --port 5173         # React
+     cd VirtualLab.vanilla-backup && python3 -m http.server 8080   # oracle
+     npx vite --port 5173                                          # React (dari folder ini)
    Catatan: data disuntik lewat localStorage (VL_SEED), BUKAN lewat tombol demo,
    karena LabStore vanilla memuat localStorage saat modulnya di-parse dan
   React baru memakai tokennya.

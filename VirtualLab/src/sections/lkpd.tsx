@@ -1,4 +1,5 @@
-/* Dihasilkan oleh scripts/html-to-jsx.mjs dari VirtualLab/index.html.
+/* Dihasilkan oleh scripts/html-to-jsx.mjs dari
+   ../VirtualLab.vanilla-backup/index.html.
    JANGAN menyunting hal kosmetik di sini: ubah markup sumber lalu regenerasi,
    kalau tidak React dan oracle vanilla diam-diam berbeda rupa. Perilaku dinamis
    (input, chart, tabel, tombol) memang ditambahkan di sini dengan tangan. */

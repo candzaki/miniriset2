@@ -29,7 +29,7 @@ import { parse } from "node-html-parser";
 const FROZEN = new Set(["lab", "data", "lkpd"]);
 const FORCE = process.argv.includes("--force");
 
-const SRC = process.argv[2] || "../VirtualLab/index.html";
+const SRC = process.argv[2] || "../VirtualLab.vanilla-backup/index.html";
 const OUT_DIR = process.argv[3] || "src/sections";
 mkdirSync(OUT_DIR, { recursive: true });
 
@@ -282,7 +282,7 @@ for (const sec of root.querySelectorAll("section.section")) {
   }
   const Name = id.charAt(0).toUpperCase() + id.slice(1);
   const body =
-    `/* Dihasilkan oleh scripts/html-to-jsx.mjs dari VirtualLab/index.html.\n` +
+    `/* Dihasilkan oleh scripts/html-to-jsx.mjs dari ../VirtualLab.vanilla-backup/index.html.\n` +
     `   JANGAN menyunting hal kosmetik di sini: ubah markup sumber lalu regenerasi,\n` +
     `   kalau tidak React dan oracle vanilla diam-diam berbeda rupa. Perilaku dinamis\n` +
     `   (input, chart, tabel, tombol) memang ditambahkan di sini dengan tangan. */\n` +
