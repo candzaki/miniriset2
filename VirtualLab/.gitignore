@@ -1,0 +1,16 @@
+# Dependencies & build output
+node_modules/
+dist/
+.vercel/
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Environment & local editor
+.env
+.env.*
+.vscode/
+.idea/

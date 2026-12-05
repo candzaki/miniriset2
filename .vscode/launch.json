@@ -1,22 +1,39 @@
 {
-    // Debug Secanglab E-LKPD (aplikasi statis HTML/CSS/JS/PWA tanpa build step).
-    // Server lokal (port 5173) dijalankan otomatis lewat task "serve: Secanglab E-LKPD (:5173)".
+    // Debug VirtualLab (React + Vite di :5173) & Secanglab E-LKPD (statis di :5174)
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "Secanglab E-LKPD — Chrome (:5173)",
+            "name": "VirtualLab — Chrome (dev :5173)",
             "type": "chrome",
             "request": "launch",
             "url": "http://localhost:5173/",
-            "webRoot": "${workspaceFolder}/Secanglab E-LKPD",
-            "preLaunchTask": "serve: Secanglab E-LKPD (:5173)"
+            "webRoot": "${workspaceFolder}/VirtualLab",
+            "sourceMaps": true,
+            "preLaunchTask": "dev: VirtualLab (vite)"
         },
         {
-            "name": "Secanglab E-LKPD — Attach ke Chrome (port 9222)",
+            "name": "VirtualLab — Chrome (build + preview :4173)",
+            "type": "chrome",
+            "request": "launch",
+            "url": "http://localhost:4173/",
+            "webRoot": "${workspaceFolder}/VirtualLab",
+            "sourceMaps": true,
+            "preLaunchTask": "preview: VirtualLab (build dulu)"
+        },
+        {
+            "name": "Secanglab E-LKPD — Chrome (:5174)",
+            "type": "chrome",
+            "request": "launch",
+            "url": "http://localhost:5174/",
+            "webRoot": "${workspaceFolder}/Secanglab E-LKPD",
+            "preLaunchTask": "serve: Secanglab E-LKPD (:5174)"
+        },
+        {
+            "name": "Attach ke Chrome (port 9222)",
             "type": "chrome",
             "request": "attach",
             "port": 9222,
-            "webRoot": "${workspaceFolder}/Secanglab E-LKPD"
+            "webRoot": "${workspaceFolder}/VirtualLab"
         }
     ]
 }

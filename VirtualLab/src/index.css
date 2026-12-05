@@ -1,0 +1,200 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "./styles/lab.css" layer(components);
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
+
+/* =========================================================
+   HUGGO TAPE TACTILE SYSTEM × BRICOLAGE GROTESQUE / ANTON / CAVEAT
+   Clean multi-page VirtualLab layout with original Huggo Tape fonts
+   ========================================================= */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Huggo Tape Signature Palette */
+  --ht-lime: #c9f227;
+  --ht-grass: #1f9e3c;
+  --ht-ink: #0d4f20;
+  --ht-cocoa: #3b1d0a;
+  --ht-brown: #7c3510;
+  --ht-paper: #fffaf0;
+  --ht-peach: #ffc6a0;
+  --ht-orange: #ff7a1a;
+  --ht-pink: #ff6fb0;
+  --ht-blush: #ff9ccb;
+  --ht-yellow: #ffd51f;
+
+  --bg: #c9f227;
+  --bg-2: #b8e319;
+  --surface: #fffaf0;
+  --surface-solid: #fffaf0;
+  --surface-2: #fff4cc;
+  --surface-3: #ffdfca;
+
+  --ink: #3b1d0a;
+  --body: #164420;
+  --muted: #5c3418;
+
+  --accent: #0d4f20;
+  --accent-2: #c2410c;
+  --accent-soft: rgba(13, 79, 32, 0.1);
+  --gold: #7c3510;
+  --gold-soft: rgba(255, 213, 31, 0.36);
+  --wood: #0d4f20;
+  --green: #0d4f20;
+  --green-soft: rgba(31, 158, 60, 0.16);
+  --rose: #9f1239;
+  --rose-soft: rgba(255, 111, 176, 0.24);
+
+  --border: rgba(59, 29, 10, 0.28);
+  --border-strong: #3b1d0a;
+  --line: rgba(59, 29, 10, 0.18);
+
+  --water-shadow: rgba(13, 79, 32, 0.22);
+  --water-caustic: rgba(255, 213, 31, 0.2);
+  --shadow:
+    0 4px 0 0 #3b1d0a,
+    0 18px 30px -14px rgba(59, 29, 10, 0.24);
+  --shadow-lg:
+    0 6px 0 0 #3b1d0a,
+    0 28px 46px -14px rgba(59, 29, 10, 0.3);
+  --ring: 0 0 0 3px #ff6fb0;
+
+  --grid: rgba(59, 29, 10, 0.15);
+  --axis: #3b1d0a;
+  --chart-text: #0d4f20;
+  --chart-bg: #fffaf0;
+
+  --header-bg: #1f9e3c;
+  --header-ink: #fffaf0;
+  --header-muted: #e6f99d;
+  --header-line: #0d4f20;
+
+  --code-bg: #3b1d0a;
+  --code-ink: #fffaf0;
+  --range-track: #e6dca8;
+
+  --radius: 20px;
+  --radius-sm: 12px;
+  --radius-xs: 8px;
+
+  --font-display: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
+  --font-body: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
+  --font-cond: "Anton", Impact, sans-serif;
+  --font-hand: "Caveat", cursive;
+  --font-mono: "Bricolage Grotesque", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --label: 0.72rem;
+  --label-space: 0.08em;
+
+  --glow: rgba(255, 111, 176, 0.26);
+}
+
+[data-theme="dark"],
+.dark {
+  color-scheme: dark;
+
+  --ht-lime: #c9f227;
+  --ht-grass: #1f9e3c;
+  --ht-ink: #072910;
+  --ht-cocoa: #c9f227;
+  --ht-brown: #ffd51f;
+  --ht-paper: #11331a;
+  --ht-peach: #1a3b22;
+  --ht-orange: #ff7a1a;
+  --ht-pink: #ff6fb0;
+  --ht-blush: #3a1f33;
+  --ht-yellow: #ffd51f;
+
+  --bg: #08220f;
+  --bg-2: #0d2e16;
+  --surface: #11331a;
+  --surface-solid: #11331a;
+  --surface-2: #174223;
+  --surface-3: #1f542e;
+
+  --ink: #fffaf0;
+  --body: #eaf5e2;
+  --muted: #bdd9b2;
+
+  --accent: #c9f227;
+  --accent-2: #ffd51f;
+  --accent-soft: rgba(201, 242, 39, 0.16);
+  --gold: #ffd51f;
+  --gold-soft: rgba(255, 213, 31, 0.16);
+  --wood: #c9f227;
+  --green: #6ee787;
+  --green-soft: rgba(110, 231, 135, 0.16);
+  --rose: #ff8ec2;
+  --rose-soft: rgba(255, 111, 176, 0.18);
+
+  --border: rgba(201, 242, 39, 0.32);
+  --border-strong: #c9f227;
+  --line: rgba(201, 242, 39, 0.22);
+
+  --water-shadow: rgba(0, 0, 0, 0.6);
+  --water-caustic: rgba(201, 242, 39, 0.14);
+  --shadow:
+    0 4px 0 0 #041308,
+    0 22px 40px -14px rgba(0, 0, 0, 0.68);
+  --shadow-lg:
+    0 6px 0 0 #041308,
+    0 32px 58px -14px rgba(0, 0, 0, 0.8);
+  --ring: 0 0 0 3px #ff6fb0;
+
+  --grid: rgba(201, 242, 39, 0.18);
+  --axis: #c9f227;
+  --chart-text: #fffaf0;
+  --chart-bg: #11331a;
+
+  --header-bg: #0b2913;
+  --header-ink: #fffaf0;
+  --header-muted: #c9f227;
+  --header-line: #c9f227;
+
+  --code-bg: #051609;
+  --code-ink: #fffaf0;
+  --range-track: #1f542e;
+
+  --glow: rgba(201, 242, 39, 0.25);
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--ink);
+  --color-card: var(--surface);
+  --color-card-foreground: var(--ink);
+  --color-popover: var(--surface);
+  --color-popover-foreground: var(--ink);
+  --color-primary: var(--accent);
+  --color-primary-foreground: var(--header-ink);
+  --color-secondary: var(--surface-2);
+  --color-secondary-foreground: var(--ink);
+  --color-muted: var(--surface-2);
+  --color-muted-foreground: var(--muted);
+  --color-accent: var(--surface-3);
+  --color-accent-foreground: var(--ink);
+  --color-destructive: var(--rose);
+  --color-border: var(--border);
+  --color-input: var(--border);
+  --color-ring: var(--accent);
+  --color-gold: var(--gold);
+  --color-wood: var(--wood);
+  --color-green: var(--green);
+  --color-header: var(--header-bg);
+  --color-header-ink: var(--header-ink);
+  --color-chart-grid: var(--grid);
+  --color-chart-axis: var(--axis);
+  --color-chart-text: var(--chart-text);
+
+  --radius-card: var(--radius);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+
+  --ease-instrument: var(--ease);
+}

@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contoh E-LKM / E-LKPD Interaktif × Mini-Lab — Ekstraksi Kayu Secang</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Caveat:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --lime: #c9f227;
+      --grass: #1f9e3c;
+      --forest: #0d4f20;
+      --paper: #fffaf0;
+      --yellow: #ffd51f;
+      --yellow-soft: #fff59d;
+      --pink: #ff6fb0;
+      --pink-soft: #ffd6eb;
+      --peach: #ffc6a0;
+      --peach-soft: #ffe5d1;
+      --orange: #ff7a1a;
+      --cocoa: #3b1d0a;
+      --ink: #2b1306;
+      --muted: #5a3217;
+      --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+      --font-cond: "Anton", Impact, sans-serif;
+      --font-hand: "Caveat", cursive;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(255, 213, 31, 0.35), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(255, 111, 176, 0.28), transparent 38%),
+        var(--lime);
+      color: var(--ink);
+      font-family: var(--font-display);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky Top Progress Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--grass);
+      color: var(--paper);
+      border-bottom: 3px solid var(--cocoa);
+      padding: 0.7rem 1.25rem;
+    }
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+    .brand-badge {
+      background: var(--yellow);
+      color: var(--ink);
+      border: 2px solid var(--cocoa);
+      box-shadow: 0 2px 0 var(--cocoa);
+      border-radius: 999px;
+      padding: 0.22rem 0.7rem;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .brand-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--paper);
+      color: var(--ink);
+      border: 2px solid var(--cocoa);
+      border-radius: 999px;
+      padding: 0.25rem 0.75rem;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+    .progress-bar-mini {
+      width: 68px;
+      height: 8px;
+      border-radius: 999px;
+      background: #e9e0c5;
+      border: 1.5px solid var(--cocoa);
+      overflow: hidden;
+    }
+    .progress-fill-mini {
+      height: 100%;
+      width: 0%;
+      background: var(--grass);
+      transition: width 0.25s ease;
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.78rem;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      padding: 0.48rem 0.95rem;
+      border-radius: 999px;
+      border: 2px solid var(--cocoa);
+      box-shadow: 0 3px 0 var(--cocoa);
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 5px 0 var(--cocoa); }
+    .btn:active { transform: translateY(1px); box-shadow: 0 1px 0 var(--cocoa); }
+    .btn-orange { background: var(--orange); color: var(--ink); }
+    .btn-yellow { background: var(--yellow); color: var(--ink); }
+    .btn-paper  { background: var(--paper); color: var(--ink); }
+    .btn-pink   { background: var(--pink); color: var(--ink); }
+
+    /* Main Worksheet Container */
+    .sheet-wrap {
+      max-width: 980px;
+      margin: 1.6rem auto 3.5rem;
+      padding: 0 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+
+    /* Cover / Intro Card */
+    .cover-card {
+      background: var(--paper);
+      border: 2.5px solid var(--cocoa);
+      border-radius: 24px;
+      box-shadow: 0 6px 0 var(--cocoa);
+      overflow: hidden;
+    }
+    .cover-strip {
+      background: linear-gradient(90deg, var(--yellow), var(--pink), var(--peach));
+      border-bottom: 2px dashed var(--cocoa);
+      padding: 0.65rem 1.4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .cover-body {
+      padding: 1.6rem 1.7rem 1.75rem;
+    }
+    .hand-note {
+      font-family: var(--font-hand);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--forest);
+      margin: 0 0 0.25rem;
+    }
+    .cover-title {
+      font-size: clamp(1.65rem, 3.4vw, 2.45rem);
+      font-weight: 800;
+      font-stretch: 88%;
+      line-height: 1.12;
+      margin: 0 0 0.65rem;
+      letter-spacing: -0.02em;
+    }
+    .cover-desc {
+      margin: 0 0 1.2rem;
+      color: var(--muted);
+      font-size: 0.96rem;
+      max-width: 72ch;
+    }
+    .meta-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+    .chip {
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--cocoa);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .chip-y { background: var(--yellow-soft); }
+    .chip-p { background: var(--pink-soft); }
+    .chip-o { background: var(--peach-soft); }
+    .chip-l { background: #e8ff8a; }
+
+    /* Step Cards */
+    .step-card {
+      background: var(--paper);
+      border: 2.5px solid var(--cocoa);
+      border-radius: 22px;
+      box-shadow: 0 5px 0 var(--cocoa);
+      overflow: hidden;
+    }
+    .step-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.85rem 1.4rem;
+      border-bottom: 2px dashed var(--cocoa);
+      flex-wrap: wrap;
+    }
+    .step-head.h-yellow { background: linear-gradient(90deg, #fff49c, var(--yellow)); }
+    .step-head.h-pink   { background: linear-gradient(90deg, #ffd4ea, #ff9ccb); }
+    .step-head.h-lime   { background: linear-gradient(90deg, #dcff5c, var(--lime)); }
+    .step-head.h-peach  { background: linear-gradient(90deg, #ffe2cc, var(--peach)); }
+    .step-head.h-mint   { background: linear-gradient(90deg, #c9f227, #9ee014); }
+
+    .step-num {
+      font-family: var(--font-cond);
+      font-size: 1.15rem;
+      letter-spacing: 0.04em;
+      background: var(--paper);
+      border: 2px solid var(--cocoa);
+      border-radius: 10px;
+      padding: 0.1rem 0.55rem;
+    }
+    .step-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+    .step-head h2 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 800;
+      font-stretch: 92%;
+    }
+    .step-tag {
+      background: var(--paper);
+      border: 1.5px solid var(--cocoa);
+      border-radius: 999px;
+      padding: 0.18rem 0.65rem;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .step-body {
+      padding: 1.35rem 1.5rem 1.55rem;
+    }
+
+    /* Form Controls */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      margin-bottom: 0.85rem;
+    }
+    .field label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+    .field input,
+    .field textarea,
+    .field select {
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--ink);
+      background: #fffdf7;
+      border: 2px solid var(--cocoa);
+      border-radius: 12px;
+      padding: 0.6rem 0.8rem;
+      width: 100%;
+    }
+    .field textarea { min-height: 82px; resize: vertical; }
+    .field input:focus,
+    .field textarea:focus {
+      outline: 3px solid var(--pink);
+      outline-offset: 1px;
+    }
+
+    /* Embedded Mini-Lab Widget inside LKM */
+    .minilab-box {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.1rem;
+      background: linear-gradient(160deg, #fffdf5, #fff5d6);
+      border: 2px solid var(--cocoa);
+      border-radius: 18px;
+      padding: 1.15rem;
+      margin-bottom: 1.1rem;
+    }
+    .temp-buttons {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      margin: 0.65rem 0 0.9rem;
+    }
+    .temp-btn {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.84rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 12px;
+      border: 2px solid var(--cocoa);
+      background: var(--paper);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .temp-btn.active {
+      background: var(--yellow);
+      box-shadow: 0 3px 0 var(--cocoa);
+    }
+    .beaker-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #fffaf0;
+      border: 2px solid var(--cocoa);
+      border-radius: 16px;
+      padding: 1rem;
+      text-align: center;
+    }
+    .beaker-glass {
+      width: 112px;
+      height: 126px;
+      border: 3px solid var(--cocoa);
+      border-top: none;
+      border-radius: 0 0 22px 22px;
+      position: relative;
+      overflow: hidden;
+      background: rgba(255,255,255,0.65);
+      margin-bottom: 0.65rem;
+    }
+    .beaker-liquid {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 76%;
+      transition: background 0.4s ease;
+    }
+    .beaker-ticks {
+      position: absolute;
+      inset: 14px 10px 14px auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-size: 0.62rem;
+      font-weight: 800;
+      color: rgba(43, 19, 6, 0.7);
+      pointer-events: none;
+    }
+    .readout-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.45rem;
+      margin-bottom: 0.85rem;
+    }
+    .readout-cell {
+      background: var(--paper);
+      border: 1.5px solid var(--cocoa);
+      border-radius: 10px;
+      padding: 0.45rem 0.55rem;
+      text-align: center;
+    }
+    .readout-cell small {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .readout-cell strong {
+      font-size: 0.98rem;
+      font-weight: 800;
+    }
+
+    /* Observation Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      margin-top: 0.5rem;
+      background: var(--paper);
+      border: 2px solid var(--cocoa);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    th, td {
+      border: 1.5px solid var(--cocoa);
+      padding: 0.55rem 0.65rem;
+      text-align: left;
+    }
+    th {
+      background: var(--yellow-soft);
+      font-weight: 800;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+    }
+    .swatch-dot {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--cocoa);
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+
+    /* Live Mini Chart */
+    .chart-box {
+      margin-top: 1rem;
+      background: #fffdf7;
+      border: 2px solid var(--cocoa);
+      border-radius: 14px;
+      padding: 0.85rem 1rem;
+    }
+    .chart-box svg { width: 100%; height: 150px; display: block; }
+
+    /* Mini pH Strip */
+    .ph-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.5rem;
+      margin: 0.75rem 0 1rem;
+    }
+    .ph-card {
+      border: 2px solid var(--cocoa);
+      border-radius: 14px;
+      padding: 0.65rem 0.5rem;
+      text-align: center;
+      cursor: pointer;
+      background: var(--paper);
+      transition: transform 0.15s ease;
+    }
+    .ph-card:hover { transform: translateY(-2px); }
+    .ph-card.active { box-shadow: 0 4px 0 var(--cocoa); background: var(--yellow-soft); }
+    .ph-tube {
+      width: 28px;
+      height: 46px;
+      border-radius: 0 0 14px 14px;
+      border: 2px solid var(--cocoa);
+      margin: 0 auto 0.4rem;
+    }
+
+    .callout {
+      background: var(--pink-soft);
+      border: 2px solid var(--cocoa);
+      border-radius: 14px;
+      padding: 0.85rem 1rem;
+      font-size: 0.88rem;
+      margin-bottom: 1rem;
+    }
+
+    @media (max-width: 720px) {
+      .grid-2, .minilab-box { grid-template-columns: 1fr; }
+      .ph-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    /* Clean Print Layout for LKM / LKPD */
+    @media print {
+      body { background: #fff !important; }
+      .topbar, .no-print { display: none !important; }
+      .sheet-wrap { margin: 0; max-width: none; padding: 0; }
+      .cover-card, .step-card {
+        box-shadow: none !important;
+        break-inside: avoid;
+        border: 1.5px solid #222 !important;
+      }
+      .step-head, .cover-strip, th { background: #f3f3f3 !important; color: #111 !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">CONTOH MIX · E-LKM / E-LKPD</span>
+        <span class="brand-title">Lembar Kerja Interaktif + Mini-Lab Secang</span>
+      </div>
+      <div class="top-actions">
+        <div class="progress-pill">
+          <span id="prog-label">Progres 0%</span>
+          <div class="progress-bar-mini"><div class="progress-fill-mini" id="prog-fill"></div></div>
+        </div>
+        <button type="button" class="btn btn-yellow" onclick="window.print()">Cetak / PDF</button>
+        <a href="./" class="btn btn-paper">Buka Versi VirtualLab</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="sheet-wrap">
+    <!-- COVER -->
+    <section class="cover-card">
+      <div class="cover-strip">
+        <span>MODEL HYBRID · LKM / LKPD BERBASIS INKUIRI + MINI SIMULASI</span>
+        <span>KIMIA ETNOSAINS · GREEN CHEMISTRY</span>
+      </div>
+      <div class="cover-body">
+        <p class="hand-note">Contoh konsep gabungan: bukan VirtualLab penuh yang rumit, melainkan LKM/LKPD interaktif siap isi!</p>
+        <h1 class="cover-title">Pengaruh Suhu Ekstraksi terhadap Intensitas Warna Ekstrak Kayu Secang (<i>Caesalpinia sappan</i> L.)</h1>
+        <p class="cover-desc">
+          Pada model <strong>Mix (E-LKM / E-LKPD Interaktif)</strong> ini, mahasiswa/siswa bekerja berurutan dari atas ke bawah seperti lembar kerja praktikum. Mini-simulasi ekstraksi &amp; indikator pH tertanam langsung di dalam langkah pengumpulan data sehingga hasil percobaan otomatis tercatat ke tabel &amp; grafik LKM.
+        </p>
+        <div class="meta-chips">
+          <span class="chip chip-y">1 Halaman Terbimbing (Flow Linear)</span>
+          <span class="chip chip-p">Mini-Lab Tertanam di Langkah 03</span>
+          <span class="chip chip-o">Auto-Tabel + Grafik UV-Vis Live</span>
+          <span class="chip chip-l">Auto-Save &amp; Siap Cetak PDF</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAHAP 1: IDENTITAS & ORIENTASI -->
+    <section class="step-card">
+      <div class="step-head h-yellow">
+        <div class="step-title-wrap">
+          <span class="step-num">01</span>
+          <h2>Identitas &amp; Orientasi Masalah</h2>
+        </div>
+        <span class="step-tag">Tahap Awal</span>
+      </div>
+      <div class="step-body">
+        <div class="grid-2">
+          <div class="field">
+            <label for="f-nama">Nama Lengkap / Kelompok</label>
+            <input id="f-nama" data-track type="text" placeholder="Contoh: Kelompok 2 — Kimia Organik" />
+          </div>
+          <div class="field">
+            <label for="f-nim">NIM / Kelas</label>
+            <input id="f-nim" data-track type="text" placeholder="Contoh: 24031012 / Kelas A" />
+          </div>
+        </div>
+        <div class="callout">
+          <strong>Fenomena Etnosains:</strong> Pengrajin minuman wedang uwuh dan pewarna batik tradisional merebus serutan kayu secang (<i>Caesalpinia sappan</i> L.) pada suhu berbeda dan mendapati warna merah yang dihasilkan semakin pekat saat suhu air dinaikkan. Mengapa suhu memengaruhi intensitas warna ekstrak brazilein?
+        </div>
+        <div class="field">
+          <label for="f-rumusan">1. Tuliskan rumusan masalah dari fenomena di atas:</label>
+          <textarea id="f-rumusan" data-track placeholder="Bagaimana pengaruh suhu ekstraksi terhadap..."></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAHAP 2: HIPOTESIS & VARIABEL -->
+    <section class="step-card">
+      <div class="step-head h-pink">
+        <div class="step-title-wrap">
+          <span class="step-num">02</span>
+          <h2>Hipotesis &amp; Identifikasi Variabel</h2>
+        </div>
+        <span class="step-tag">Perencanaan</span>
+      </div>
+      <div class="step-body">
+        <div class="grid-2">
+          <div class="field">
+            <label for="f-vb">Variabel Bebas (yang diubah-ubah)</label>
+            <input id="f-vb" data-track type="text" placeholder="Contoh: Suhu ekstraksi (40, 50, 60, 70 °C)" />
+          </div>
+          <div class="field">
+            <label for="f-vt">Variabel Terikat (yang diukur)</label>
+            <input id="f-vt" data-track type="text" placeholder="Contoh: Absorbansi A540, nilai a*, intensitas warna" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-hipo">2. Tuliskan hipotesis sementara Anda sebelum mengambil data:</label>
+          <textarea id="f-hipo" data-track placeholder="Semakin tinggi suhu ekstraksi (40–70 °C), maka..."></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAHAP 3: MINI-LAB TERTANAM + AUTO TABEL -->
+    <section class="step-card">
+      <div class="step-head h-lime">
+        <div class="step-title-wrap">
+          <span class="step-num">03</span>
+          <h2>Pengambilan Data — Mini-Lab Ekstraksi Tertanam</h2>
+        </div>
+        <span class="step-tag">Mix Interaktif</span>
+      </div>
+      <div class="step-body">
+        <p style="margin-top:0; font-size:0.9rem; color:var(--muted);">
+          Pilih tiap variasi suhu di bawah (pelarut akuades, rasio 1:15 b/v, 30 menit), amati perubahan warna brazilein, lalu klik <strong>"Catat ke Tabel LKM"</strong> untuk merekam hasil pengamatan.
+        </p>
+
+        <div class="minilab-box no-print">
+          <div>
+            <strong style="font-size:0.84rem; text-transform:uppercase;">Pilih Suhu Ekstraksi:</strong>
+            <div class="temp-buttons" id="temp-buttons">
+              <button type="button" class="temp-btn active" data-temp="40">40 °C</button>
+              <button type="button" class="temp-btn" data-temp="50">50 °C</button>
+              <button type="button" class="temp-btn" data-temp="60">60 °C</button>
+              <button type="button" class="temp-btn" data-temp="70">70 °C</button>
+            </div>
+
+            <div class="readout-row">
+              <div class="readout-cell">
+                <small>Absorbansi A₅₄₀</small>
+                <strong id="val-a">0.48</strong>
+              </div>
+              <div class="readout-cell">
+                <small>Kemerahan (CIE a*)</small>
+                <strong id="val-astar">24.5</strong>
+              </div>
+              <div class="readout-cell">
+                <small>Nilai K/S</small>
+                <strong id="val-ks">1.18</strong>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:0.55rem; flex-wrap:wrap;">
+              <button type="button" class="btn btn-orange" id="btn-record">+ Catat ke Tabel LKM</button>
+              <button type="button" class="btn btn-paper" id="btn-record-all">Isi Semua Suhu (Demo)</button>
+            </div>
+          </div>
+
+          <div class="beaker-stage">
+            <div class="beaker-glass">
+              <div class="beaker-liquid" id="beaker-liquid" style="background:#f59e6c;"></div>
+              <div class="beaker-ticks"><span>100</span><span>75</span><span>50</span><span>25</span></div>
+            </div>
+            <strong id="beaker-label" style="font-size:0.86rem;">40 °C — Jingga Merah Muda</strong>
+            <small style="color:var(--muted); font-size:0.74rem;">Spektrum UV-Vis λ max = 540 nm</small>
+          </div>
+        </div>
+
+        <strong style="font-size:0.86rem;">Tabel 1. Hasil Pengamatan Ekstraksi Kayu Secang</strong>
+        <table>
+          <thead>
+            <tr>
+              <th>Suhu (°C)</th>
+              <th>Visual Warna Ekstrak</th>
+              <th>Absorbansi (540 nm)</th>
+              <th>CIE a*</th>
+              <th>Nilai K/S</th>
+            </tr>
+          </thead>
+          <tbody id="obs-tbody">
+            <tr><td colspan="5" style="text-align:center; color:var(--muted);">Belum ada data dicatat. Pilih suhu di atas lalu klik "Catat ke Tabel LKM".</td></tr>
+          </tbody>
+        </table>
+
+        <div class="chart-box">
+          <strong style="font-size:0.8rem; text-transform:uppercase;">Grafik Tren Otomatis: Suhu (°C) vs Absorbansi A₅₄₀</strong>
+          <svg id="trend-svg" viewBox="0 0 560 150" aria-label="Grafik tren absorbansi"></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAHAP 4: MINI UJI INDIKATOR pH -->
+    <section class="step-card">
+      <div class="step-head h-peach">
+        <div class="step-title-wrap">
+          <span class="step-num">04</span>
+          <h2>Uji Aplikasi — Indikator pH Alami Brazilein</h2>
+        </div>
+        <span class="step-tag">Eksplorasi pH</span>
+      </div>
+      <div class="step-body">
+        <p style="margin-top:0; font-size:0.9rem; color:var(--muted);">
+          Klik tabung pH berikut untuk melihat respons perubahan struktur kromofor brazilein pada kondisi asam, netral, dan basa:
+        </p>
+        <div class="ph-grid" id="ph-grid"></div>
+        <div class="callout" id="ph-detail" style="background:var(--yellow-soft); margin-bottom:0.85rem;">
+          <strong>pH 7 (Netral):</strong> Bentuk brazilein terkonjugasi seimbang menghasilkan warna <strong>Merah Ruby</strong> (λ max ≈ 540 nm).
+        </div>
+        <div class="field">
+          <label for="f-ph">3. Jelaskan mengapa ekstrak secang dapat dimanfaatkan sebagai indikator pH alami ramah lingkungan:</label>
+          <textarea id="f-ph" data-track placeholder="Karena molekul brazilein mengalami protonasi/deprotonasi..."></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAHAP 5: ANALISIS & KESIMPULAN -->
+    <section class="step-card">
+      <div class="step-head h-mint">
+        <div class="step-title-wrap">
+          <span class="step-num">05</span>
+          <h2>Analisis Data, Kesimpulan &amp; Refleksi Green Chemistry</h2>
+        </div>
+        <span class="step-tag">Evaluasi Akhir</span>
+      </div>
+      <div class="step-body">
+        <div class="field">
+          <label for="f-analisis">4. Berdasarkan Tabel 1 dan grafik, pada suhu berapakah intensitas warna paling optimal dan apa alasannya secara kinetika difusi?</label>
+          <textarea id="f-analisis" data-track placeholder="Suhu optimal tercapai pada 70 °C karena..."></textarea>
+        </div>
+        <div class="field">
+          <label for="f-simpul">5. Tuliskan kesimpulan akhir praktikum Anda:</label>
+          <textarea id="f-simpul" data-track placeholder="Berdasarkan percobaan, dapat disimpulkan bahwa..."></textarea>
+        </div>
+        <div class="no-print" style="display:flex; gap:0.65rem; flex-wrap:wrap; margin-top:0.6rem;">
+          <button type="button" class="btn btn-orange" onclick="window.print()">Cetak / Simpan PDF LKM</button>
+          <button type="button" class="btn btn-pink" id="btn-reset">Reset Jawaban</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const DATA = {
+      40: { a: 0.48, astar: 24.5, ks: 1.18, color: "#f59e6c", label: "Jingga Merah Muda" },
+      50: { a: 0.79, astar: 35.2, ks: 2.34, color: "#e85d56", label: "Merah Koral Cerah" },
+      60: { a: 1.14, astar: 46.8, ks: 4.15, color: "#cc2448", label: "Merah Ruby Pekat" },
+      70: { a: 1.42, astar: 55.4, ks: 6.08, color: "#8f1136", label: "Merah Marun Sangat Pekat" }
+    };
+
+    const PH_SAMPLES = [
+      { ph: 2, name: "Asam Kuat", color: "#facc15", desc: "Bentuk terprotonasi (kationik) menggeser serapan ke panjang gelombang lebih pendek → Kuning Cerah." },
+      { ph: 4, name: "Asam Lemah", color: "#fb923c", desc: "Campuran bentuk protonasi & netral menghasilkan warna Jingga Hangat." },
+      { ph: 7, name: "Netral", color: "#dc2646", desc: "Bentuk brazilein terkonjugasi seimbang menghasilkan warna Merah Ruby (λ max ≈ 540 nm)." },
+      { ph: 9, name: "Basa Lemah", color: "#c026d3", desc: "Deprotonasi gugus fenolik memperpanjang delokalisasi elektron → Magenta Cerah." },
+      { ph: 11, name: "Basa Kuat", color: "#6b21a8", desc: "Bentuk anionik terdeprotonasi penuh menggeser warna ke Ungu-Violet Pekat." }
+    ];
+
+    let selectedTemp = 40;
+    const recorded = JSON.parse(localStorage.getItem("lkm_mix_recorded") || "{}");
+
+    function updateMiniLab(t) {
+      selectedTemp = Number(t);
+      const d = DATA[selectedTemp];
+      document.getElementById("val-a").textContent = d.a.toFixed(2);
+      document.getElementById("val-astar").textContent = d.astar.toFixed(1);
+      document.getElementById("val-ks").textContent = d.ks.toFixed(2);
+      document.getElementById("beaker-liquid").style.background = d.color;
+      document.getElementById("beaker-label").textContent = `${selectedTemp} °C — ${d.label}`;
+      document.querySelectorAll(".temp-btn").forEach((b) => {
+        b.classList.toggle("active", Number(b.dataset.temp) === selectedTemp);
+      });
+    }
+
+    function renderTableAndChart() {
+      const tbody = document.getElementById("obs-tbody");
+      const temps = Object.keys(recorded).map(Number).sort((a, b) => a - b);
+      if (temps.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--muted);">Belum ada data dicatat. Pilih suhu di atas lalu klik "Catat ke Tabel LKM".</td></tr>';
+      } else {
+        tbody.innerHTML = temps.map((t) => {
+          const d = DATA[t];
+          return `<tr>
+            <td><strong>${t} °C</strong></td>
+            <td><span class="swatch-dot" style="background:${d.color}"></span>${d.label}</td>
+            <td><strong>${d.a.toFixed(2)}</strong></td>
+            <td>${d.astar.toFixed(1)}</td>
+            <td>${d.ks.toFixed(2)}</td>
+          </tr>`;
+        }).join("");
+      }
+
+      // Render simple SVG line chart
+      const svg = document.getElementById("trend-svg");
+      const padL = 44, padR = 20, padT = 18, padB = 26, W = 560, H = 150;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const xOf = (t) => padL + ((t - 40) / 30) * plotW;
+      const yOf = (a) => padT + plotH - (a / 1.6) * plotH;
+
+      let markup = `
+        <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="#3b1d0a" stroke-width="2" />
+        <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#3b1d0a" stroke-width="2" />
+      `;
+      [40, 50, 60, 70].forEach((t) => {
+        const x = xOf(t);
+        markup += `<text x="${x}" y="${H - 7}" text-anchor="middle" font-size="11" font-weight="700" fill="#3b1d0a">${t}°C</text>`;
+      });
+      [0.4, 0.8, 1.2, 1.6].forEach((a) => {
+        const y = yOf(a);
+        markup += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(59,29,10,0.14)" stroke-dasharray="4 4" />`;
+        markup += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="10" font-weight="700" fill="#5a3217">${a.toFixed(1)}</text>`;
+      });
+
+      if (temps.length > 0) {
+        const pts = temps.map((t) => `${xOf(t)},${yOf(DATA[t].a)}`).join(" ");
+        markup += `<polyline fill="none" stroke="#1f9e3c" stroke-width="3.5" points="${pts}" />`;
+        temps.forEach((t) => {
+          const d = DATA[t];
+          markup += `<circle cx="${xOf(t)}" cy="${yOf(d.a)}" r="6" fill="${d.color}" stroke="#3b1d0a" stroke-width="2" />`;
+        });
+      }
+      svg.innerHTML = markup;
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const fields = Array.from(document.querySelectorAll("[data-track]"));
+      const filledFields = fields.filter((el) => el.value.trim().length > 2).length;
+      const recordedCount = Object.keys(recorded).length;
+      const total = fields.length + 4;
+      const done = filledFields + Math.min(4, recordedCount);
+      const pct = Math.round((done / total) * 100);
+      document.getElementById("prog-label").textContent = `Progres ${pct}%`;
+      document.getElementById("prog-fill").style.width = `${pct}%`;
+    }
+
+    // Bind events
+    document.querySelectorAll(".temp-btn").forEach((btn) => {
+      btn.addEventListener("click", () => updateMiniLab(btn.dataset.temp));
+    });
+    document.getElementById("btn-record").addEventListener("click", () => {
+      recorded[selectedTemp] = true;
+      localStorage.setItem("lkm_mix_recorded", JSON.stringify(recorded));
+      renderTableAndChart();
+    });
+    document.getElementById("btn-record-all").addEventListener("click", () => {
+      [40, 50, 60, 70].forEach((t) => { recorded[t] = true; });
+      localStorage.setItem("lkm_mix_recorded", JSON.stringify(recorded));
+      renderTableAndChart();
+    });
+
+    // pH Grid
+    const phGrid = document.getElementById("ph-grid");
+    phGrid.innerHTML = PH_SAMPLES.map((s, i) => `
+      <button type="button" class="ph-card ${i === 2 ? "active" : ""}" data-idx="${i}">
+        <div class="ph-tube" style="background:${s.color}"></div>
+        <strong style="display:block; font-size:0.84rem;">pH ${s.ph}</strong>
+        <small style="font-size:0.7rem; color:var(--muted);">${s.name}</small>
+      </button>
+    `).join("");
+    phGrid.addEventListener("click", (e) => {
+      const card = e.target.closest(".ph-card");
+      if (!card) return;
+      const s = PH_SAMPLES[Number(card.dataset.idx)];
+      phGrid.querySelectorAll(".ph-card").forEach((c) => c.classList.remove("active"));
+      card.classList.add("active");
+      document.getElementById("ph-detail").innerHTML = `<strong>pH ${s.ph} (${s.name}):</strong> ${s.desc}`;
+    });
+
+    // Auto-save form inputs
+    document.querySelectorAll("[data-track]").forEach((el) => {
+      const saved = localStorage.getItem("lkm_mix_" + el.id);
+      if (saved) el.value = saved;
+      el.addEventListener("input", () => {
+        localStorage.setItem("lkm_mix_" + el.id, el.value);
+        updateProgress();
+      });
+    });
+
+    document.getElementById("btn-reset").addEventListener("click", () => {
+      if (!confirm("Reset semua isian dan data tabel contoh LKM ini?")) return;
+      Object.keys(recorded).forEach((k) => delete recorded[k]);
+      localStorage.removeItem("lkm_mix_recorded");
+      document.querySelectorAll("[data-track]").forEach((el) => {
+        el.value = "";
+        localStorage.removeItem("lkm_mix_" + el.id);
+      });
+      renderTableAndChart();
+    });
+
+    updateMiniLab(40);
+    renderTableAndChart();
+  </script>
+</body>
+</html>

@@ -1,7 +1,8 @@
 {
     // Task untuk workspace miniriset2:
     // 1. Kompilasi proposal LaTeX (main.tex -> main.pdf)
-    // 2. Menjalankan aplikasi web statis "Secanglab E-LKPD" secara lokal di :5173
+    // 2. VirtualLab React + Vite (:5173 dev, :4173 preview)
+    // 3. Secanglab E-LKPD statis/PWA (:5174)
     "version": "2.0.0",
     "tasks": [
         {
@@ -14,10 +15,52 @@
             "presentation": { "reveal": "always", "panel": "shared", "group": "latex" }
         },
         {
-            "label": "serve: Secanglab E-LKPD (:5173)",
-            "detail": "Sajikan folder 'Secanglab E-LKPD' di http://localhost:5173 (--bind 0.0.0.0 agar bisa dibuka dari HP/tablet)",
+            "label": "dev: VirtualLab (vite)",
+            "detail": "Server dev React VirtualLab di :5173 (--host agar bisa dibuka dari HP/tablet)",
             "type": "shell",
-            "command": "lsof -nP -iTCP:5173 -sTCP:LISTEN > /dev/null 2>&1 && echo 'Serving HTTP on :5173 — memakai server yang sudah berjalan' || python3 -u -m http.server 5173 --bind 0.0.0.0 --directory \"Secanglab E-LKPD\"",
+            "command": "lsof -nP -iTCP:5173 -sTCP:LISTEN > /dev/null 2>&1 && echo 'VITE memakai server yang sudah berjalan' || npm --prefix VirtualLab run dev -- --host --port 5173",
+            "options": { "cwd": "${workspaceFolder}" },
+            "isBackground": true,
+            "problemMatcher": {
+                "pattern": { "regexp": "^$" },
+                "background": {
+                    "activeOnStart": true,
+                    "beginsPattern": "^.*(memakai server yang sudah berjalan|VITE .*)$",
+                    "endsPattern": "^.*(Local:|memakai server yang sudah berjalan).*$"
+                }
+            },
+            "presentation": { "reveal": "silent", "panel": "dedicated", "group": "dev" }
+        },
+        {
+            "label": "build: VirtualLab",
+            "detail": "tsc --noEmit lalu vite build ke VirtualLab/dist",
+            "type": "shell",
+            "command": "npm --prefix VirtualLab run build",
+            "options": { "cwd": "${workspaceFolder}" },
+            "presentation": { "reveal": "always", "panel": "shared", "group": "dev" }
+        },
+        {
+            "label": "preview: VirtualLab (build dulu)",
+            "detail": "Build VirtualLab/dist lalu sajikan hasil produksi di :4173",
+            "type": "shell",
+            "command": "npm --prefix VirtualLab run build && npm --prefix VirtualLab run preview -- --host --port 4173",
+            "options": { "cwd": "${workspaceFolder}" },
+            "isBackground": true,
+            "problemMatcher": {
+                "pattern": { "regexp": "^$" },
+                "background": {
+                    "activeOnStart": true,
+                    "beginsPattern": "^(vite v.*building|.*building for production.*)$",
+                    "endsPattern": "^.*Local:.*http://localhost:4173/.*$"
+                }
+            },
+            "presentation": { "reveal": "silent", "panel": "dedicated", "group": "dev" }
+        },
+        {
+            "label": "serve: Secanglab E-LKPD (:5174)",
+            "detail": "Sajikan folder 'Secanglab E-LKPD' di http://localhost:5174 (--bind 0.0.0.0 untuk HP/tablet)",
+            "type": "shell",
+            "command": "lsof -nP -iTCP:5174 -sTCP:LISTEN > /dev/null 2>&1 && echo 'Serving HTTP on :5174 — memakai server yang sudah berjalan' || python3 -u -m http.server 5174 --bind 0.0.0.0 --directory \"Secanglab E-LKPD\"",
             "options": { "cwd": "${workspaceFolder}" },
             "isBackground": true,
             "problemMatcher": {
@@ -31,34 +74,26 @@
             "presentation": { "reveal": "silent", "panel": "dedicated", "group": "dev" }
         },
         {
-            "label": "buka: Secanglab E-LKPD (browser default)",
+            "label": "buka: VirtualLab (browser default)",
             "detail": "Buka http://localhost:5173/ di browser default",
             "type": "shell",
             "command": "open http://localhost:5173/",
-            "dependsOn": "serve: Secanglab E-LKPD (:5173)",
+            "dependsOn": "dev: VirtualLab (vite)",
             "presentation": { "reveal": "silent", "panel": "shared", "group": "dev" }
         },
         {
-            "label": "buka: Secanglab E-LKPD (Chrome)",
-            "detail": "Buka http://localhost:5173/ di Google Chrome",
+            "label": "buka: Secanglab E-LKPD (browser default)",
+            "detail": "Buka http://localhost:5174/ di browser default",
             "type": "shell",
-            "command": "open -a 'Google Chrome' http://localhost:5173/",
-            "dependsOn": "serve: Secanglab E-LKPD (:5173)",
+            "command": "open http://localhost:5174/",
+            "dependsOn": "serve: Secanglab E-LKPD (:5174)",
             "presentation": { "reveal": "silent", "panel": "shared", "group": "dev" }
         },
         {
-            "label": "buka: Secanglab E-LKPD (Safari)",
-            "detail": "Buka http://localhost:5173/ di Safari",
+            "label": "alamat: URL LAN untuk HP/tablet",
+            "detail": "Cetak alamat LAN VirtualLab (:5173) dan Secanglab E-LKPD (:5174) di jaringan Wi-Fi yang sama",
             "type": "shell",
-            "command": "open -a Safari http://localhost:5173/",
-            "dependsOn": "serve: Secanglab E-LKPD (:5173)",
-            "presentation": { "reveal": "silent", "panel": "shared", "group": "dev" }
-        },
-        {
-            "label": "alamat: URL E-LKPD untuk HP/tablet",
-            "detail": "Cetak alamat LAN untuk membuka Secanglab E-LKPD dari perangkat lain di jaringan Wi-Fi yang sama",
-            "type": "shell",
-            "command": "echo \"HP/tablet: http://$(ipconfig getifaddr en0 || ipconfig getifaddr en1):5173/\"",
+            "command": "IP=$(ipconfig getifaddr en0 || ipconfig getifaddr en1); echo \"VirtualLab: http://$IP:5173/  |  Secanglab E-LKPD: http://$IP:5174/\"",
             "presentation": { "reveal": "always", "panel": "shared", "group": "dev" }
         }
     ]
