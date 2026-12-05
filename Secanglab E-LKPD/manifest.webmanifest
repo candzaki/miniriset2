@@ -1,0 +1,13 @@
+{
+ "id":"./",
+ "name":"Secang Lab — E-LKPD Kimia Etnosains",
+ "short_name":"Secang Lab",
+ "description":"E-LKPD berbasis PBL tentang kayu secang, asam–basa, dan pewarnaan batik.",
+ "lang":"id",
+ "start_url":"./",
+ "scope":"./",
+ "display":"standalone",
+ "background_color":"#faf6f0",
+ "theme_color":"#9b1b30",
+ "icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"}]
+}

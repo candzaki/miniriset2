@@ -5,12 +5,10 @@
     // Otomatis menyimpan file setelah 500ms berhenti mengetik
     "files.autoSave": "afterDelay",
     "files.autoSaveDelay": 500,
-
     // Otomatis build ulang PDF segera saat file tersimpan/berubah
     "latex-workshop.latex.autoBuild.run": "onFileChange",
     "latex-workshop.latex.autoBuild.interval": 500,
     "latex-workshop.latex.recipe.default": "first",
-
     // Selalu targetkan main.tex sebagai dokumen utama
     "latex-workshop.latex.rootFile.useSubFile": false,
     "latex-workshop.latex.rootFile.doNotPrompt": true,
@@ -22,13 +20,11 @@
         "**/*.bib",
         "**/*.sty"
     ],
-
     // Tampilan PDF live di tab samping VS Code
     "latex-workshop.view.pdf.viewer": "tab",
     "latex-workshop.view.pdf.refreshes": "onBuild",
     "latex-workshop.synctex.afterBuild.enabled": true,
     "latex-workshop.view.pdf.internal.synctex.keybinding": "double-click",
-
     // =========================================================
     // LATEX TOOLS & RECIPES
     // =========================================================

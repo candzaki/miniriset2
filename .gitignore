@@ -5,10 +5,15 @@ dist/
 out/
 .taste-skill/
 *.log
+*.synctex.gz
+*.fls
+*.fdb_latexmk
 main.aux
 main.bcf
 main.run.xml
 main.blg
 main.toc
+main.lof
+main.lot
 main.out
 .DS_Store

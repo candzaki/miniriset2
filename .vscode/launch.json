@@ -1,38 +1,22 @@
 {
-    // Debug VirtualLab — sejak M8 ini adalah aplikasi React-nya, bukan lagi
-    // halaman statis. Server dev Vite (5173) dijalankan lewat task
-    // "dev: VirtualLab (vite)" supaya F5 tidak bergantung pada terminal yang
-    // kebetulan masih terbuka. webRoot menunjuk folder sumber React agar
-    // breakpoint ikut memetakan source map dengan benar.
-    //
-    // Oracle vanilla (VirtualLab.vanilla-backup/) tidak lagi ada di jalur ini;
-    // ia hanya dibutuhkan gerbang paritas, lewat task "serve: oracle (8080)".
+    // Debug Secanglab E-LKPD (aplikasi statis HTML/CSS/JS/PWA tanpa build step).
+    // Server lokal (port 5173) dijalankan otomatis lewat task "serve: Secanglab E-LKPD (:5173)".
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "VirtualLab — Chrome (dev :5173)",
+            "name": "Secanglab E-LKPD — Chrome (:5173)",
             "type": "chrome",
             "request": "launch",
             "url": "http://localhost:5173/",
-            "webRoot": "${workspaceFolder}/VirtualLab",
-            "sourceMaps": true,
-            "preLaunchTask": "dev: VirtualLab (vite)"
+            "webRoot": "${workspaceFolder}/Secanglab E-LKPD",
+            "preLaunchTask": "serve: Secanglab E-LKPD (:5173)"
         },
         {
-            "name": "VirtualLab — Chrome (build + preview :4173)",
-            "type": "chrome",
-            "request": "launch",
-            "url": "http://localhost:4173/",
-            "webRoot": "${workspaceFolder}/VirtualLab",
-            "sourceMaps": true,
-            "preLaunchTask": "preview: VirtualLab (build dulu)"
-        },
-        {
-            "name": "VirtualLab — Attach ke Chrome (port 9222)",
+            "name": "Secanglab E-LKPD — Attach ke Chrome (port 9222)",
             "type": "chrome",
             "request": "attach",
             "port": 9222,
-            "webRoot": "${workspaceFolder}/VirtualLab"
+            "webRoot": "${workspaceFolder}/Secanglab E-LKPD"
         }
     ]
 }

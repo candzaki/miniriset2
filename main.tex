@@ -39,20 +39,20 @@
 \addcontentsline{toc}{chapter}{\contentsname}
 \tableofcontents
 
-% 5) Daftar Tabel (disimpan sementara, diaktifkan kembali jika ada tabel)
-% \clearpage
-% \phantomsection
-% \addcontentsline{toc}{chapter}{\listtablename}
-% \listoftables
+% 5) Daftar Tabel
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{\listtablename}
+\listoftables
 
-% 6) Daftar Gambar (disimpan sementara, diaktifkan kembali jika dibutuhkan)
-% \clearpage
-% \phantomsection
-% \addcontentsline{toc}{chapter}{\listfigurename}
-% \listoffigures
+% 6) Daftar Gambar
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{\listfigurename}
+\listoffigures
 
 % =========================================================
-% BAGIAN UTAMA (COVER SAMPAI BAB 1 AKTIF)
+% BAGIAN UTAMA (BAB 1 SAMPAI BAB 3 AKTIF)
 % =========================================================
 
 \clearpage
@@ -62,14 +62,14 @@
 % BAB 1 PENDAHULUAN
 \input{bab/bab1.tex}
 
-% BAB 2 KAJIAN PUSTAKA (Disimpan sementara karena belum penelitian)
-% \input{bab/bab2.tex}
+% BAB 2 KAJIAN PUSTAKA
+\input{bab/bab2.tex}
 
-% BAB 3 METODE PENELITIAN (Disimpan sementara karena belum penelitian)
-% \input{bab/bab3.tex}
+% BAB 3 METODE PENELITIAN
+\input{bab/bab3.tex}
 
 % =========================================================
-% BAGIAN AKHIR (DAFTAR PUSTAKA AKTIF, LAMPIRAN DISIMPAN)
+% BAGIAN AKHIR (DAFTAR PUSTAKA & LAMPIRAN AKTIF)
 % =========================================================
 
 \clearpage
@@ -80,13 +80,13 @@
 \nocite{*}
 \printbibliography[heading=none]
 
-% Lampiran-Lampiran (Disimpan sementara karena belum penelitian)
-% \clearpage
-% \input{lampiran/biodata.tex}
-% \input{lampiran/skpembimbing.tex}
-% \input{lampiran/instrumen.tex}
-% \input{lampiran/validasi.tex}
-% \input{lampiran/analisis.tex}
-% \input{lampiran/data.tex}
+% Lampiran-Lampiran
+\clearpage
+\input{lampiran/biodata.tex}
+\input{lampiran/skpembimbing.tex}
+\input{lampiran/validasi.tex}
+\input{lampiran/instrumen.tex}
+\input{lampiran/analisis.tex}
+\input{lampiran/data.tex}
 
 \end{document}
